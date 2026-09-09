@@ -1,0 +1,40 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="theme-color" content="#f3f5f4">
+  <title>Kairvin — Objects into experiences</title>
+  <meta name="description" content="A collection of websites, mobile apps and interactive 3D experiences by Kairvin. Explore the work, from architectural walkthroughs to objects you can turn in your hands.">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%23254bea'/%3E%3Ctext x='15' y='48' font-family='Georgia' font-size='48' fill='white'%3Ek%3C/text%3E%3C/svg%3E">
+  <link rel="preload" href="./assets/display.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="./assets/sans.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="./style.css">
+  <script type="importmap">{"imports":{"three":"./vendor/three.module.js"}}</script>
+  <script type="module" src="./app.js"></script>
+</head>
+<body>
+  <a class="skip-link" href="#work">Skip to selected work</a>
+  <header class="masthead">
+    <a class="wordmark" href="#home" aria-label="Kairvin, home">kairvin<span class="wordmark-dot">.</span></a>
+    <span class="masthead-note">Independent designer & developer</span>
+    <nav aria-label="Main navigation"><a href="#work">Work <sup>05</sup></a><a href="#play">Play</a><a class="contact-nav" href="#contact">Let’s talk <span aria-hidden="true">↗</span></a></nav>
+  </header>
+  <main>
+    <section class="hero" id="home" aria-labelledby="hero-heading">
+      <div class="hero-scene" id="hero-scene" aria-hidden="true"></div>
+      <div class="hero-fallback" aria-hidden="true"><img class="fallback-bottle" src="./assets/bottle.png" alt=""><img class="fallback-villa" src="./assets/villa.jpg" alt=""><img class="fallback-app" src="./assets/app-1.png" alt=""></div>
+      <div class="hero-copy"><p class="intro-label">A collection of ideas, made real.</p><h1 id="hero-heading">A little<br>outside the<br>ordinary.</h1></div>
+      <div class="hero-description"><p>I’m Kairvin. I turn curious ideas into websites, apps, and worlds you can explore.</p><a class="text-link" href="#work">Discover the work <span aria-hidden="true">↓</span></a></div>
+      <div class="object-labels" aria-label="Explore an object"><button class="object-label bottle-label" data-project="sarkar">Sarkar <span>↗</span></button><button class="object-label villa-label" data-project="solstice">Solstice <span>↗</span></button><button class="object-label app-label" data-project="namarupa">Namarupa <span>↗</span></button><button class="object-label lab-label" data-project="labverse">LabVerse <span>↗</span></button></div>
+      <div class="hero-bottom"><span>Websites / Apps / Interactive 3D</span><span class="desktop-hint">Pick an object. Follow your curiosity.</span><a href="#work" class="scroll-indicator" aria-label="Scroll to selected work">↓</a></div>
+    </section>
+    <section class="work-intro section-padding" id="work"><div><p class="section-kicker">Selected work</p><h2>Different ideas.<br>One curious mind.</h2></div><p>From the way a bottle catches the light to the way a space unfolds. A selection of digital experiences, built with attention to the details.</p></section>
+    <div id="project-stories"></div>
+    <section class="play-section section-padding" id="play" aria-labelledby="play-heading"><div class="play-heading"><div><p class="section-kicker">Off the beaten path</p><h2 id="play-heading">Room to play.</h2></div><p>Small experiments. Open-ended questions.<br>Sometimes the best way forward is to wander.</p></div><div class="experiments" id="experiments"></div></section>
+    <section class="about-section section-padding" id="about"><p class="section-kicker">The person behind the pixels</p><div><h2>Curiosity is<br>part of the process.</h2><p>I’m Kairvin, an independent designer and developer exploring the space between thoughtful interfaces and interactive worlds.</p><p>I work across visual design, frontend development, and 3D for the web. My projects explore how a useful digital experience can also feel distinctive, tactile, and alive.</p><div class="capabilities"><span>Web design & development</span><span>Interactive 3D</span><span>Mobile applications</span><span>Motion & creative development</span></div></div></section>
+    <section class="contact-section section-padding" id="contact"><p class="section-kicker">Your idea could be next</p><h2>Let’s make<br>something real.</h2><div id="contact-action"><p class="contact-pending">Contact details are being added. In the meantime, explore a project to see how I work.</p><a class="contact-button" href="#work">Back to the collection <span aria-hidden="true">↗</span></a></div><footer><a class="wordmark" href="#home">kairvin.</a><span>Designed with curiosity. Built with care.</span><span>© <span id="year">2026</span></span><button id="motion-toggle" aria-pressed="false">Motion on</button></footer></section>
+  </main>
+  <dialog id="project-dialog" aria-labelledby="detail-title"><div class="dialog-top"><a class="wordmark" href="#home" id="dialog-home">kairvin.</a><span id="detail-status"></span><button class="close-button" id="close-dialog" aria-label="Close project">Close <span aria-hidden="true">×</span></button></div><div class="detail-layout"><div class="detail-media" id="detail-media"></div><div class="detail-copy"><p class="section-kicker" id="detail-category"></p><h2 id="detail-title"></h2><p class="detail-lead" id="detail-lead"></p><div id="detail-body"></div><button class="text-link next-project" id="next-project">Next project <span aria-hidden="true">↗</span></button></div></div></dialog>
+  <noscript><div class="noscript">This portfolio’s interactive collection needs JavaScript. You can still see the project imagery above and read about my work.</div></noscript>
+</body>
+</html>
