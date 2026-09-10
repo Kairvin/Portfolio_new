@@ -12,9 +12,9 @@ Run `npm install`, then `npm run dev`. Build with `npm run build`; preview the r
 
 ## Assets and scope
 
-The bottle, lab equipment, botanical model, villa frame sequence, app presentation screens, dish artwork and portrait images come from the supplied local projects. The hero villa is a simplified architectural miniature. The menu, plinth and phone frame are procedural Three.js objects. The lab preview is equipment inspection, not the full laboratory app. The original projects remain untouched.
+The bottle, stereo microscope, botanical model, villa frame sequence, app presentation screens, dish artwork and portrait images come from the supplied local projects. The hero villa is a simplified architectural miniature. The menu, plinth and phone frame are procedural Three.js objects. The lab preview is equipment inspection, not the full laboratory app. The original projects remain untouched.
 
-The asset preparation script requires Pillow and optimises the copied lab textures and image previews. Do not repeatedly recompress the source model; restore the original copy first when re-running. Public models and images are provided preprocessed, so normal builds do not require Python.
+The asset preparation script requires Pillow and optimises the copied microscope textures and image previews. Do not repeatedly recompress the source model; restore the original copy first when re-running. Public models and images are provided preprocessed, so normal builds do not require Python.
 
 ## Accessibility and fallbacks
 

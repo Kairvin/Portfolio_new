@@ -39,7 +39,7 @@ export async function createHero(host,onOpen){
   {id:'sarkar',load:()=>loadModel('bottle.glb').then(normalize),x:.66,y:.43,h:.43,rx:.05,ry:-.24,rz:-.2,mobile:{x:.76,y:.535,h:.28,rz:-.18}},
   {id:'solstice',load:()=>picture('villa.jpg',16/9),x:.8,y:.71,h:.205,rx:.04,ry:-.3,rz:.13,mobile:{x:.4,y:.69,h:.14,rz:.1}},
   {id:'namarupa',load:()=>picture('app-1.png',1080/1920),x:.465,y:.705,h:.32,rx:.12,ry:.25,rz:.16,mobile:{x:.29,y:.51,h:.2,rz:.14}},
-  {id:'labverse',load:()=>loadModel('lab.glb').then(normalize),x:.875,y:.285,h:.19,rx:.12,ry:-.6,rz:-.13,mobile:{x:.91,y:.25,h:0,rz:0}}
+  {id:'labverse',load:()=>loadModel('stereo-microscope.glb').then(normalize),x:.875,y:.285,h:.19,rx:.12,ry:-.6,rz:-.13,mobile:{x:.91,y:.25,h:0,rz:0}}
  ];
  const results=await Promise.allSettled(specs.map(async spec=>{
   const object=await spec.load();object.userData.project=spec.id;object.traverse(o=>o.userData.project=spec.id);scene.add(object);
@@ -73,7 +73,7 @@ export async function createViewer(host,type,options={}){
   if(type==='landings'){
    const map=await new THREE.TextureLoader().loadAsync(url('earth.webp'));map.colorSpace=THREE.SRGBColorSpace;object=new THREE.Group();object.add(new THREE.Mesh(new THREE.SphereGeometry(2.1,64,48),new THREE.MeshStandardMaterial({map,roughness:.86})));rotY=-1.2;
   }else{
-   const raw=await loadModel(type==='sarkar'?'bottle.glb':type==='labverse'?'lab.glb':'meadow.glb');object=normalize(raw);const bounds=object.userData.nativeSize;
+   const raw=await loadModel(type==='sarkar'?'bottle.glb':type==='labverse'?'stereo-microscope.glb':'meadow.glb');object=normalize(raw);const bounds=object.userData.nativeSize;
    const maxSize=object.userData.maxSize;object.scale.setScalar((type==='meadow'?5.2:type==='labverse'?4:4.9)/maxSize);
    if(type==='sarkar'){cap=raw.getObjectByName('Bottle_Lid');capBase=cap?.position.y??0;rotY=-.2;}
    if(type==='labverse'){rotY=-.55;rotX=.13;}
