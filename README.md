@@ -1,30 +1,30 @@
 # Kairvin — Objects into experiences
 
-A static portfolio built from the owner's existing projects, with a real-time 3D object collection, scroll-linked project chapters, and accessible project dialogs.
+Black and blood-red portfolio with five featured project chapters, nine static project pages, interactive 3D previews, responsive layouts and reduced-motion support.
 
-## Run
+## Edit your details
 
-Serve `dist/` with a local HTTP server. For example: `python3 -m http.server 4317 --bind 127.0.0.1 --directory dist`.
+`src/profile.ts` contains the public email and Vercel project URLs. Keep unavailable fields empty; no broken live-project button is displayed. `src/project-seed.js` contains descriptions and project context. Confirm the contribution copy, name and biography before public release.
 
-No build step or external runtime CDN is required. Three.js and its necessary loaders are vendored with their license. The site uses native JavaScript modules and an import map.
+## Develop
 
-## Content
+Run `npm install`, then `npm run dev`. Build with `npm run build`; preview the result using `npm run preview`. Vite outputs static pages to `dist`. Do not hand-edit the generated project pages or dist output.
 
-- `dist/projects.js`: descriptions, project context, public email, and verified project URLs.
-- `dist/app.js`: project views, scroll sequence, controls, and navigation.
-- `dist/scene.js`: the 3D collection and focused object previews.
-- `dist/style.css`: responsive layout, typography, and motion preferences.
+## Assets and scope
 
-The working name is Kairvin. Public email and external project URLs have intentionally not been invented. Add them to `profile` in `dist/projects.js`. Contact currently explains that details are pending. The initial deployment is a private review version.
+The bottle, lab equipment, botanical model, villa frame sequence, app presentation screens, dish artwork and portrait images come from the supplied local projects. The hero villa is a simplified architectural miniature. The menu, plinth and phone frame are procedural Three.js objects. The lab preview is equipment inspection, not the full laboratory app. The original projects remain untouched.
 
-## Previews
+The asset preparation script requires Pillow and optimises the copied lab textures and image previews. Do not repeatedly recompress the source model; restore the original copy first when re-running. Public models and images are provided preprocessed, so normal builds do not require Python.
 
-Sarkar uses its actual GLB, including a separable cap. Solstice uses a 50-frame, resized selection from the original 350-frame rendered sequence. Namarupa shows five supplied presentation screens. ROUGE uses original dish artwork. LabVerse uses its analytical balance model. The meadow uses its botanical GLB. The Earth preview uses the original Earth texture. These are focused portfolio previews, not deployments of the complete underlying apps.
+## Accessibility and fallbacks
 
-## Provenance
+Native scrolling, focusable project links, a persistent motion preference, responsive stacked mobile chapters, explicit mobile interaction activation, image fallbacks, and keyboard preview controls. The homepage selected projects and all detail-page copy are static HTML. Full project deployments are opened externally when supplied URLs are set.
 
-Assets are copied from the project directories the owner supplied in this task. Full original projects remain untouched. Source models, fonts, imagery, brand references and concept status retain their original ownership and licensing. The site explicitly identifies independent branded concepts and makes no claim to commissions, endorsements, user counts or measured commercial results.
+## Launch checklist
 
-## Validation scope
+- Set business email and project URLs in `src/profile.ts`.
+- Confirm public name, biography, project roles, statuses and asset credits.
+- Verify full live demos and any desired user-journey recordings after links are supplied.
+- Review on real mobile hardware; browser viewport checks cannot validate every device or its performance.
 
-JavaScript syntax, local asset/import paths, walkthrough frame inventory and a non-browser DOM interaction check. Real WebGL rendering and browser visual/interaction QA require a browser review. Motion preferences, touch controls, semantic buttons, native dialog focus containment, close-on-Escape and image fallbacks are implemented.
+Private review delivery is separate from public launch. This version makes no claims about commissioned clients, app-store availability, user numbers or measured commercial outcomes.
