@@ -1,3 +1,4 @@
 import {defineConfig} from 'vite';
 import {resolve} from 'node:path';
-export default defineConfig({build:{rollupOptions:{input:Object.fromEntries(['index','404','work/sarkar/index','work/solstice/index','work/rouge/index','work/namarupa/index','work/labverse/index','work/virat/index','work/meadow/index','work/landings/index','work/winter/index'].map(p=>[p,resolve(__dirname,p+'.html')]))}}});
+const pages=['index','404','main/index',...['sarkar','solstice','menu','namarupa','lab'].map(p=>'main/'+p+'/index'),...['sarkar','solstice','rouge','namarupa','labverse','virat','meadow','landings','winter'].map(p=>'work/'+p+'/index')];
+export default defineConfig({build:{rollupOptions:{input:Object.fromEntries(pages.map(p=>[p,resolve(__dirname,p+'.html')]))}}});

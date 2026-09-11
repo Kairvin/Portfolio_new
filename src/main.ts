@@ -1,29 +1,49 @@
 import './style.css';
-import {projects} from './project-seed.js';
+import {collection,projectPath} from './collection.js';
 import {profile} from './profile';
-const $=(s:string)=>document.querySelector<HTMLElement>(s);
-const route=(id:string)=>`/work/${id}/`;
-const image=(p:any)=>`/assets/${p.image||'meadow.webp'}`;
-if($('#stories'))$('#stories')!.innerHTML=projects.slice(0,5).map((p:any,i:number)=>`<section class="story" id="${p.id}"><div class="story-inner"><div class="story-copy"><p class="project-meta"><b>0${i+1}</b> ${p.category}</p><h2>${p.title}</h2><p class="story-desc">${p.description}</p><a class="underlink" href="${route(p.id)}">Project details <span>↗</span></a><p class="project-type">${p.tags.join(' / ')}</p></div><div class="project-stage scene-host" data-scene="${p.id}"><span class="stage-watermark" aria-hidden="true">${p.word}</span><img class="poster" src="${image(p)}" alt="${p.title} project preview" loading="lazy"><div class="stage-caption"><span>${p.caption}</span><span>0${i+1} / 05</span></div></div><div class="stage-progress"><i></i></div></div></section>`).join('');
-if($('#explorations'))$('#explorations')!.innerHTML=`<a class="editorial" href="${route('virat')}"><img src="/assets/virat.webp" alt="Virat Kohli editorial portrait" loading="lazy"><div><p>Independent editorial concept</p><h3>Beyond<br>the boundary.</h3><p>Sport, identity, and a story in motion.</p><span class="underlink">Explore the project ↗</span></div></a><div class="exploration-grid">${[{id:'meadow',title:'A living meadow',image:'meadow.webp',copy:'Wind, wildflowers, and room to wander.'},{id:'landings',title:'Earth',image:'earth.webp',copy:'A closer look at our little blue world.'},{id:'winter',title:'Winter',image:'winter.jpg',copy:'A study in atmosphere and interaction.'}].map(p=>`<a class="exploration" href="${route(p.id)}"><div class="exploration-image"><img src="/assets/${p.image}" alt="${p.title}" loading="lazy"></div><h3>${p.title} ↗</h3><p>${p.copy}</p></a>`).join('')}</div>`;
-let reduced=matchMedia('(prefers-reduced-motion: reduce)').matches;
-try{const stored=localStorage.getItem('portfolio-motion');if(stored!==null)reduced=stored==='off'}catch{}
-function motion(){document.body.classList.toggle('reduce-motion',reduced);const b=$('#motion');if(b){b.textContent=reduced?'Motion off':'Motion on';b.setAttribute('aria-pressed',String(reduced))}window.dispatchEvent(new CustomEvent('portfolio-motion',{detail:reduced}))}
-motion();$('#motion')?.addEventListener('click',()=>{reduced=!reduced;try{localStorage.setItem('portfolio-motion',reduced?'off':'on')}catch{}motion()});
-const actions=$('#contact-actions');if(actions){if(profile.email){actions.innerHTML=`<a class="contact-button" href="mailto:${profile.email}">Email me ↗</a><button class="copy-email">Copy email</button>`;$('.copy-email')?.addEventListener('click',async()=>{let text='Email copied';try{await navigator.clipboard.writeText(profile.email)}catch{text='Please copy the email address from the email link.'}const a=$('#announcement')!;a.textContent=text;a.classList.add('show');setTimeout(()=>a.classList.remove('show'),2500)})}else actions.innerHTML='<p class="contact-pending">Contact details will be available here soon.</p>'}
-const detailId=document.body.dataset.project;
-if(detailId){const live=(profile.projectUrls as Record<string,string>)[detailId];if(live&&/^https:\/\//.test(live)){document.querySelectorAll<HTMLAnchorElement>('[data-live]').forEach(a=>{a.href=live;a.hidden=false})}}
-for(const p of projects.slice(0,5)){const live=(profile.projectUrls as Record<string,string>)[p.id];if(live&&/^https:\/\//.test(live)){const a=document.createElement('a');a.className='live-link';a.textContent='Visit live project ↗';a.href=live;a.target='_blank';a.rel='noopener noreferrer';document.querySelector(`#${p.id} .story-copy`)?.append(a)}}
-
-const uiControls=document.querySelector<HTMLElement>('.detail-controls');
-uiControls?.addEventListener('click',e=>{const b=(e.target as HTMLElement).closest<HTMLButtonElement>('button');if(!b)return;const host=document.querySelector<HTMLElement>('.detail-preview')!;if(b.dataset.turn)document.dispatchEvent(new CustomEvent('portfolio-turn',{detail:Number(b.dataset.turn)}));if(b.dataset.cap!==undefined){host.dataset.cap=host.dataset.cap==='open'?'closed':'open';b.setAttribute('aria-pressed',String(host.dataset.cap==='open'));b.textContent=host.dataset.cap==='open'?'Close cap':'Lift cap'}if(b.dataset.screen){host.dataset.screen=b.dataset.screen;const img=host.querySelector<HTMLImageElement>('.poster');if(img)img.src='/assets/app-'+b.dataset.screen+'.webp';uiControls.querySelectorAll('[data-screen]').forEach(el=>el.setAttribute('aria-pressed',String(el===b)))}if(b.dataset.dish){host.querySelector<HTMLImageElement>('img')!.src='/assets/'+b.dataset.dish}document.dispatchEvent(new Event('portfolio-control'))});
-let villaSerial=0;const cache=new Map<number,Promise<string|null>>();function villaFrame(n:number,img:HTMLImageElement){const serial=++villaSerial;if(!cache.has(n)){cache.set(n,new Promise(resolve=>{const i=new Image();i.onload=()=>resolve(i.src);i.onerror=()=>resolve(null);i.src='/assets/villa/'+String(n).padStart(2,'0')+'.jpg'}));if(cache.size>12)cache.delete(cache.keys().next().value!)}cache.get(n)!.then(src=>{if(src&&serial===villaSerial)img.src=src})}
-document.querySelector<HTMLInputElement>('#walkthrough')?.addEventListener('input',e=>villaFrame(Number((e.target as HTMLInputElement).value),document.querySelector('.detail-preview img')!));
-if($('#stories')){
- const index=document.createElement('nav');index.className='chapter-index';index.setAttribute('aria-label','Project chapters');index.innerHTML=projects.slice(0,5).map((p:any,i:number)=>`<a href="#${p.id}" aria-label="${p.title}">0${i+1}</a>`).join('');document.body.append(index);
- import('gsap').then(async({gsap})=>{const {ScrollTrigger}=await import('gsap/ScrollTrigger');gsap.registerPlugin(ScrollTrigger);const mm=gsap.matchMedia();function setup(){mm.revert();if(reduced)return;mm.add('(min-width:768px)',()=>{gsap.from('.hero-title',{opacity:0,y:14,duration:.7,ease:'power3.out'});document.querySelectorAll<HTMLElement>('.story').forEach(story=>{const stage=story.querySelector<HTMLElement>('.project-stage')!;const img=stage.querySelector<HTMLImageElement>('.poster')!;gsap.to(story.querySelector('.stage-progress i'),{scaleX:1,ease:'none',scrollTrigger:{trigger:story,start:'top top',end:'bottom bottom',scrub:.35,onUpdate:self=>{stage.dataset.progress=String(self.progress);if(story.id==='solstice'){villaFrame(Math.round(Math.max(0,(self.progress-.35)/.65)*49),img)}else if(story.id==='rouge'){img.style.transform=`translateY(${(1-self.progress)*50}px)`}}}})})})}setup();addEventListener('portfolio-motion',setup);});
- const obs=new IntersectionObserver(entries=>{for(const e of entries){if(e.isIntersecting){document.querySelectorAll('.chapter-index a').forEach(a=>a.classList.toggle('active',a.getAttribute('href')==='#'+e.target.id))}}} ,{rootMargin:'-30% 0px -30% 0px'});document.querySelectorAll('.story').forEach(s=>obs.observe(s));addEventListener('scroll',()=>{const first=$('.story'),last=document.querySelector<HTMLElement>('.story:last-child');document.body.classList.toggle('in-work',!!first&&!!last&&first.getBoundingClientRect().top<innerHeight*.5&&last.getBoundingClientRect().bottom>innerHeight*.5)},{passive:true});
+const root=document.documentElement;
+// The gallery is always animated; preferences from the retired toggle are ignored.
+let navigating=false;
+const destination=document.querySelector<HTMLElement>('#transition-destination');
+export function navigateToProject(id:string){const p=collection.find(p=>p.id===id);if(p)navigate(projectPath(id),p.title)}
+function navigate(path:string,title:string){
+ if(navigating)return;navigating=true;
+ if(destination)destination.textContent=title;
+ root.classList.add('leaving');document.body.setAttribute('aria-busy','true');
+ try{sessionStorage.setItem('portfolio-arrival',title)}catch{}
+ // Cover the old scene while the browser starts fetching the destination.
+ const link=document.createElement('link');link.rel='prefetch';link.href=path;document.head.append(link);
+ setTimeout(()=>location.assign(path),200);
 }
-if(document.querySelector('.scene-host'))import('./gallery').then(m=>m.startGallery()).catch(()=>{document.querySelector('.loading')?.remove();document.querySelectorAll('.interact').forEach(el=>{el.textContent='Preview unavailable';el.setAttribute('disabled','')})});
-
-matchMedia('(prefers-reduced-motion: reduce)').addEventListener('change',e=>{let explicit=false;try{explicit=localStorage.getItem('portfolio-motion')!==null}catch{}if(!explicit){reduced=e.matches;motion()}});
+document.addEventListener('click',e=>{
+ const a=(e.target as Element).closest<HTMLAnchorElement>('a[href]');if(!a||e.defaultPrevented||e.metaKey||e.ctrlKey||e.shiftKey||e.altKey||e.button!==0||a.target==='_blank'||a.hasAttribute('download'))return;
+ const url=new URL(a.href,location.href);if(url.origin!==location.origin||url.hash||url.pathname===location.pathname)return;
+ if(url.pathname==='/'||url.pathname.startsWith('/main/')){e.preventDefault();navigate(url.pathname,collection.find(p=>projectPath(p.id)===url.pathname)?.title||'The collection')}
+});
+addEventListener('portfolio-open',e=>navigateToProject((e as CustomEvent).detail));
+addEventListener('pageshow',e=>{if(e.persisted){navigating=false;root.classList.remove('leaving','arriving');document.body.removeAttribute('aria-busy');try{sessionStorage.removeItem('portfolio-arrival')}catch{}}});
+try{const title=sessionStorage.getItem('portfolio-arrival');if(title&&destination)destination.textContent=title}catch{}
+for(const a of document.querySelectorAll<HTMLAnchorElement>('[data-email]')){if(profile.email){a.href='mailto:'+profile.email;a.hidden=false}}
+const projectId=document.body.dataset.project;
+if(projectId){const live=profile.projectUrls[projectId];if(live&&/^https:\/\//.test(live))document.querySelectorAll<HTMLAnchorElement>('[data-live]').forEach(a=>{a.href=live;a.hidden=false})}
+const controls=document.querySelector('.detail-controls');
+controls?.addEventListener('click',e=>{const b=(e.target as Element).closest<HTMLButtonElement>('button');if(!b)return;
+ if(b.dataset.turn)document.dispatchEvent(new CustomEvent('portfolio-turn',{detail:Number(b.dataset.turn)}));
+ if(b.hasAttribute('data-cap')){const open=b.getAttribute('aria-pressed')!=='true';b.setAttribute('aria-pressed',String(open));b.textContent=open?'Close cap':'Lift cap';document.dispatchEvent(new CustomEvent('portfolio-cap',{detail:open}))}
+ if(b.dataset.screen){document.dispatchEvent(new CustomEvent('portfolio-screen',{detail:Number(b.dataset.screen)}));controls.querySelectorAll('[data-screen]').forEach(el=>el.setAttribute('aria-pressed',String(el===b)))}
+});
+let frameRequest=0;const frames=new Map<number,HTMLImageElement>();
+const slider=document.querySelector<HTMLInputElement>('#walkthrough');
+slider?.addEventListener('input',()=>{const n=Number(slider.value),request=++frameRequest;const show=()=>{if(request===frameRequest){document.querySelector<HTMLImageElement>('.detail-preview .poster')!.src=frames.get(n)!.src;const output=document.querySelector('output');if(output)output.textContent=`${Math.round(n/49*100)}%`}};
+ if(frames.get(n)?.complete){show();return}const img=new Image();frames.set(n,img);img.onload=show;img.src='/assets/villa/'+String(n).padStart(2,'0')+'.jpg';if(frames.size>15)frames.delete(frames.keys().next().value!);
+});
+const sceneHost=document.querySelector<HTMLElement>('#gallery, .detail-preview[data-scene]');
+const sceneReady=sceneHost?import('./gallery').then(m=>m.startGallery(sceneHost)).catch(()=>{sceneHost.querySelector('.gallery-loading')?.remove();const fallback=sceneHost.querySelector<HTMLElement>('.gallery-fallback');if(fallback)fallback.hidden=false;sceneHost.classList.add('scene-failed')}):Promise.resolve();
+const menu=document.querySelector<HTMLIFrameElement>('.menu-preview');
+const imagesReady=Promise.allSettled(Array.from(document.querySelectorAll<HTMLImageElement>('.detail-preview .poster')).map(img=>img.decode()));
+const menuReady=menu?new Promise<void>(resolve=>{if(menu.contentDocument?.readyState==='complete')resolve();else menu.addEventListener('load',()=>resolve(),{once:true})}):Promise.resolve();
+Promise.race([Promise.allSettled([sceneReady,menuReady,imagesReady,document.fonts.ready]),new Promise(resolve=>setTimeout(resolve,10000))]).then(()=>{
+ root.classList.remove('arriving');document.body.removeAttribute('aria-busy');try{sessionStorage.removeItem('portfolio-arrival')}catch{}
+});
+// If a navigation is cancelled or restored, the cover must not trap the visitor.
+addEventListener('pagehide',()=>{navigating=false});

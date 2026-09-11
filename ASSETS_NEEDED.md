@@ -1,7 +1,15 @@
-# Before public launch
+# Remaining inputs
 
-Add the public business email and the nine live project links to `src/profile.ts`. Empty URLs intentionally hide the live-project buttons.
+## Namarupa iPhone images
 
-Confirm the name and biography in `index.html`, and the role/contribution and concept-status copy in `src/project-seed.js`. Original supplied asset ownership remains unchanged. Add any missing credits before sharing publicly.
+Provide the iPhone-only images you want displayed, preferably transparent PNG or WebP with no surrounding poster, heading or presentation board. Include the complete phone edges and identify the preferred cover image. The current phone uses the original app icon as a temporary visual; the previous app presentation poster is removed.
 
-The current portfolio uses real project assets as focused previews. Full website/app walkthrough recordings, a lab room-to-equipment recording, public contact, live URL verification and real-device performance checks remain launch follow-ups. No projects have been presented as commissioned work, and no outcome metrics have been invented.
+## Contact and project destinations
+
+Provide the business email you want visible and any working live demo URLs for Sarkar, Solstice, Maison Rostand, Namarupa and LabVerse. Configure them in `src/profile.ts`; empty fields hide their links.
+
+## Optional additions
+
+Short real-project recordings can extend the project pages, especially the full LabVerse room and the app's main flows. Confirm any asset credits and contribution wording before sharing beyond private review.
+
+The experiments collection is on hold and has no homepage section. A future name and selection can be supplied separately.
