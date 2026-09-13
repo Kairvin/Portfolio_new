@@ -6,9 +6,9 @@ The homepage is a black and gray hero with a portrait constructed from literal z
 
 Edit `index.html`, `src/hero.css`, `src/hero.ts`, `src/binary-particles.ts`, and `src/binary-face.ts`. The reference was transcribed during authoring into a sparse character layout and gray ink values in TypeScript. The renderer calls `fillText` with only `0` or `1`. The homepage has no image tags, image decoding, textures, `drawImage`, image fallback, external font, or image asset dependencies. The previous portrait PNG has been removed.
 
-Desktop uses 2,146 characters; mobile uses a coarser layout with larger characters for legibility. Rendering stops after the animation settles, resumes for pointer interaction, and pauses in hidden tabs. Automatic motion respects the system preference; Rebuild explicitly requests the full entrance.
+Desktop uses 2,146 characters; mobile uses a coarser layout with larger characters for legibility. Rendering stops after the animation settles, resumes for pointer interaction, and pauses in hidden tabs. Every page load and reload plays the full entrance, as does Rebuild. This explicitly requested entrance also runs with reduced motion enabled; pointer effects remain disabled for that preference.
 
-Validation: TypeScript and production build pass. The actual renderer was exercised with a native Canvas implementation: literal character output, intermediate fall frames, final settlement, idle frame shutdown, pointer displacement and exact restoration, repeated rebuilds, reduced-motion startup, explicit replay, and mobile density all passed. Rendered desktop, mobile, and mid-animation frames were visually inspected. Browser layout and physical-device performance remain unmeasured.
+Validation: TypeScript and production build pass. The actual renderer was exercised with a native Canvas implementation: literal character output, intermediate fall frames, final settlement, idle frame shutdown, pointer displacement and exact restoration, repeated rebuilds, page-load replay, explicit replay, and mobile density all passed. Rendered desktop, mobile, and mid-animation frames were visually inspected. Browser layout and physical-device performance remain unmeasured.
 
 The earlier rotating 3D collection remains at `/main/` with its existing project routes while the redesign proceeds section by section.
 

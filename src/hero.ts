@@ -14,7 +14,7 @@ if (context) {
   let grains = createGrains(compact.matches);
   let frame = 0, last = 0, elapsed = 0, pointerUntil = 0;
   let pointer: { x: number; y: number } | null = null;
-  let forming = !reducedMotion.matches;
+  let forming = true;
   let drawOnce = true;
   const colors = Array.from({length: 256}, (_, n) => `rgb(${n}, ${n}, ${n})`);
 
@@ -94,8 +94,8 @@ if (context) {
     if (!frame) last = 0;
     schedule();
   });
-  // Rebuild is an explicit request to watch the fall, including when the OS
-  // suppresses automatic motion. Automatic entrances still respect that setting.
+  // Both page loads and Rebuild play the full entrance, as requested.
+  // Pointer effects and live preference changes still respect reduced motion.
   rebuild.addEventListener('click', () => restart(true));
   reducedMotion.addEventListener('change', () => restart(!reducedMotion.matches));
   compact.addEventListener('change', () => restart(false));
@@ -103,5 +103,5 @@ if (context) {
     if (document.hidden) { cancelAnimationFrame(frame); frame = 0; }
     else { last = 0; if (forming || pointer || drawOnce || grains.some(g => g.ox || g.oy)) schedule(); }
   });
-  restart(!reducedMotion.matches);
+  restart(true);
 }
