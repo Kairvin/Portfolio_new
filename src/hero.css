@@ -1,0 +1,101 @@
+@font-face {
+  font-family: 'Portfolio Sans';
+  src: url('/assets/sans.woff2') format('woff2');
+  font-display: swap;
+}
+:root {
+  color-scheme: dark;
+  --black: #050505;
+  --charcoal: #151515;
+  --white: #f4f4f4;
+  --silver: #bcbcbc;
+  --gray: #858585;
+  font-family: 'Portfolio Sans', 'Helvetica Neue', sans-serif;
+  background: var(--black);
+  color: var(--white);
+  -webkit-font-smoothing: antialiased;
+}
+* { box-sizing: border-box; }
+body { margin: 0; }
+::selection { background: #dedede; color: #050505; }
+.hero {
+  min-height: 100svh;
+  padding: clamp(32px, 5vw, 80px);
+  display: grid;
+  grid-template-columns: minmax(0, 1.12fr) minmax(0, 1fr);
+  align-items: center;
+  gap: clamp(36px, 6vw, 100px);
+  background: radial-gradient(ellipse at 76% 48%, #151515 0%, #0a0a0a 36%, #050505 70%);
+}
+.portrait {
+  width: 100%;
+  max-width: 640px;
+  aspect-ratio: 608 / 640;
+  margin: 0 0 0 auto;
+  position: relative;
+  isolation: isolate;
+  mix-blend-mode: screen;
+}
+.portrait-fallback, .portrait-canvas {
+  display: block;
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+}
+.portrait-canvas { opacity: 0; }
+.portrait.is-ready .portrait-canvas { opacity: 1; }
+.portrait.is-ready .portrait-fallback { visibility: hidden; }
+.introduction { padding: 10px 0 0; max-width: 510px; }
+h1, p { margin: 0; }
+h1 { font-weight: 400; }
+.hello {
+  display: block;
+  font-size: clamp(88px, 9vw, 142px);
+  line-height: 1;
+  letter-spacing: -0.065em;
+  margin: 0 0 35px -0.065em;
+}
+.name {
+  display: block;
+  font-size: clamp(34px, 3.55vw, 56px);
+  line-height: 1.18;
+  letter-spacing: -0.045em;
+}
+.role {
+  color: var(--silver);
+  font-size: clamp(25px, 2.65vw, 40px);
+  line-height: 1.32;
+  letter-spacing: -0.035em;
+  margin-top: 14px;
+}
+.description {
+  color: var(--gray);
+  font-size: clamp(16px, 1.3vw, 20px);
+  line-height: 1.6;
+  letter-spacing: -0.015em;
+  margin-top: 30px;
+}
+@media (min-width: 1600px) {
+  .hero { padding-inline: max(80px, calc((100vw - 1450px) / 2)); }
+}
+@media (max-width: 700px) {
+  .hero {
+    grid-template-columns: minmax(0, 1fr);
+    padding: 20px 30px 54px;
+    gap: 16px;
+    align-content: center;
+    background: radial-gradient(ellipse at 75% 77%, #141414, #050505 68%);
+  }
+  .portrait { max-width: 390px; width: min(100%, 45svh); margin: 0 auto; }
+  .introduction { width: min(100%, 390px); margin: 0 auto; padding: 0 12px; }
+  .hello { font-size: 4.75rem; margin-bottom: 20px; }
+  .name { font-size: 2.25rem; }
+  .role { font-size: 1.625rem; margin-top: 9px; }
+  .description { font-size: 1rem; margin-top: 20px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .portrait-canvas { display: none; }
+  .portrait.is-ready .portrait-fallback { visibility: visible; }
+}

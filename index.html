@@ -1,18 +1,27 @@
 <!doctype html>
-<html lang="en"><head>
-<meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#050505">
-<title>Kairvin — Objects into experiences</title><meta name="description" content="Explore a rotating collection of websites, apps and interactive 3D experiences by Kairvin.">
-<link rel="preload" href="/assets/display.woff2" as="font" type="font/woff2" crossorigin><link rel="preload" href="/assets/sans.woff2" as="font" type="font/woff2" crossorigin>
-<script>try{if(sessionStorage.getItem('portfolio-arrival'))document.documentElement.classList.add('arriving')}catch{}</script>
-<script type="module" src="/src/main.ts"></script></head>
-<body data-view="collection">
-<a class="skip" href="#collection-links">Skip to projects</a>
-<header><a class="brand" href="/" aria-label="Kairvin, home">kairvin<span>•</span></a><nav aria-label="Main navigation"><a href="/">The collection</a><a data-email hidden>Let’s talk <span>↗</span></a></nav></header>
-<main class="collection-page">
-<div class="collection-intro"><p class="intro">Independent design & creative development</p><h1>Ideas you can<br><em>interact with.</em></h1><p class="hero-description">Websites, apps, and 3D experiences<br>for brands with something to say.</p>
-<div class="project-peek" aria-live="polite" aria-atomic="true"><p class="peek-kind">A collection to explore</p><h2 class="peek-title">Take a closer look.</h2><p class="peek-description">Hover over an object to discover it.<br>Select it to step inside the project.</p></div>
-<nav id="collection-links" class="project-links" aria-label="Projects"><a href="/main/sarkar/" data-project-link="sarkar" aria-label="Explore Sarkar: Fragrance experience">Sarkar</a><a href="/main/solstice/" data-project-link="solstice" aria-label="Explore Solstice: Architectural storytelling">Solstice</a><a href="/main/menu/" data-project-link="rouge" aria-label="Explore Maison Rostand: Interactive restaurant menu">Maison Rostand</a><a href="/main/namarupa/" data-project-link="namarupa" aria-label="Explore Namarupa: Mobile application">Namarupa</a><a href="/main/lab/" data-project-link="labverse" aria-label="Explore LabVerse: Interactive laboratory">LabVerse</a></nav></div>
-<div id="gallery" class="gallery-stage" aria-label="Rotating 3D project collection"><div class="gallery-loading" role="status">Arranging the collection<span></span></div><div class="gallery-fallback" hidden><a href="/main/sarkar/"><img src="/assets/bottle.webp" alt="Sarkar"><span>Sarkar</span></a><a href="/main/solstice/"><img src="/assets/solstice-exterior.webp" alt="Solstice"><span>Solstice</span></a><a href="/main/menu/"><img src="/assets/menu-spread.webp" alt="Maison Rostand"><span>Maison Rostand</span></a><a href="/main/namarupa/"><img src="/assets/namarupa-icon.png" alt="Namarupa"><span>Namarupa</span></a><a href="/main/lab/"><img src="/assets/stereo-microscope.webp" alt="LabVerse"><span>LabVerse</span></a></div><p class="gallery-hint">Hover to discover · Click to enter</p></div>
-</main><footer><span>A collection of ideas, made real.</span><span>Drag to turn the collection</span></footer>
-<div class="scene-transition" id="scene-transition" role="status" aria-live="polite"><div class="transition-mark" aria-hidden="true"></div><p>Preparing the scene</p><span id="transition-destination">A closer look awaits.</span></div>
-</body></html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#050505">
+  <meta name="description" content="Kairvin is a web designer and creative developer, designing and building websites that feel different.">
+  <title>Kairvin — Web designer & creative developer</title>
+  <link rel="preload" href="/assets/sans.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="/assets/binary-portrait.png" as="image">
+  <link rel="stylesheet" href="/src/hero.css">
+  <script type="module" src="/src/hero.ts"></script>
+</head>
+<body>
+  <main class="hero" aria-labelledby="introduction">
+    <figure class="portrait" aria-label="A portrait of Kairvin formed from falling zeros and ones">
+      <img class="portrait-fallback" src="/assets/binary-portrait.png" alt="Kairvin’s face formed from zeros and ones" width="1216" height="1280" fetchpriority="high">
+      <canvas class="portrait-canvas" aria-hidden="true"></canvas>
+    </figure>
+    <div class="introduction">
+      <h1 id="introduction"><span class="hello">Hi!</span><span class="name">I’m Kairvin.</span></h1>
+      <p class="role">A web designer &amp;<br>creative developer.</p>
+      <p class="description">I design and build websites<br>that feel different.</p>
+    </div>
+  </main>
+</body>
+</html>

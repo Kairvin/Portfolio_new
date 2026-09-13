@@ -1,11 +1,11 @@
 import {readFileSync,writeFileSync,mkdirSync} from 'node:fs';
 import {projects} from '../src/project-seed.js';
 import {collection,projectPath} from '../src/collection.js';
-let root=readFileSync('index.html','utf8');
+let root=readFileSync('scripts/collection.html','utf8');
 const links=collection.map(p=>`<a href="${projectPath(p.id)}" data-project-link="${p.id}" aria-label="Explore ${p.title}: ${p.kind}">${p.title}</a>`).join('');
 root=root.replace(/<nav id="collection-links"[\s\S]*?<\/nav>/,`<nav id="collection-links" class="project-links" aria-label="Projects">${links}</nav>`);
 root=root.replace(/<div class="gallery-fallback"[\s\S]*?<\/div>/,`<div class="gallery-fallback" hidden>${collection.map(p=>`<a href="${projectPath(p.id)}"><img src="/assets/${p.image}" alt="${p.title}"><span>${p.title}</span></a>`).join('')}</div>`);
-writeFileSync('index.html',root);mkdirSync('main',{recursive:true});writeFileSync('main/index.html',root);
+mkdirSync('main',{recursive:true});writeFileSync('main/index.html',root);
 const header=root.match(/<header>[\s\S]*?<\/header>/)[0],footer=root.match(/<footer>[\s\S]*?<\/footer>/)[0].replace('Drag to turn the collection','Independent design & creative development'),transition=root.match(/<div class="scene-transition"[\s\S]*?<\/div>\s*<\/body>/)[0].replace('</body>','');
 for(let i=0;i<collection.length;i++){
  const entry=collection[i],p=structuredClone(projects.find(x=>x.id===entry.id)),id=p.id;
