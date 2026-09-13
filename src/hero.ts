@@ -51,11 +51,10 @@ if (context) {
         if (!grain.settled) waiting++;
         continue;
       }
-      if (!reducedMotion.matches) {
-        // Two small simulation steps keep the spring stable after slow frames.
-        moving = moveGrain(grain, dt / 2, pointer) || moving;
-        moving = moveGrain(grain, dt / 2, pointer) || moving;
-      }
+      // The requested direct pointer interaction is enabled for every visitor.
+      // Two small simulation steps keep the spring stable after slow frames.
+      moving = moveGrain(grain, dt / 2, pointer) || moving;
+      moving = moveGrain(grain, dt / 2, pointer) || moving;
       ctx.fillStyle = colors[grain.tone];
       ctx.fillText(grain.digit, grain.tx + grain.ox, grain.ty + grain.oy);
     }
@@ -77,17 +76,26 @@ if (context) {
     configureCanvas();
     schedule();
   }
-  canvas.addEventListener('pointermove', event => {
-    if (reducedMotion.matches || event.pointerType === 'touch') return;
+  function repel(event: PointerEvent) {
+    if (event.pointerType === 'touch') return;
     const rect = canvas.getBoundingClientRect();
     pointer = { x: (event.clientX - rect.left) / rect.width * WIDTH, y: (event.clientY - rect.top) / rect.height * HEIGHT };
     pointerUntil = Infinity;
     if (!frame) last = 0;
     schedule();
-  });
-  canvas.addEventListener('pointerleave', () => { pointer = null; schedule(); });
+  }
+  function release() {
+    pointer = null;
+    if (!frame) last = 0;
+    schedule();
+  }
+  canvas.addEventListener('pointerenter', repel);
+  canvas.addEventListener('pointermove', repel);
+  canvas.addEventListener('pointerleave', release);
+  canvas.addEventListener('pointercancel', release);
+  window.addEventListener('blur', release);
   canvas.addEventListener('pointerdown', event => {
-    if (reducedMotion.matches) return;
+    if (event.pointerType !== 'touch') { repel(event); return; }
     const rect = canvas.getBoundingClientRect();
     pointer = { x: (event.clientX - rect.left) / rect.width * WIDTH, y: (event.clientY - rect.top) / rect.height * HEIGHT };
     pointerUntil = performance.now() + 180;
@@ -95,12 +103,12 @@ if (context) {
     schedule();
   });
   // Both page loads and Rebuild play the full entrance, as requested.
-  // Pointer effects and live preference changes still respect reduced motion.
+  // Direct pointer repulsion also stays enabled, as explicitly requested.
   rebuild.addEventListener('click', () => restart(true));
   reducedMotion.addEventListener('change', () => restart(!reducedMotion.matches));
   compact.addEventListener('change', () => restart(false));
   document.addEventListener('visibilitychange', () => {
-    if (document.hidden) { cancelAnimationFrame(frame); frame = 0; }
+    if (document.hidden) { pointer = null; cancelAnimationFrame(frame); frame = 0; }
     else { last = 0; if (forming || pointer || drawOnce || grains.some(g => g.ox || g.oy)) schedule(); }
   });
   restart(true);

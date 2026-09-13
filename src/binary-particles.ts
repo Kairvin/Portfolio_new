@@ -41,8 +41,8 @@ export function moveGrain(grain: Grain, dt: number, pointer: {x: number; y: numb
   if (pointer) {
     const dx = grain.tx + grain.ox - pointer.x, dy = grain.ty + grain.oy - pointer.y;
     const distance = Math.hypot(dx, dy);
-    if (distance < 85) {
-      const force = (1 - distance / 85) * 3600;
+    if (distance < 115) {
+      const force = (1 - distance / 115) * 18000;
       fx = (distance > .1 ? dx / distance : 1) * force;
       fy = (distance > .1 ? dy / distance : -1) * force;
     }
@@ -51,7 +51,7 @@ export function moveGrain(grain: Grain, dt: number, pointer: {x: number; y: numb
   grain.vy += (-110 * grain.oy - 16 * grain.vy + fy) * dt;
   grain.ox += grain.vx * dt;
   grain.oy += grain.vy * dt;
-  if (!pointer && Math.abs(grain.ox) + Math.abs(grain.oy) + Math.abs(grain.vx) + Math.abs(grain.vy) < .04) {
+  if (fx === 0 && fy === 0 && Math.abs(grain.ox) + Math.abs(grain.oy) + Math.abs(grain.vx) + Math.abs(grain.vy) < .04) {
     grain.ox = grain.oy = grain.vx = grain.vy = 0;
   }
   return grain.ox !== 0 || grain.oy !== 0 || grain.vx !== 0 || grain.vy !== 0;
