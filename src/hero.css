@@ -1,8 +1,3 @@
-@font-face {
-  font-family: 'Portfolio Sans';
-  src: url('/assets/sans.woff2') format('woff2');
-  font-display: swap;
-}
 :root {
   color-scheme: dark;
   --black: #050505;
@@ -10,7 +5,7 @@
   --white: #f4f4f4;
   --silver: #bcbcbc;
   --gray: #858585;
-  font-family: 'Portfolio Sans', 'Helvetica Neue', sans-serif;
+  font-family: 'Helvetica Neue', Helvetica, Arial, sans-serif;
   background: var(--black);
   color: var(--white);
   -webkit-font-smoothing: antialiased;
@@ -30,23 +25,20 @@ body { margin: 0; }
 .portrait {
   width: 100%;
   max-width: 640px;
-  aspect-ratio: 608 / 640;
+  aspect-ratio: 600 / 720;
   margin: 0 0 0 auto;
   position: relative;
   isolation: isolate;
   mix-blend-mode: screen;
 }
-.portrait-fallback, .portrait-canvas {
+.portrait-canvas {
   display: block;
   position: absolute;
   inset: 0;
   width: 100%;
   height: 100%;
-  object-fit: contain;
 }
-.portrait-canvas { opacity: 0; }
-.portrait.is-ready .portrait-canvas { opacity: 1; }
-.portrait.is-ready .portrait-fallback { visibility: hidden; }
+
 .introduction { padding: 10px 0 0; max-width: 510px; }
 h1, p { margin: 0; }
 h1 { font-weight: 400; }
@@ -95,7 +87,11 @@ h1 { font-weight: 400; }
   .role { font-size: 1.625rem; margin-top: 9px; }
   .description { font-size: 1rem; margin-top: 20px; }
 }
-@media (prefers-reduced-motion: reduce) {
-  .portrait-canvas { display: none; }
-  .portrait.is-ready .portrait-fallback { visibility: visible; }
-}
+
+.portrait { overflow: hidden; }
+.portrait-canvas { cursor: crosshair; }
+.portrait figcaption { position: absolute; bottom: 0; left: 0; right: 0; text-align: center; }
+.rebuild { color: #a0a0a0; background: none; border: 0; font: inherit; font-size: 0.875rem; padding: 12px 18px; cursor: pointer; }
+.rebuild span { margin-left: 6px; font-size: 1.125rem; }
+.rebuild:focus-visible { outline: 1px solid #eee; outline-offset: -4px; border-radius: 4px; }
+@media (hover: hover) and (pointer: fine) { .rebuild:hover { color: #fff; } }

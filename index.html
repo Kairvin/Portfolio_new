@@ -6,16 +6,14 @@
   <meta name="theme-color" content="#050505">
   <meta name="description" content="Kairvin is a web designer and creative developer, designing and building websites that feel different.">
   <title>Kairvin — Web designer & creative developer</title>
-  <link rel="preload" href="/assets/sans.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="preload" href="/assets/binary-portrait.png" as="image">
   <link rel="stylesheet" href="/src/hero.css">
   <script type="module" src="/src/hero.ts"></script>
 </head>
 <body>
   <main class="hero" aria-labelledby="introduction">
     <figure class="portrait" aria-label="A portrait of Kairvin formed from falling zeros and ones">
-      <img class="portrait-fallback" src="/assets/binary-portrait.png" alt="Kairvin’s face formed from zeros and ones" width="1216" height="1280" fetchpriority="high">
       <canvas class="portrait-canvas" aria-hidden="true"></canvas>
+      <figcaption><button class="rebuild" type="button" aria-label="Rebuild the portrait with falling zeros and ones">Rebuild <span aria-hidden="true">↻</span></button></figcaption>
     </figure>
     <div class="introduction">
       <h1 id="introduction"><span class="hello">Hi!</span><span class="name">I’m Kairvin.</span></h1>
