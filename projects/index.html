@@ -1,0 +1,41 @@
+<!doctype html>
+<html lang="en"><head>
+  <meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#08121d">
+  <meta name="description" content="Explore Kairvin’s projects on a night street. Fragrance, architecture, an illustrated menu, and an interactive laboratory.">
+  <title>Projects after hours — Kairvin</title>
+  <link rel="stylesheet" href="/src/projects.css"><link rel="preload" as="image" href="/assets/street/overview.webp">
+  <script type="module" src="/src/projects.ts"></script>
+</head><body>
+  <a class="skip-link" href="#project-picker">Skip to projects</a>
+  <main class="project-street" aria-label="Projects on a night street">
+    <div class="street-stage" id="street-stage">
+      <img class="street-poster" src="/assets/street/overview.webp" width="1600" height="1000" alt="A rain-lit night street with billboards for Sarkar, Solstice, Maison Rostand, and LabVerse">
+      <canvas id="street-canvas" aria-label="Interactive project street. Drag horizontally or use the project controls below."></canvas>
+    </div>
+    <header class="street-header">
+      <a class="home-link" href="/" aria-label="Kairvin — home">Kairvin<span aria-hidden="true">.</span></a><span class="page-label">Projects</span>
+      <div class="scene-tools"><button id="street-overview" type="button">Street view</button></div>
+    </header>
+    <p class="street-status" role="status" id="street-status">Opening the street…</p>
+    <div class="street-bottom">
+      <section class="project-caption" aria-live="polite" aria-atomic="true">
+        <p class="project-kind" id="project-kind">Websites &amp; interactive experiences</p><h1 id="project-title">After hours</h1>
+        <p class="project-description" id="project-description">Drag the street or choose a project.</p>
+        <a class="project-open" id="project-open" href="/main/sarkar/" hidden>View project <span aria-hidden="true">↗</span></a>
+      </section>
+      <div class="street-navigation">
+        <button class="step-button" id="project-prev" type="button" aria-label="Previous project"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14 5l-7 7 7 7"/></svg></button>
+        <nav class="project-picker" id="project-picker" aria-label="Choose a project">
+          <button type="button" data-project="sarkar" aria-pressed="false"><span class="project-number">01</span><span>Sarkar</span></button>
+          <button type="button" data-project="solstice" aria-pressed="false"><span class="project-number">02</span><span>Solstice</span></button>
+          <button type="button" data-project="maison-rostand" aria-pressed="false"><span class="project-number">03</span><span>Maison Rostand</span></button>
+          <button type="button" data-project="labverse" aria-pressed="false"><span class="project-number">04</span><span>LabVerse</span></button>
+        </nav>
+        <button class="step-button" id="project-next" type="button" aria-label="Next project"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M10 5l7 7-7 7"/></svg></button>
+      </div>
+      <p class="street-hint">Drag to explore <span aria-hidden="true">/</span> Use ← → to move between projects</p>
+    </div>
+    <noscript><nav class="no-script-projects" aria-label="Project pages"><a href="/main/sarkar/">Sarkar</a><a href="/main/solstice/">Solstice</a><a href="/main/menu/">Maison Rostand</a><a href="/main/lab/">LabVerse</a></nav></noscript>
+  </main>
+</body></html>

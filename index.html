@@ -10,16 +10,19 @@
   <script type="module" src="/src/hero.ts"></script>
 </head>
 <body>
-  <main class="hero" aria-labelledby="introduction">
+  <main>
+  <section class="hero" aria-labelledby="introduction">
     <figure class="portrait" aria-label="A portrait of Kairvin formed from falling zeros and ones">
       <canvas class="portrait-canvas" aria-hidden="true"></canvas>
-      <figcaption><button class="rebuild" type="button" aria-label="Rebuild the portrait with falling zeros and ones">Rebuild <span aria-hidden="true">↻</span></button></figcaption>
+      <figcaption><button class="rebuild" type="button" aria-label="Rebuild the portrait with falling zeros and ones"><span data-scramble>Rebuild</span> <span class="rebuild-icon" aria-hidden="true">↻</span></button></figcaption>
     </figure>
     <div class="introduction">
-      <h1 id="introduction"><span class="hello">Hi!</span><span class="name">I’m Kairvin.</span></h1>
-      <p class="role">A web designer &amp;<br>creative developer.</p>
-      <p class="description">I design and build websites<br>that feel different.</p>
+      <h1 id="introduction"><span class="hello" data-scramble>Hi!</span><span class="name" data-scramble>I’m Kairvin.</span></h1>
+      <p class="role" data-scramble>A web designer &amp;<br>creative developer.</p>
+      <p class="description" data-scramble>I design and build websites<br>that feel different.</p>
+      <a class="projects-entry" href="/projects/"><span data-scramble>Explore projects</span><span aria-hidden="true">↗</span></a>
     </div>
+  </section>
   </main>
 </body>
 </html>

@@ -1,0 +1,116 @@
+{
+  "cameras": {
+    "CAM | Street establishing": {
+      "position": [
+        0.4,
+        5.0,
+        20.0
+      ],
+      "target": [
+        0.22356,
+        5.22055,
+        5.00266
+      ],
+      "fov": 47.92497853787827
+    },
+    "CAM | Sarkar": {
+      "position": [
+        -1.0,
+        5.6,
+        9.0
+      ],
+      "target": [
+        -9.60473,
+        7.48597,
+        -3.14091
+      ],
+      "fov": 36.869897309578676
+    },
+    "CAM | Maison": {
+      "position": [
+        1.0,
+        4.5,
+        5.2
+      ],
+      "target": [
+        9.66039,
+        6.85657,
+        -6.8185
+      ],
+      "fov": 35.051134046820174
+    },
+    "CAM | Solstice": {
+      "position": [
+        0.0,
+        5.0,
+        -10.0
+      ],
+      "target": [
+        -1.79204,
+        9.0321,
+        -24.33635
+      ],
+      "fov": 33.39848781486555
+    },
+    "CAM | LabVerse": {
+      "position": [
+        0.0,
+        8.2,
+        -4.0
+      ],
+      "target": [
+        4.14296,
+        13.76029,
+        -17.30109
+      ],
+      "fov": 33.39848781486555
+    },
+    "CAM | Street overhead": {
+      "position": [
+        24.0,
+        21.0,
+        20.0
+      ],
+      "target": [
+        16.12538,
+        15.42215,
+        8.51618
+      ],
+      "fov": 41.11209023703316
+    }
+  },
+  "billboards": {
+    "sarkar": {
+      "center": [
+        -8.3,
+        7.6,
+        -1.3
+      ],
+      "object": "BILLBOARD | sarkar"
+    },
+    "maison-rostand": {
+      "center": [
+        8.35,
+        7.0,
+        -5.0
+      ],
+      "object": "BILLBOARD | maison-rostand"
+    },
+    "solstice": {
+      "center": [
+        -2.0,
+        10.0,
+        -26.0
+      ],
+      "object": "BILLBOARD | solstice"
+    },
+    "labverse": {
+      "center": [
+        3.8,
+        13.4,
+        -16.2
+      ],
+      "object": "BILLBOARD | labverse"
+    }
+  }
+}

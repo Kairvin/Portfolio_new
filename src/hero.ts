@@ -1,10 +1,11 @@
+import { initTextScramble } from './text-scramble';
+import { initPageTransitions } from './transitions';
 import { createGrains, placeFallingGrain, moveGrain, WIDTH, HEIGHT } from './binary-particles';
 
 const portrait = document.querySelector<HTMLElement>('.portrait')!;
 const canvas = document.querySelector<HTMLCanvasElement>('.portrait-canvas')!;
 const rebuild = document.querySelector<HTMLButtonElement>('.rebuild')!;
 const context = canvas.getContext('2d');
-const reducedMotion = matchMedia('(prefers-reduced-motion: reduce)');
 const compact = matchMedia('(max-width: 700px)');
 
 // The renderer only draws literal text. No Image, image decoding, textures,
@@ -105,7 +106,6 @@ if (context) {
   // Both page loads and Rebuild play the full entrance, as requested.
   // Direct pointer repulsion also stays enabled, as explicitly requested.
   rebuild.addEventListener('click', () => restart(true));
-  reducedMotion.addEventListener('change', () => restart(!reducedMotion.matches));
   compact.addEventListener('change', () => restart(false));
   document.addEventListener('visibilitychange', () => {
     if (document.hidden) { pointer = null; cancelAnimationFrame(frame); frame = 0; }
@@ -113,3 +113,7 @@ if (context) {
   });
   restart(true);
 }
+
+initTextScramble();
+
+initPageTransitions();

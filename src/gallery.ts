@@ -3,6 +3,7 @@ import {GLTFLoader} from 'three/addons/loaders/GLTFLoader.js';
 import {DRACOLoader} from 'three/addons/loaders/DRACOLoader.js';
 import {RoomEnvironment} from 'three/addons/environments/RoomEnvironment.js';
 import {RoundedBoxGeometry} from 'three/addons/geometries/RoundedBoxGeometry.js';
+import gsap from 'gsap';
 import {collection} from './collection.js';
 import {profile} from './profile';
 const tau=Math.PI*2;
@@ -55,7 +56,7 @@ export async function startGallery(host:HTMLElement){
   // Subtle radial inlays make the rotation readable even between the objects.
   for(let i=0;i<5;i++){const mark=new T.Mesh(new T.BoxGeometry(.025,.012,.35),material(0xa05061,.5,.35));const a=i*tau/5;mark.position.set(Math.sin(a)*4.42,platformTop+.01,Math.cos(a)*4.42);mark.rotation.y=a;spinGroup.add(mark)}
  }
- let hovered='',focused='',dragging=false,pointerInside=false,disposed=false,visible=true,angle=.2,angularVelocity=0,lastX=0,dragDistance=0,targetTurn=0,turn=0,capOpen=false,capLift=0,lastTime=0,raf=0,slow=0;
+ let hovered='',focused='',dragging=false,pointerInside=false,disposed=false,visible=true,angle=.2,angularVelocity=0,lastX=0,dragDistance=0,targetTurn=0,turn=0,capOpen=false,capLift=0,lastTime=0,raf=0,slow=0,introScale=1,introY=0;
  const pointer=new T.Vector2(10,10),ray=new T.Raycaster();const offsets:Record<string,number>={sarkar:0,solstice:tau/5,rouge:tau*2/5,namarupa:tau*3/5,labverse:tau*4/5};
  const info=document.querySelector<HTMLElement>('.project-peek');
  function setHover(id:string){if(hovered===id)return;hovered=id;host.classList.toggle('is-hovering',!!id);const p=collection.find(x=>x.id===id);info?.classList.toggle('active',!!p);
@@ -92,7 +93,7 @@ export async function startGallery(host:HTMLElement){
     g.rotation.set(id==='rouge'?-.09:0,id==='solstice'?-.48+Math.sin(a)*.22:Math.sin(a)*.35,0);
    }
    if(pointerInside&&!dragging&&!focused&&matchMedia('(hover:hover)').matches)setHover(hit());
-  }else{turn+=(targetTurn-turn)*(1-Math.exp(-12*dt));const g=models.get(host.dataset.scene!);if(g){g.rotation.y=turn+(host.dataset.scene==='sarkar'?-.3:-.2);g.position.set(0,0,0);if(host.dataset.scene==='sarkar'){const cap=g.getObjectByName('Bottle_Lid');if(cap){if(!capPositions.has(cap))capPositions.set(cap,cap.position.y);capLift+=((capOpen?1:0)-capLift)*(1-Math.exp(-9*dt));cap.position.y=capPositions.get(cap)!+capLift*1.7}}}}
+  }else{turn+=(targetTurn-turn)*(1-Math.exp(-12*dt));const g=models.get(host.dataset.scene!);if(g){const baseScale=g.userData.baseScale||1;g.scale.setScalar(baseScale*introScale);const ambientFloat=(mobile||matchMedia('(prefers-reduced-motion: reduce)').matches)?0:Math.sin(time*.0018)*.035;g.rotation.y=turn+(host.dataset.scene==='sarkar'?-.3:-.2);g.position.set(0,introY+ambientFloat,0);if(host.dataset.scene==='sarkar'){const cap=g.getObjectByName('Bottle_Lid');if(cap){if(!capPositions.has(cap))capPositions.set(cap,cap.position.y);capLift+=((capOpen?1:0)-capLift)*(1-Math.exp(-9*dt));cap.position.y=capPositions.get(cap)!+capLift*1.7}}}}
   renderer.render(scene,camera);raf=requestAnimationFrame(draw);
  }
  function start(){if(!raf&&!disposed&&!document.hidden){lastTime=0;raf=requestAnimationFrame(draw)}}
@@ -101,7 +102,15 @@ export async function startGallery(host:HTMLElement){
  const requested=isCollection?collection.map(p=>p.id):[host.dataset.scene!];const results=await Promise.allSettled(requested.map(model));
  draco.dispose();host.querySelector('.gallery-loading')?.remove();
  if(results.every(r=>r.status==='rejected')){host.querySelector<HTMLElement>('.gallery-fallback')?.removeAttribute('hidden');renderer.domElement.hidden=true;throw Error('Scene assets unavailable')}
- if(!isCollection)host.classList.add('scene-ready');
+ if(!isCollection){
+  host.classList.add('scene-ready');
+  const g=models.get(host.dataset.scene!);
+  if(g&&!mobile&&!matchMedia('(prefers-reduced-motion: reduce)').matches){
+   introScale=0.82;introY=-0.32;targetTurn=0.42;
+   const animState={scale:0.82,y:-0.32,turn:0.42};
+   gsap.to(animState,{scale:1,y:0,turn:0,duration:1.3,ease:'power3.out',onUpdate(){introScale=animState.scale;introY=animState.y;targetTurn=animState.turn}});
+  }
+ }
  if(mobile){const hint=host.querySelector('.gallery-hint');if(hint)hint.textContent='Drag to explore · Tap to enter'}
  function dispose(){disposed=true;cancelAnimationFrame(raf);resizeObserver.disconnect();intersection.disconnect();document.removeEventListener('portfolio-turn',onTurn);document.removeEventListener('portfolio-cap',onCap);scene.traverse(o=>{if(o instanceof T.Mesh){o.geometry.dispose();const materials=Array.isArray(o.material)?o.material:[o.material];materials.forEach(m=>{for(const v of Object.values(m))if(v instanceof T.Texture)v.dispose();m.dispose()})}});textures.forEach(t=>t.dispose());env.dispose();renderer.dispose()}
  addEventListener('pagehide',e=>{if(!e.persisted)dispose();else{cancelAnimationFrame(raf);raf=0}});addEventListener('pageshow',e=>{if(e.persisted)start()});

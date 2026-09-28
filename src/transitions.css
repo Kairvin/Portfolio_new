@@ -1,0 +1,123 @@
+/* Cinematic Page Transition Curtain & Staging */
+.cinematic-transition {
+  position: fixed;
+  inset: 0;
+  z-index: 99999;
+  pointer-events: none;
+  visibility: hidden;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+}
+
+.cinematic-transition.is-active {
+  pointer-events: auto;
+  visibility: visible;
+}
+
+.cinematic-curtain {
+  position: absolute;
+  inset: 0;
+  background: #080808;
+  background: radial-gradient(ellipse at 50% 50%, #160810 0%, #080808 72%);
+  transform: translateY(100%);
+  will-change: transform;
+}
+
+.cinematic-curtain::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 2px;
+  background: linear-gradient(90deg, transparent, #cf3551 25%, #ffffff 50%, #cf3551 75%, transparent);
+  box-shadow: 0 0 24px rgba(207, 53, 81, 0.8), 0 0 8px rgba(255, 255, 255, 0.6);
+}
+
+.cinematic-content {
+  position: relative;
+  z-index: 2;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  padding: 40px 24px;
+  max-width: 800px;
+  opacity: 0;
+  transform: translateY(28px);
+  will-change: transform, opacity;
+}
+
+.cinematic-orbit-wrap {
+  width: 44px;
+  height: 44px;
+  position: relative;
+  margin-bottom: 24px;
+}
+
+.cinematic-orbit {
+  width: 44px;
+  height: 44px;
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  border-top-color: #cf3551;
+  border-right-color: #ff6b87;
+  border-radius: 50%;
+  animation: cinematic-spin 1.2s cubic-bezier(0.5, 0.1, 0.4, 0.9) infinite;
+}
+
+.cinematic-label {
+  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+  font-size: 11px;
+  text-transform: uppercase;
+  letter-spacing: 0.28em;
+  color: #cf3551;
+  margin-bottom: 14px;
+  font-weight: 600;
+}
+
+.cinematic-title {
+  font-family: Instrument, Georgia, serif;
+  font-weight: 400;
+  font-size: clamp(48px, 7.5vw, 92px);
+  line-height: 1.06;
+  color: #f4f0ed;
+  margin: 0 0 14px;
+  letter-spacing: -0.025em;
+  text-shadow: 0 0 40px rgba(207, 53, 81, 0.25);
+}
+
+.cinematic-meta {
+  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+  font-size: clamp(13px, 1.3vw, 16px);
+  color: #a6989d;
+  margin: 0 0 32px;
+  letter-spacing: 0.02em;
+}
+
+.cinematic-bar-wrap {
+  width: min(240px, 65vw);
+  height: 1px;
+  background: rgba(255, 255, 255, 0.12);
+  position: relative;
+  overflow: hidden;
+}
+
+.cinematic-bar {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(90deg, #cf3551, #ffffff);
+  transform: scaleX(0);
+  transform-origin: left center;
+  will-change: transform;
+}
+
+@keyframes cinematic-spin {
+  to { transform: rotate(360deg); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .cinematic-curtain { transform: none !important; }
+  .cinematic-orbit { animation: none; }
+}
