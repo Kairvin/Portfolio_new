@@ -1,0 +1,144 @@
+{
+  "$schema": "https://hyperframes.heygen.com/schema/hyperframes.json",
+  "registry": "https://raw.githubusercontent.com/heygen-com/hyperframes/main/registry",
+  "paths": {
+    "blocks": "compositions",
+    "components": "compositions/components",
+    "assets": "assets"
+  },
+  "media": {
+    "autoProxy": true
+  },
+  "registryItems": [
+    {
+      "name": "yt-circle-pointer",
+      "type": "hyperframes:component",
+      "target": "compositions/components/yt-circle-pointer.html"
+    },
+    {
+      "name": "yt-feather-highlight",
+      "type": "hyperframes:component",
+      "target": "compositions/components/yt-feather-highlight.html"
+    },
+    {
+      "name": "yt-screen-warp",
+      "type": "hyperframes:component",
+      "target": "compositions/components/yt-screen-warp.html"
+    },
+    {
+      "name": "typing-indicator",
+      "type": "hyperframes:component",
+      "target": "compositions/components/typing-indicator.html"
+    },
+    {
+      "name": "sheet-spring-up",
+      "type": "hyperframes:component",
+      "target": "compositions/components/sheet-spring-up.html"
+    },
+    {
+      "name": "native-notification-pop",
+      "type": "hyperframes:component",
+      "target": "compositions/components/native-notification-pop.html"
+    },
+    {
+      "name": "light-sweep-pass",
+      "type": "hyperframes:component",
+      "target": "compositions/components/light-sweep-pass.html"
+    },
+    {
+      "name": "hw-callout-circle",
+      "type": "hyperframes:component",
+      "target": "compositions/components/hw-callout-circle.html"
+    },
+    {
+      "name": "hw-box-label",
+      "type": "hyperframes:component",
+      "target": "compositions/components/hw-box-label.html"
+    },
+    {
+      "name": "hw-arrow",
+      "type": "hyperframes:component",
+      "target": "compositions/components/hw-arrow.html"
+    },
+    {
+      "name": "yt-comment-card",
+      "type": "hyperframes:block",
+      "target": "compositions/yt-comment-card.html"
+    },
+    {
+      "name": "thread-message-stack",
+      "type": "hyperframes:block",
+      "target": "compositions/thread-message-stack.html"
+    },
+    {
+      "name": "news-ticker",
+      "type": "hyperframes:block",
+      "target": "compositions/news-ticker.html"
+    },
+    {
+      "name": "lt-stack-bars",
+      "type": "hyperframes:block",
+      "target": "compositions/lt-stack-bars.html"
+    },
+    {
+      "name": "lt-soft-pill",
+      "type": "hyperframes:block",
+      "target": "compositions/lt-soft-pill.html"
+    },
+    {
+      "name": "hw-write-title",
+      "type": "hyperframes:block",
+      "target": "compositions/hw-write-title.html"
+    },
+    {
+      "name": "hw-text-cloud",
+      "type": "hyperframes:block",
+      "target": "compositions/hw-text-cloud.html"
+    },
+    {
+      "name": "hw-pipeline",
+      "type": "hyperframes:block",
+      "target": "compositions/hw-pipeline.html"
+    },
+    {
+      "name": "hw-path-text",
+      "type": "hyperframes:block",
+      "target": "compositions/hw-path-text.html"
+    },
+    {
+      "name": "ai-chat-reveal",
+      "type": "hyperframes:block",
+      "target": "compositions/ai-chat-reveal.html"
+    },
+    {
+      "name": "camera-dolly-zoom",
+      "type": "hyperframes:block",
+      "target": "compositions/camera-dolly-zoom.html"
+    },
+    {
+      "name": "carousel-circle-1",
+      "type": "hyperframes:block",
+      "target": "compositions/carousel-circle-1.html"
+    },
+    {
+      "name": "carousel-orbit-1",
+      "type": "hyperframes:block",
+      "target": "compositions/carousel-orbit-1.html"
+    },
+    {
+      "name": "carousel-text-circle-3",
+      "type": "hyperframes:block",
+      "target": "compositions/carousel-text-circle-3.html"
+    },
+    {
+      "name": "x-follow-card",
+      "type": "hyperframes:component",
+      "target": "compositions/components/x-follow-card.html"
+    },
+    {
+      "name": "strikethrough-replace",
+      "type": "hyperframes:component",
+      "target": "compositions/components/strikethrough-replace.html"
+    }
+  ]
+}

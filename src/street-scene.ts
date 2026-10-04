@@ -9,7 +9,9 @@ import { OutputPass } from 'three/addons/postprocessing/OutputPass.js';
 import { Reflector } from 'three/addons/objects/Reflector.js';
 
 type Shot={position:[number,number,number];target:[number,number,number];fov:number};
-export interface StreetController{select(index:number,instant?:boolean):void;drag(value:number):void;pick(x:number,y:number):number|undefined}
+// The screen box a billboard currently occupies, plus its middle.
+export type SignBox={x:number;y:number;left:number;right:number;top:number;bottom:number};
+export interface StreetController{select(index:number,instant?:boolean):void;drag(value:number):void;pick(x:number,y:number):number|undefined;anchor(index:number):SignBox|undefined;pushIn(index:number):void}
 // Camera positions remain within the street; changing projects never cuts
 // through the buildings. Look targets put each display above the controls.
 const shots:Shot[]=[
@@ -136,10 +138,42 @@ export async function createStreet(canvas:HTMLCanvasElement,onFailure:()=>void):
   window.addEventListener('pagehide',e=>{cancelAnimationFrame(raf);raf=0;if(!e.persisted){disposed=true;transition?.kill();observer.disconnect();draco.dispose();reflector.dispose();composer.dispose();renderer.dispose();}});
   window.addEventListener('pageshow',()=>{last=0;schedule();});
   const raycaster=new THREE.Raycaster();
+  // Where a billboard sits on screen right now — its whole box, not just its
+  // middle — so the quick-look card can stand beside the sign and leave the
+  // artwork visible.
+  const projected=new THREE.Vector3();
+  function anchor(index:number){
+    const proxy=proxies[index];if(!proxy||disposed)return undefined;
+    camera.updateMatrixWorld();
+    // A sign behind the camera projects to nonsense; there is nothing to point at.
+    projected.setFromMatrixPosition(proxy.matrixWorld).applyMatrix4(camera.matrixWorldInverse);
+    if(projected.z>-.2)return undefined;
+    const {width,height}=(proxy.geometry as THREE.PlaneGeometry).parameters;
+    const rect=canvas.getBoundingClientRect();
+    let left=Infinity,right=-Infinity,top=Infinity,bottom=-Infinity;
+    for(const [sx,sy] of [[-1,-1],[1,-1],[-1,1],[1,1]]){
+      projected.set(sx*width/2,sy*height/2,0).applyMatrix4(proxy.matrixWorld).project(camera);
+      const x=rect.left+(projected.x*.5+.5)*rect.width,y=rect.top+(-projected.y*.5+.5)*rect.height;
+      left=Math.min(left,x);right=Math.max(right,x);top=Math.min(top,y);bottom=Math.max(bottom,y);
+    }
+    return {x:(left+right)/2,y:(top+bottom)/2,left,right,top,bottom};
+  }
+  // Step inside: a short push towards the chosen sign, so the iris opens out of
+  // the street rather than over a frozen frame of it.
+  function pushIn(index:number){
+    if(index<0||index>=shots.length)return;
+    transition?.kill();
+    const s=shot(index);
+    const dt=new THREE.Vector3(s.target[0]-s.position[0],s.target[1]-s.position[1],s.target[2]-s.position[2]).normalize();
+    const values={px:s.position[0]+dt.x*2.4,py:s.position[1]+dt.y*2.4,pz:s.position[2]+dt.z*2.4,fov:Math.max(34,s.fov-7)};
+    transition=gsap.timeline({onUpdate:schedule}).to(state,{...values,duration:.72,ease:'power2.in',overwrite:true});
+  }
   resize();await renderer.compileAsync(scene,camera);apply();composer.render();schedule();
   return {
     select,
     drag(value){transition?.kill();const s=shot(selected);state.px=s.position[0]-value*3;state.tx=s.target[0]-value*2;apply();composer.render();},
     pick(x,y){const rect=canvas.getBoundingClientRect();raycaster.setFromCamera(new THREE.Vector2((x-rect.left)/rect.width*2-1,-(y-rect.top)/rect.height*2+1),camera);const hit=raycaster.intersectObjects(proxies,false)[0];return hit?.object.userData.project as number|undefined;},
+    anchor,
+    pushIn,
   };
 }

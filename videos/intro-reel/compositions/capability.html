@@ -1,0 +1,167 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+  </head>
+  <body>
+    <template>
+      <style>
+        @font-face {
+          font-family: Instrument;
+          src: url("assets/display.woff2") format("woff2");
+          font-display: block;
+        }
+        @font-face {
+          font-family: Manrope;
+          src: url("assets/sans.woff2") format("woff2");
+          font-display: block;
+        }
+        #root {
+          position: absolute;
+          inset: 0;
+          overflow: hidden;
+          color: #f4f0ed;
+          font-family: Manrope, Arial, sans-serif;
+        }
+        #cap-stage {
+          position: absolute;
+          inset: 0;
+          padding: 140px;
+          display: flex;
+          flex-direction: column;
+          justify-content: center;
+          align-items: flex-start;
+        }
+        #cap-stage .kicker {
+          position: absolute;
+          left: 140px;
+          top: 132px;
+          font-size: 22px;
+          font-weight: 500;
+          letter-spacing: 0.18em;
+          text-transform: uppercase;
+          color: #b7adb0;
+        }
+        #cap-stage .rule {
+          position: absolute;
+          left: 140px;
+          top: 186px;
+          width: 420px;
+          height: 1px;
+          display: block;
+          background: #38222a;
+          transform-origin: left center;
+        }
+        #cap-stage .mark {
+          position: absolute;
+          left: 140px;
+          bottom: 132px;
+          font-size: 22px;
+          font-weight: 500;
+          letter-spacing: 0.16em;
+          text-transform: uppercase;
+          color: #b7adb0;
+        }
+        #cap-stage .idx {
+          position: absolute;
+          right: 140px;
+          bottom: 132px;
+          font-size: 22px;
+          font-weight: 500;
+          letter-spacing: 0.16em;
+          color: #8b7d82;
+        }
+        #cap-stage .list {
+          position: relative;
+          width: 100%;
+          max-width: 1480px;
+        }
+        #cap-stage .row {
+          display: flex;
+          align-items: baseline;
+          gap: 48px;
+          padding: 26px 0;
+          border-top: 1px solid #38222a;
+          will-change: transform;
+        }
+        #cap-stage .row:last-child {
+          border-bottom: 1px solid #38222a;
+        }
+        #cap-stage .n {
+          flex: 0 0 96px;
+          font-size: 24px;
+          font-weight: 500;
+          letter-spacing: 0.14em;
+          color: #cf3551;
+        }
+        #cap-stage .t {
+          font-family: Instrument, Georgia, serif;
+          font-weight: 400;
+          font-size: 86px;
+          line-height: 1.08;
+          letter-spacing: -0.03em;
+          white-space: nowrap;
+        }
+        #cap-stage .foot {
+          margin-top: 56px;
+          font-size: 34px;
+          font-weight: 300;
+          color: #b7adb0;
+          letter-spacing: 0.01em;
+        }
+      </style>
+
+      <div id="root" data-composition-id="capability" data-width="1920" data-height="1080">
+        <div id="cap-stage">
+          <span class="kicker">What I build</span>
+          <span class="rule"></span>
+          <div class="list" id="cap-list">
+            <div class="row">
+              <span class="n">01</span>
+              <span class="t">Interactive 3D product pages</span>
+            </div>
+            <div class="row">
+              <span class="n">02</span>
+              <span class="t">Scroll-driven architectural stories</span>
+            </div>
+            <div class="row">
+              <span class="n">03</span>
+              <span class="t">Spatial interfaces and mobile products</span>
+            </div>
+          </div>
+          <p class="foot" id="cap-foot">Modelled, lit, built and shipped by one person.</p>
+          <span class="mark">Kairvin</span>
+          <span class="idx">03 / 10</span>
+        </div>
+      </div>
+
+      <script>
+        (() => {
+          const tl = gsap.timeline({ paused: true });
+          const S = "#cap-stage ";
+
+          tl.fromTo(S + ".kicker", { y: 18, opacity: 0 }, { y: 0, opacity: 1, duration: 0.6, ease: "power3.out" }, 0.15);
+          tl.fromTo(S + ".rule", { scaleX: 0 }, { scaleX: 1, duration: 0.9, ease: "power3.inOut" }, 0.3);
+
+          // waterfall-entry across the three rows: binary opacity, whip up from below.
+          // Only yPercent is tweened — scaling a row would squash its own type.
+          tl.fromTo(S + ".row", { opacity: 0 }, { opacity: 1, duration: 0.12, ease: "none", stagger: 0.16 }, 0.55);
+          tl.fromTo(
+            S + ".row",
+            { yPercent: 46 },
+            { yPercent: 0, duration: 0.78, ease: "power4.out", stagger: 0.16 },
+            0.55,
+          );
+
+          tl.fromTo(S + "#cap-foot", { y: 24, opacity: 0 }, { y: 0, opacity: 1, duration: 0.8, ease: "power3.out" }, 2.1);
+          tl.fromTo(S + ".mark", { opacity: 0 }, { opacity: 1, duration: 0.6, ease: "none" }, 0.9);
+          tl.fromTo(S + ".idx", { opacity: 0 }, { opacity: 1, duration: 0.5, ease: "none" }, 0.7);
+
+          tl.fromTo(S + ".list", { y: 0 }, { y: -10, duration: 5.4, ease: "sine.inOut" }, 3);
+
+          window.__timelines["capability"] = tl;
+        })();
+      </script>
+    </template>
+  </body>
+</html>

@@ -1,0 +1,167 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+  </head>
+  <body>
+    <template>
+      <style>
+        @font-face {
+          font-family: Instrument;
+          src: url("assets/display.woff2") format("woff2");
+          font-display: block;
+        }
+        @font-face {
+          font-family: Manrope;
+          src: url("assets/sans.woff2") format("woff2");
+          font-display: block;
+        }
+        #root {
+          position: absolute;
+          inset: 0;
+          overflow: hidden;
+          color: #f4f0ed;
+          font-family: Manrope, Arial, sans-serif;
+        }
+        #id-stage {
+          position: absolute;
+          inset: 0;
+          padding: 140px;
+          display: flex;
+          flex-direction: column;
+          justify-content: center;
+          align-items: flex-start;
+        }
+        #id-stage .kicker {
+          position: absolute;
+          left: 140px;
+          top: 132px;
+          font-size: 22px;
+          font-weight: 500;
+          letter-spacing: 0.18em;
+          text-transform: uppercase;
+          color: #b7adb0;
+        }
+        #id-stage .rule {
+          position: absolute;
+          left: 140px;
+          top: 186px;
+          width: 420px;
+          height: 1px;
+          display: block;
+          background: #38222a;
+          transform-origin: left center;
+        }
+        #id-stage .mark {
+          position: absolute;
+          left: 140px;
+          bottom: 132px;
+          font-size: 22px;
+          font-weight: 500;
+          letter-spacing: 0.16em;
+          text-transform: uppercase;
+          color: #b7adb0;
+        }
+        #id-stage .idx {
+          position: absolute;
+          right: 140px;
+          bottom: 132px;
+          font-size: 22px;
+          font-weight: 500;
+          letter-spacing: 0.16em;
+          color: #8b7d82;
+        }
+        #id-stage .copy {
+          position: relative;
+          max-width: 1400px;
+        }
+        #id-stage .big {
+          font-family: Instrument, Georgia, serif;
+          font-weight: 400;
+          font-size: 168px;
+          line-height: 1;
+          letter-spacing: -0.04em;
+          white-space: nowrap;
+        }
+        #id-stage .mid {
+          font-family: Instrument, Georgia, serif;
+          font-weight: 400;
+          font-size: 104px;
+          line-height: 1.06;
+          letter-spacing: -0.035em;
+          color: #b7adb0;
+          white-space: nowrap;
+          margin-top: 10px;
+        }
+        #id-stage .sub {
+          margin-top: 44px;
+          max-width: 980px;
+          font-size: 36px;
+          font-weight: 300;
+          line-height: 1.5;
+          color: #b7adb0;
+        }
+        #id-stage .w {
+          display: inline-block;
+          will-change: transform;
+        }
+      </style>
+
+      <div id="root" data-composition-id="identity" data-width="1920" data-height="1080">
+        <div id="id-stage">
+          <span class="kicker">Who</span>
+          <span class="rule"></span>
+          <div class="copy">
+            <div class="big" id="id-l1">
+              <span class="w">I’m</span> <span class="w">Kairvin.</span>
+            </div>
+            <div class="mid" id="id-l2">
+              <span class="w">I</span> <span class="w">build</span> <span class="w">the</span>
+              <span class="w">second</span> <span class="w">kind.</span>
+            </div>
+            <p class="sub" id="id-sub">
+              Interactive websites that make a product feel real before anyone can touch it.
+            </p>
+          </div>
+          <span class="mark">Kairvin</span>
+          <span class="idx">02 / 10</span>
+        </div>
+      </div>
+
+      <script>
+        (() => {
+          const tl = gsap.timeline({ paused: true });
+          const S = "#id-stage ";
+
+          tl.fromTo(S + ".kicker", { y: 18, opacity: 0 }, { y: 0, opacity: 1, duration: 0.6, ease: "power3.out" }, 0.15);
+          tl.fromTo(S + ".rule", { scaleX: 0 }, { scaleX: 1, duration: 0.9, ease: "power3.inOut" }, 0.3);
+
+          tl.fromTo(S + "#id-l1 .w", { opacity: 0 }, { opacity: 1, duration: 0.12, ease: "none", stagger: 0.075 }, 0.4);
+          tl.fromTo(
+            S + "#id-l1 .w",
+            { yPercent: 115, rotate: 2 },
+            { yPercent: 0, rotate: 0, duration: 0.85, ease: "power4.out", stagger: 0.075 },
+            0.4,
+          );
+
+          tl.fromTo(S + "#id-l2 .w", { opacity: 0 }, { opacity: 1, duration: 0.12, ease: "none", stagger: 0.055 }, 1.55);
+          tl.fromTo(
+            S + "#id-l2 .w",
+            { yPercent: 115, rotate: 1.6 },
+            { yPercent: 0, rotate: 0, duration: 0.8, ease: "power4.out", stagger: 0.055 },
+            1.55,
+          );
+
+          tl.fromTo(S + "#id-sub", { y: 26, opacity: 0 }, { y: 0, opacity: 1, duration: 0.8, ease: "power3.out" }, 2.75);
+
+          tl.fromTo(S + ".mark", { opacity: 0 }, { opacity: 1, duration: 0.7, ease: "none" }, 3.1);
+          tl.fromTo(S + ".idx", { opacity: 0 }, { opacity: 1, duration: 0.5, ease: "none" }, 0.7);
+
+          tl.fromTo(S + ".copy", { y: 0 }, { y: -12, duration: 4.6, ease: "sine.inOut" }, 3.8);
+
+          window.__timelines["identity"] = tl;
+        })();
+      </script>
+    </template>
+  </body>
+</html>

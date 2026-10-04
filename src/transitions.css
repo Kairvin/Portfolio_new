@@ -1,13 +1,13 @@
-/* Cinematic Page Transition Curtain & Staging */
+/* The iris. Leaving a page, a crimson disc opens from the point you clicked
+   until it owns the screen; arriving, the same disc closes on the object you
+   came to see. Nothing is centred unless the caller says so. */
+
 .cinematic-transition {
   position: fixed;
   inset: 0;
   z-index: 99999;
   pointer-events: none;
   visibility: hidden;
-  display: flex;
-  align-items: center;
-  justify-content: center;
   overflow: hidden;
 }
 
@@ -16,108 +16,61 @@
   visibility: visible;
 }
 
-.cinematic-curtain {
+/* Sized in script to the distance from the origin to the furthest corner. */
+.cinematic-iris {
   position: absolute;
-  inset: 0;
-  background: #080808;
-  background: radial-gradient(ellipse at 50% 50%, #160810 0%, #080808 72%);
-  transform: translateY(100%);
+  left: 50%;
+  top: 50%;
+  width: var(--iris-size, 200vmax);
+  height: var(--iris-size, 200vmax);
+  margin-left: calc(var(--iris-size, 200vmax) / -2);
+  margin-top: calc(var(--iris-size, 200vmax) / -2);
+  border-radius: 50%;
+  background:
+    radial-gradient(circle at 50% 50%, #8a1024 0%, #4a0812 46%, #1c040a 78%),
+    #12060a;
+  transform: scale(0);
   will-change: transform;
 }
 
-.cinematic-curtain::before {
+/* A lit rim, so the opening edge is a line rather than a fade. */
+.cinematic-iris::after {
   content: '';
   position: absolute;
-  top: 0;
-  left: 0;
-  right: 0;
-  height: 2px;
-  background: linear-gradient(90deg, transparent, #cf3551 25%, #ffffff 50%, #cf3551 75%, transparent);
-  box-shadow: 0 0 24px rgba(207, 53, 81, 0.8), 0 0 8px rgba(255, 255, 255, 0.6);
+  inset: -1px;
+  border-radius: 50%;
+  border: 1px solid #ff5c7899;
+  box-shadow: 0 0 60px 8px #cf355166, inset 0 0 80px #ff5c7822;
 }
 
 .cinematic-content {
-  position: relative;
+  position: absolute;
   z-index: 2;
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  text-align: center;
-  padding: 40px 24px;
-  max-width: 800px;
+  inset: auto 0 0;
+  padding: 0 clamp(20px, 5vw, 64px) clamp(40px, 9vh, 92px);
   opacity: 0;
-  transform: translateY(28px);
   will-change: transform, opacity;
-}
-
-.cinematic-orbit-wrap {
-  width: 44px;
-  height: 44px;
-  position: relative;
-  margin-bottom: 24px;
-}
-
-.cinematic-orbit {
-  width: 44px;
-  height: 44px;
-  border: 1px solid rgba(255, 255, 255, 0.12);
-  border-top-color: #cf3551;
-  border-right-color: #ff6b87;
-  border-radius: 50%;
-  animation: cinematic-spin 1.2s cubic-bezier(0.5, 0.1, 0.4, 0.9) infinite;
-}
-
-.cinematic-label {
-  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
-  font-size: 11px;
-  text-transform: uppercase;
-  letter-spacing: 0.28em;
-  color: #cf3551;
-  margin-bottom: 14px;
-  font-weight: 600;
 }
 
 .cinematic-title {
   font-family: Instrument, Georgia, serif;
   font-weight: 400;
-  font-size: clamp(48px, 7.5vw, 92px);
-  line-height: 1.06;
+  font-size: clamp(44px, 7.5vw, 104px);
+  line-height: 0.96;
+  letter-spacing: -0.04em;
   color: #f4f0ed;
-  margin: 0 0 14px;
-  letter-spacing: -0.025em;
-  text-shadow: 0 0 40px rgba(207, 53, 81, 0.25);
+  margin: 0;
+  max-width: 16ch;
 }
 
 .cinematic-meta {
-  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
-  font-size: clamp(13px, 1.3vw, 16px);
-  color: #a6989d;
-  margin: 0 0 32px;
-  letter-spacing: 0.02em;
-}
-
-.cinematic-bar-wrap {
-  width: min(240px, 65vw);
-  height: 1px;
-  background: rgba(255, 255, 255, 0.12);
-  position: relative;
-  overflow: hidden;
-}
-
-.cinematic-bar {
-  position: absolute;
-  inset: 0;
-  background: linear-gradient(90deg, #cf3551, #ffffff);
-  transform: scaleX(0);
-  transform-origin: left center;
-  will-change: transform;
-}
-
-@keyframes cinematic-spin {
-  to { transform: rotate(360deg); }
+  font-size: 14px;
+  color: #d7a6b1;
+  margin: 18px 0 0;
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .cinematic-curtain { transform: none !important; }
-  .cinematic-orbit { animation: none; }
+  .cinematic-transition {
+    visibility: hidden !important;
+  }
 }

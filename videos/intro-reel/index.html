@@ -1,0 +1,269 @@
+<!doctype html>
+<html lang="en" data-resolution="landscape">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=1920, height=1080" />
+    <title>Kairvin — intro reel</title>
+    <script src="https://cdn.jsdelivr.net/npm/gsap@3.14.2/dist/gsap.min.js"></script>
+    <style>
+      @font-face {
+        font-family: Instrument;
+        src: url("assets/display.woff2") format("woff2");
+        font-display: block;
+      }
+      @font-face {
+        font-family: Manrope;
+        src: url("assets/sans.woff2") format("woff2");
+        font-display: block;
+      }
+      * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+      }
+      html,
+      body {
+        width: 1920px;
+        height: 1080px;
+        overflow: hidden;
+        background: #050505;
+      }
+      #root {
+        position: relative;
+        width: 100%;
+        height: 100%;
+        overflow: hidden;
+        background: #050505;
+      }
+
+      /* ---- persistent base: always visible, below every scene ---- */
+      #base {
+        position: absolute;
+        inset: 0;
+        z-index: 0;
+        background: #050505;
+      }
+      .glow {
+        position: absolute;
+        display: block;
+        border-radius: 50%;
+        filter: blur(10px);
+      }
+      /* sized for its peak scale so the blur never meets an edge */
+      #glow-warm {
+        width: 1500px;
+        height: 1500px;
+        left: -340px;
+        top: -420px;
+        background: radial-gradient(circle, rgba(138, 16, 36, 0.3) 0%, rgba(138, 16, 36, 0) 68%);
+      }
+      #glow-cool {
+        width: 1250px;
+        height: 1250px;
+        right: -300px;
+        bottom: -400px;
+        background: radial-gradient(circle, rgba(56, 34, 42, 0.5) 0%, rgba(56, 34, 42, 0) 70%);
+      }
+
+      /* ---- scene mounts ---- */
+      .scene {
+        position: absolute;
+        inset: 0;
+        z-index: 1;
+      }
+
+      /* ---- persistent overlay: above every scene ---- */
+      #grade {
+        position: absolute;
+        inset: 0;
+        z-index: 10;
+        pointer-events: none;
+      }
+      /* seeded feTurbulence — deterministic, no render-time randomness */
+      #grain {
+        position: absolute;
+        inset: -120px;
+        display: block;
+        opacity: 0.055;
+        mix-blend-mode: overlay;
+        background-repeat: repeat;
+        background-image: url("data:image/svg+xml;utf8,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.82' numOctaves='3' seed='7' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='180' height='180' filter='url(%23n)'/%3E%3C/svg%3E");
+      }
+      #vignette {
+        position: absolute;
+        inset: 0;
+        background:
+          radial-gradient(130% 92% at 50% 48%, rgba(5, 5, 5, 0) 46%, rgba(5, 5, 5, 0.82) 100%),
+          linear-gradient(to bottom, rgba(5, 5, 5, 0.34) 0%, rgba(5, 5, 5, 0) 22%);
+      }
+    </style>
+  </head>
+  <body>
+    <div
+      id="root"
+      data-composition-id="main"
+      data-start="0"
+      data-duration="92"
+      data-width="1920"
+      data-height="1080"
+    >
+      <!-- persistent background (not a clip: visible for the whole reel) -->
+      <div id="base">
+        <span id="glow-warm" class="glow"></span>
+        <span id="glow-cool" class="glow"></span>
+      </div>
+
+      <!-- ten scenes, abutting; the shared background carries the cuts -->
+      <div
+        id="m-hook"
+        class="scene"
+        data-composition-id="hook"
+        data-composition-src="compositions/hook.html"
+        data-start="0"
+        data-duration="9"
+        data-width="1920"
+        data-height="1080"
+        data-track-index="0"
+      ></div>
+      <div
+        id="m-identity"
+        class="scene"
+        data-composition-id="identity"
+        data-composition-src="compositions/identity.html"
+        data-start="9"
+        data-duration="9"
+        data-width="1920"
+        data-height="1080"
+        data-track-index="1"
+      ></div>
+      <div
+        id="m-capability"
+        class="scene"
+        data-composition-id="capability"
+        data-composition-src="compositions/capability.html"
+        data-start="18"
+        data-duration="9"
+        data-width="1920"
+        data-height="1080"
+        data-track-index="2"
+      ></div>
+      <div
+        id="m-sarkar"
+        class="scene"
+        data-composition-id="work-sarkar"
+        data-composition-src="compositions/work-sarkar.html"
+        data-start="27"
+        data-duration="9"
+        data-width="1920"
+        data-height="1080"
+        data-track-index="3"
+      ></div>
+      <div
+        id="m-solstice"
+        class="scene"
+        data-composition-id="work-solstice"
+        data-composition-src="compositions/work-solstice.html"
+        data-start="36"
+        data-duration="12"
+        data-width="1920"
+        data-height="1080"
+        data-track-index="4"
+      ></div>
+      <div
+        id="m-rouge"
+        class="scene"
+        data-composition-id="work-rouge"
+        data-composition-src="compositions/work-rouge.html"
+        data-start="48"
+        data-duration="8"
+        data-width="1920"
+        data-height="1080"
+        data-track-index="5"
+      ></div>
+      <div
+        id="m-labverse"
+        class="scene"
+        data-composition-id="work-labverse"
+        data-composition-src="compositions/work-labverse.html"
+        data-start="56"
+        data-duration="8"
+        data-width="1920"
+        data-height="1080"
+        data-track-index="6"
+      ></div>
+      <div
+        id="m-namarupa"
+        class="scene"
+        data-composition-id="work-namarupa"
+        data-composition-src="compositions/work-namarupa.html"
+        data-start="64"
+        data-duration="8"
+        data-width="1920"
+        data-height="1080"
+        data-track-index="7"
+      ></div>
+      <div
+        id="m-craft"
+        class="scene"
+        data-composition-id="craft"
+        data-composition-src="compositions/craft.html"
+        data-start="72"
+        data-duration="10"
+        data-width="1920"
+        data-height="1080"
+        data-track-index="8"
+      ></div>
+      <div
+        id="m-close"
+        class="scene"
+        data-composition-id="close"
+        data-composition-src="compositions/close.html"
+        data-start="82"
+        data-duration="10"
+        data-width="1920"
+        data-height="1080"
+        data-track-index="9"
+      ></div>
+
+      <!-- persistent grade above everything -->
+      <div id="grade">
+        <span id="grain"></span>
+        <div id="vignette"></div>
+      </div>
+    </div>
+
+    <script>
+      const tl = gsap.timeline({ paused: true });
+
+      // One slow breath shared by both glows across the whole reel (no repeat needed:
+      // a single long sine pass is deterministic and reads as ambient drift).
+      tl.fromTo(
+        "#glow-warm",
+        { scale: 0.92, opacity: 0.55 },
+        { scale: 1.14, opacity: 0.95, duration: 46, ease: "sine.inOut", yoyo: true, repeat: 1 },
+        0,
+      );
+      tl.fromTo(
+        "#glow-cool",
+        { scale: 1.1, opacity: 0.9 },
+        { scale: 0.9, opacity: 0.5, duration: 46, ease: "sine.inOut", yoyo: true, repeat: 1 },
+        0,
+      );
+
+      // Grain shimmer: discrete steps, so it reads as film grain rather than a slide.
+      tl.fromTo(
+        "#grain",
+        { backgroundPosition: "0px 0px" },
+        {
+          backgroundPosition: "-540px 720px",
+          duration: 92,
+          ease: "steps(92)",
+        },
+        0,
+      );
+
+      window.__timelines["main"] = tl;
+      tl.seek(0);
+    </script>
+  </body>
+</html>

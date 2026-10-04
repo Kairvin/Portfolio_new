@@ -1,0 +1,203 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+  </head>
+  <body>
+    <template>
+      <style>
+        @font-face {
+          font-family: Instrument;
+          src: url("assets/display.woff2") format("woff2");
+          font-display: block;
+        }
+        @font-face {
+          font-family: Manrope;
+          src: url("assets/sans.woff2") format("woff2");
+          font-display: block;
+        }
+        #root {
+          position: absolute;
+          inset: 0;
+          overflow: hidden;
+          color: #f4f0ed;
+          font-family: Manrope, Arial, sans-serif;
+        }
+        #cr-stage {
+          position: absolute;
+          inset: 0;
+          padding: 140px;
+          display: flex;
+          flex-direction: column;
+          justify-content: center;
+          align-items: flex-start;
+        }
+        #cr-stage .wash {
+          position: absolute;
+          inset: 0;
+          display: block;
+          overflow: hidden;
+        }
+        #cr-stage .wash img {
+          position: absolute;
+          left: 50%;
+          top: 50%;
+          width: 1920px;
+          height: 1280px;
+          margin: -640px 0 0 -960px;
+          display: block;
+          filter: grayscale(0.8) brightness(0.42) contrast(1.1);
+        }
+        #cr-stage .wash .veil {
+          position: absolute;
+          inset: 0;
+          display: block;
+          background: linear-gradient(90deg, rgba(5, 5, 5, 0.96) 0%, rgba(5, 5, 5, 0.86) 48%, rgba(5, 5, 5, 0.7) 100%);
+        }
+        #cr-stage .kicker {
+          position: absolute;
+          left: 140px;
+          top: 132px;
+          font-size: 22px;
+          font-weight: 500;
+          letter-spacing: 0.18em;
+          text-transform: uppercase;
+          color: #b7adb0;
+        }
+        #cr-stage .mark {
+          position: absolute;
+          left: 140px;
+          bottom: 132px;
+          font-size: 22px;
+          font-weight: 500;
+          letter-spacing: 0.16em;
+          text-transform: uppercase;
+          color: #b7adb0;
+        }
+        #cr-stage .idx {
+          position: absolute;
+          right: 140px;
+          bottom: 132px;
+          font-size: 22px;
+          font-weight: 500;
+          letter-spacing: 0.16em;
+          color: #8b7d82;
+        }
+        #cr-stage .body {
+          position: relative;
+          z-index: 2;
+          width: 100%;
+          max-width: 1500px;
+        }
+        #cr-stage .head {
+          font-family: Instrument, Georgia, serif;
+          font-weight: 400;
+          font-size: 136px;
+          line-height: 1;
+          letter-spacing: -0.04em;
+          white-space: nowrap;
+        }
+        #cr-stage .head .w {
+          display: inline-block;
+          will-change: transform;
+        }
+        #cr-stage .claims {
+          margin-top: 64px;
+          display: grid;
+          grid-template-columns: repeat(3, 1fr);
+          gap: 64px;
+        }
+        #cr-stage .claim {
+          position: relative;
+          padding-top: 30px;
+          border-top: 1px solid #38222a;
+          will-change: transform;
+        }
+        #cr-stage .claim .n {
+          font-size: 24px;
+          font-weight: 500;
+          letter-spacing: 0.14em;
+          color: #cf3551;
+        }
+        #cr-stage .claim .t {
+          margin-top: 18px;
+          font-size: 34px;
+          font-weight: 300;
+          line-height: 1.38;
+          color: #f4f0ed;
+        }
+      </style>
+
+      <div id="root" data-composition-id="craft" data-width="1920" data-height="1080">
+        <div id="cr-stage">
+          <span class="wash">
+            <img id="cr-wash" src="assets/solstice-exterior.webp" alt="" data-start="0" data-duration="10" />
+            <span class="veil"></span>
+          </span>
+
+          <span class="kicker">How I work</span>
+
+          <div class="body">
+            <div class="head" id="cr-head">
+              <span class="w">Built</span> <span class="w">to</span> <span class="w">hold</span>
+              <span class="w">up.</span>
+            </div>
+            <div class="claims" id="cr-claims">
+              <div class="claim">
+                <div class="n">01</div>
+                <div class="t">Compressed scenes that load on a phone.</div>
+              </div>
+              <div class="claim">
+                <div class="n">02</div>
+                <div class="t">Reduced-motion and screen-reader paths built in.</div>
+              </div>
+              <div class="claim">
+                <div class="n">03</div>
+                <div class="t">One person, from Blender to shipped.</div>
+              </div>
+            </div>
+          </div>
+
+          <span class="mark">Kairvin</span>
+          <span class="idx">09 / 10</span>
+        </div>
+      </div>
+
+      <script>
+        (() => {
+          const tl = gsap.timeline({ paused: true });
+          const S = "#cr-stage ";
+
+          tl.fromTo(S + "#cr-wash", { opacity: 0, scale: 1.08 }, { opacity: 1, scale: 1.0, duration: 10, ease: "power1.out" }, 0);
+
+          tl.fromTo(S + ".kicker", { y: 16, opacity: 0 }, { y: 0, opacity: 1, duration: 0.6, ease: "power3.out" }, 0.15);
+
+          // waterfall-entry on the heading
+          tl.fromTo(S + "#cr-head .w", { opacity: 0 }, { opacity: 1, duration: 0.12, ease: "none", stagger: 0.07 }, 0.4);
+          tl.fromTo(
+            S + "#cr-head .w",
+            { yPercent: 114, rotate: 2 },
+            { yPercent: 0, rotate: 0, duration: 0.84, ease: "power4.out", stagger: 0.07 },
+            0.4,
+          );
+
+          // the three claims arrive as one staggered beat
+          tl.fromTo(S + ".claim", { opacity: 0 }, { opacity: 1, duration: 0.14, ease: "none", stagger: 0.15 }, 1.7);
+          tl.fromTo(
+            S + ".claim",
+            { yPercent: 40 },
+            { yPercent: 0, duration: 0.8, ease: "power4.out", stagger: 0.15 },
+            1.7,
+          );
+
+          tl.fromTo(S + ".body", { y: 0 }, { y: -12, duration: 6, ease: "sine.inOut" }, 3.2);
+
+          tl.fromTo(S + ".mark", { opacity: 0 }, { opacity: 1, duration: 0.6, ease: "none" }, 0.6);
+          tl.fromTo(S + ".idx", { opacity: 0 }, { opacity: 1, duration: 0.5, ease: "none" }, 0.6);
+
+          window.__timelines["craft"] = tl;
+        })();
+      </script>
+    </template>
+  </body>
+</html>

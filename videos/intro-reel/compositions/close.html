@@ -1,0 +1,185 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+  </head>
+  <body>
+    <template>
+      <style>
+        @font-face {
+          font-family: Instrument;
+          src: url("assets/display.woff2") format("woff2");
+          font-display: block;
+        }
+        @font-face {
+          font-family: Manrope;
+          src: url("assets/sans.woff2") format("woff2");
+          font-display: block;
+        }
+        #root {
+          position: absolute;
+          inset: 0;
+          overflow: hidden;
+          color: #f4f0ed;
+          font-family: Manrope, Arial, sans-serif;
+        }
+        /* centred: the one place in the reel where centring is earned */
+        #cl-stage {
+          position: absolute;
+          inset: 0;
+          padding: 140px;
+          display: flex;
+          flex-direction: column;
+          justify-content: center;
+          align-items: center;
+          text-align: center;
+        }
+        #cl-stage .bloom {
+          position: absolute;
+          left: 50%;
+          top: 56%;
+          width: 1900px;
+          height: 1900px;
+          margin: -950px 0 0 -950px;
+          display: block;
+          border-radius: 50%;
+          background: radial-gradient(circle, rgba(138, 16, 36, 0.3) 0%, rgba(207, 53, 81, 0.08) 38%, rgba(5, 5, 5, 0) 66%);
+        }
+        #cl-stage .body {
+          position: relative;
+          z-index: 2;
+        }
+        #cl-stage .line {
+          font-family: Instrument, Georgia, serif;
+          font-weight: 400;
+          font-size: 124px;
+          line-height: 1.06;
+          letter-spacing: -0.038em;
+          white-space: nowrap;
+        }
+        #cl-stage .line .w {
+          display: inline-block;
+          will-change: transform;
+        }
+        #cl-stage .hr {
+          margin: 58px auto;
+          width: 220px;
+          height: 1px;
+          display: block;
+          background: #8a1024;
+          transform-origin: center center;
+        }
+        #cl-stage .who {
+          font-size: 30px;
+          font-weight: 500;
+          letter-spacing: 0.2em;
+          text-transform: uppercase;
+          color: #f4f0ed;
+        }
+        #cl-stage .role {
+          margin-top: 16px;
+          font-size: 26px;
+          font-weight: 300;
+          letter-spacing: 0.04em;
+          color: #b7adb0;
+        }
+        #cl-stage .contact {
+          margin-top: 46px;
+          font-size: 32px;
+          font-weight: 500;
+          letter-spacing: 0.12em;
+          color: #cf3551;
+          will-change: transform;
+        }
+        #cl-stage .idx {
+          position: absolute;
+          right: 140px;
+          bottom: 132px;
+          font-size: 22px;
+          font-weight: 500;
+          letter-spacing: 0.16em;
+          color: #8b7d82;
+        }
+      </style>
+
+      <div id="root" data-composition-id="close" data-width="1920" data-height="1080">
+        <div id="cl-stage">
+          <span class="bloom" id="cl-bloom"></span>
+
+          <div class="body" id="cl-body">
+            <div class="line" id="cl-l1">
+              <span class="w">Let’s</span> <span class="w">make</span> <span class="w">yours</span>
+            </div>
+            <div class="line" id="cl-l2">
+              <span class="w">the</span> <span class="w">one</span> <span class="w">they</span>
+              <span class="w">remember.</span>
+            </div>
+
+            <span class="hr" id="cl-hr"></span>
+
+            <div class="who" id="cl-who">Kairvin</div>
+            <div class="role" id="cl-role">Interactive websites, 3D and motion</div>
+
+            <!-- ====================================================================
+                 SET THIS BEFORE SENDING THE REEL TO ANYONE.
+                 src/profile.ts has `email: ''`, so there was no real address to use.
+                 Replace the text below with your email or your site, e.g.
+                 "hello@example.com"  or  "kairvin.example.com"
+                 ==================================================================== -->
+            <div class="contact" id="cl-contact">YOUR EMAIL HERE</div>
+          </div>
+
+          <span class="idx">10 / 10</span>
+        </div>
+      </div>
+
+      <script>
+        (() => {
+          const tl = gsap.timeline({ paused: true });
+          const S = "#cl-stage ";
+
+          // ambient-glow-bloom: crimson arrives to close, the warm room at last
+          tl.fromTo(S + "#cl-bloom", { scale: 0.58, opacity: 0 }, { scale: 1, opacity: 1, duration: 3.4, ease: "power2.out" }, 0);
+          tl.fromTo(S + "#cl-bloom", { scale: 1 }, { scale: 1.07, duration: 6, ease: "sine.inOut" }, 3.6);
+
+          // waterfall-entry on the ask
+          tl.fromTo(S + "#cl-l1 .w", { opacity: 0 }, { opacity: 1, duration: 0.12, ease: "none", stagger: 0.075 }, 0.35);
+          tl.fromTo(
+            S + "#cl-l1 .w",
+            { yPercent: 116, rotate: 2 },
+            { yPercent: 0, rotate: 0, duration: 0.86, ease: "power4.out", stagger: 0.075 },
+            0.35,
+          );
+          tl.fromTo(S + "#cl-l2 .w", { opacity: 0 }, { opacity: 1, duration: 0.12, ease: "none", stagger: 0.07 }, 0.95);
+          tl.fromTo(
+            S + "#cl-l2 .w",
+            { yPercent: 116, rotate: 2 },
+            { yPercent: 0, rotate: 0, duration: 0.86, ease: "power4.out", stagger: 0.07 },
+            0.95,
+          );
+
+          tl.fromTo(S + "#cl-hr", { scaleX: 0 }, { scaleX: 1, duration: 0.9, ease: "power3.inOut" }, 1.9);
+          tl.fromTo(S + "#cl-who", { y: 22, opacity: 0 }, { y: 0, opacity: 1, duration: 0.7, ease: "power3.out" }, 2.2);
+          tl.fromTo(S + "#cl-role", { y: 18, opacity: 0 }, { y: 0, opacity: 1, duration: 0.7, ease: "power3.out" }, 2.4);
+
+          // spring-pop-entrance on the one ask
+          tl.fromTo(
+            S + "#cl-contact",
+            { scale: 0.86, opacity: 0 },
+            { scale: 1, opacity: 1, duration: 0.8, ease: "back.out(2)" },
+            2.75,
+          );
+
+          tl.fromTo(S + ".idx", { opacity: 0 }, { opacity: 1, duration: 0.5, ease: "none" }, 0.6);
+
+          // the reel's only fade-out
+          tl.fromTo(S + ".body", { opacity: 1 }, { opacity: 0, duration: 0.7, ease: "power2.in" }, 9.3);
+          tl.fromTo(S + "#cl-bloom", { opacity: 1 }, { opacity: 0, duration: 0.8, ease: "power2.in" }, 9.2);
+          tl.to(S + ".idx", { opacity: 0, duration: 0.5, ease: "none" }, 9.3);
+
+          window.__timelines["close"] = tl;
+        })();
+      </script>
+    </template>
+  </body>
+</html>

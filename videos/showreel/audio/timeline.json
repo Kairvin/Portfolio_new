@@ -1,0 +1,45 @@
+{
+  "total_duration": 77.58,
+  "acts": [
+    {
+      "id": "act1_intro",
+      "title": "Introduction & Identity",
+      "text": "Hi, I'm Kairvin \u2014 a web designer and creative developer. I design and build websites that feel different. In a digital world crowded with generic templates, I craft interactive, high-performance web experiences that captivate your users and elevate your brand.",
+      "audio_wav": "audio/act1_intro.wav",
+      "vtt_path": "audio/act1_intro.vtt",
+      "duration": 17.184,
+      "start": 0.0,
+      "end": 17.18
+    },
+    {
+      "id": "act2_skills",
+      "title": "Skills & Tech Arsenal",
+      "text": "My craft blends creative visual engineering with robust software architecture. On the front end: physics-driven canvas simulations, WebGL, and sleek GSAP animations. On the back end: high-speed Python, FastAPI, and PostgreSQL systems \u2014 all supercharged with modern AI agent workflows.",
+      "audio_wav": "audio/act2_skills.wav",
+      "vtt_path": "audio/act2_skills.vtt",
+      "duration": 21.12,
+      "start": 17.98,
+      "end": 39.1
+    },
+    {
+      "id": "act3_projects",
+      "title": "Flagship Projects",
+      "text": "Here's what that looks like in action: My interactive Binary Matrix Gallery transforms code into dynamic particle physics. The MD Document Workspace brings live Markdown, syntax highlighting, and LaTeX math to life. And my data analytics dashboards stream over thirty thousand data points with predictive anomaly smoothing.",
+      "audio_wav": "audio/act3_projects.wav",
+      "vtt_path": "audio/act3_projects.vtt",
+      "duration": 20.544,
+      "start": 39.9,
+      "end": 60.44
+    },
+    {
+      "id": "act4_cta",
+      "title": "Credibility & Call to Action",
+      "text": "As a Goldman Sachs India Hackathon Finalist and engineer from NIT Jalandhar, I build production-grade software that scales. Whether you need a high-converting landing page or a full-stack web application, let's build something exceptional together. Let's work.",
+      "audio_wav": "audio/act4_cta.wav",
+      "vtt_path": "audio/act4_cta.vtt",
+      "duration": 15.528,
+      "start": 61.25,
+      "end": 76.78
+    }
+  ]
+}

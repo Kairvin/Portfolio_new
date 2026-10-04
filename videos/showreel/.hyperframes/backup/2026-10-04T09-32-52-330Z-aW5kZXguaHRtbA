@@ -1,0 +1,1249 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=1920, height=1080">
+    <title>Kairvin Kukkar — Creative Developer & Web Designer Showreel</title>
+    <style>
+      @font-face {
+        font-family: 'Poppins';
+        src: url('assets/Poppins-Regular.ttf') format('truetype');
+        font-weight: 400;
+        font-style: normal;
+      }
+      @font-face {
+        font-family: 'Poppins';
+        src: url('assets/Poppins-Bold.ttf') format('truetype');
+        font-weight: 700;
+        font-style: normal;
+      }
+
+      * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+      }
+
+      html, body {
+        margin: 0;
+        width: 1920px;
+        height: 1080px;
+        overflow: hidden;
+        background: #06080F;
+        font-family: 'Poppins', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+        color: #F8FAFC;
+        -webkit-font-smoothing: antialiased;
+      }
+
+      #root {
+        position: relative;
+        width: 100%;
+        height: 100%;
+        overflow: hidden;
+        perspective: 1200px;
+      }
+
+      /* Ambient Cyber Canvas */
+      #bg-canvas {
+        position: absolute;
+        inset: 0;
+        background: 
+          radial-gradient(circle at 15% 25%, rgba(0, 245, 255, 0.12) 0%, transparent 45%),
+          radial-gradient(circle at 85% 20%, rgba(192, 132, 252, 0.14) 0%, transparent 50%),
+          radial-gradient(circle at 50% 85%, rgba(52, 211, 153, 0.10) 0%, transparent 55%),
+          #06080F;
+        z-index: 1;
+      }
+
+      #bg-grid {
+        position: absolute;
+        inset: 0;
+        background-image: 
+          linear-gradient(to right, rgba(255, 255, 255, 0.02) 1px, transparent 1px),
+          linear-gradient(to bottom, rgba(255, 255, 255, 0.02) 1px, transparent 1px);
+        background-size: 80px 80px;
+        opacity: 0.8;
+        mask-image: radial-gradient(ellipse at center, black 40%, transparent 88%);
+        -webkit-mask-image: radial-gradient(ellipse at center, black 40%, transparent 88%);
+      }
+
+      /* Persistent Top Header */
+      #header-bar {
+        position: absolute;
+        top: 36px;
+        left: 80px;
+        right: 80px;
+        height: 60px;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        z-index: 50;
+      }
+
+      .brand-box {
+        display: flex;
+        align-items: center;
+        gap: 16px;
+      }
+
+      .brand-icon {
+        width: 44px;
+        height: 44px;
+        background: linear-gradient(135deg, #00F5FF, #8B5CF6);
+        border-radius: 12px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-weight: 700;
+        font-size: 22px;
+        color: #06080F;
+        box-shadow: 0 0 25px rgba(0, 245, 255, 0.4);
+      }
+
+      .brand-name {
+        font-size: 20px;
+        font-weight: 700;
+        letter-spacing: 1.5px;
+        color: #FFFFFF;
+      }
+
+      .brand-tag {
+        font-size: 11px;
+        font-weight: 600;
+        letter-spacing: 2px;
+        color: #CBD5E1;
+        text-transform: uppercase;
+      }
+
+      .phase-steps {
+        display: flex;
+        align-items: center;
+        gap: 32px;
+      }
+
+      .phase-step {
+        font-size: 12px;
+        font-weight: 700;
+        letter-spacing: 2px;
+        color: #CBD5E1;
+        opacity: 0.6;
+      }
+
+      .phase-step.active {
+        opacity: 1;
+        color: #00F5FF;
+        text-shadow: 0 0 12px rgba(0, 245, 255, 0.6);
+      }
+
+      .status-pill {
+        display: flex;
+        align-items: center;
+        gap: 10px;
+        font-size: 12px;
+        font-weight: 700;
+        letter-spacing: 1.5px;
+        color: #34D399;
+        padding: 8px 18px;
+        border-radius: 30px;
+        background: rgba(52, 211, 153, 0.08);
+        border: 1px solid rgba(52, 211, 153, 0.35);
+        box-shadow: 0 0 20px rgba(52, 211, 153, 0.2);
+      }
+
+      .status-dot {
+        width: 8px;
+        height: 8px;
+        border-radius: 50%;
+        background: #34D399;
+        box-shadow: 0 0 10px #34D399;
+      }
+
+      /* Persistent Bottom Status & Subtitle Bar */
+      #bottom-bar {
+        position: absolute;
+        bottom: 30px;
+        left: 80px;
+        right: 80px;
+        height: 64px;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        z-index: 50;
+      }
+
+      .subtitle-box {
+        flex: 1;
+        max-width: 1350px;
+        display: flex;
+        align-items: center;
+        gap: 16px;
+        padding: 10px 24px;
+        border-radius: 14px;
+        background: rgba(10, 14, 28, 0.85);
+        border: 1px solid rgba(255, 255, 255, 0.08);
+        box-shadow: 0 8px 24px rgba(0, 0, 0, 0.5);
+      }
+
+      .sub-icon {
+        color: #00F5FF;
+        font-size: 16px;
+      }
+
+      .sub-text {
+        font-size: 15px;
+        font-weight: 600;
+        letter-spacing: 0.5px;
+        color: #FFFFFF;
+        line-height: 1.4;
+      }
+
+      .timecode {
+        font-size: 13px;
+        font-weight: 700;
+        letter-spacing: 2px;
+        color: #CBD5E1;
+        padding-left: 24px;
+      }
+
+      /* Common Glassmorphism Card Style */
+      .glass-card {
+        position: relative;
+        background: rgba(10, 14, 28, 0.72);
+        backdrop-filter: blur(28px);
+        -webkit-backdrop-filter: blur(28px);
+        border: 1px solid rgba(255, 255, 255, 0.08);
+        border-radius: 24px;
+        box-shadow: 
+          0 24px 60px rgba(0, 0, 0, 0.6),
+          inset 0 1px 0 rgba(255, 255, 255, 0.12);
+        overflow: hidden;
+      }
+
+      .card-sheen {
+        position: absolute;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 100%;
+        background: linear-gradient(90deg, transparent 0%, rgba(255, 255, 255, 0.09) 50%, transparent 100%);
+        pointer-events: none;
+        transform: translateX(-100%);
+        will-change: transform;
+      }
+
+      /* ======================================================== */
+      /* SCENE 1: IDENTITY & PHILOSOPHY (0.0s - 17.5s)            */
+      /* ======================================================== */
+      #scene-1 {
+        position: absolute;
+        inset: 120px 80px 110px 80px;
+        display: flex;
+        gap: 60px;
+        align-items: center;
+        z-index: 10;
+      }
+
+      .scene-left {
+        width: 720px;
+        height: 770px;
+        position: relative;
+      }
+
+      .portrait-card {
+        width: 100%;
+        height: 100%;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        padding: 30px;
+      }
+
+      .canvas-wrap {
+        width: 500px;
+        height: 600px;
+        position: relative;
+        border-radius: 20px;
+        overflow: hidden;
+        background: rgba(0, 0, 0, 0.4);
+        border: 1px solid rgba(0, 245, 255, 0.2);
+        box-shadow: 0 0 40px rgba(0, 245, 255, 0.15);
+      }
+
+      #matrix-canvas {
+        position: absolute;
+        inset: 0;
+        width: 100%;
+        height: 100%;
+      }
+
+      #kairvin-photo-overlay {
+        position: absolute;
+        right: 20px;
+        bottom: 20px;
+        width: 140px;
+        height: 170px;
+        border-radius: 16px;
+        overflow: hidden;
+        border: 2px solid #00F5FF;
+        box-shadow: 0 0 25px rgba(0, 245, 255, 0.5);
+      }
+
+      #kairvin-photo-overlay img {
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+      }
+
+      .card-caption {
+        margin-top: 16px;
+        display: flex;
+        align-items: center;
+        gap: 12px;
+        font-size: 12px;
+        font-weight: 700;
+        letter-spacing: 2px;
+        color: #00F5FF;
+      }
+
+      .scene-right {
+        flex: 1;
+        display: flex;
+        flex-direction: column;
+        justify-content: center;
+      }
+
+      .hero-greeting {
+        font-size: 18px;
+        font-weight: 700;
+        letter-spacing: 4px;
+        color: #00F5FF;
+        text-transform: uppercase;
+        margin-bottom: 8px;
+      }
+
+      .hero-title {
+        font-size: 68px;
+        font-weight: 700;
+        letter-spacing: -1.5px;
+        color: #FFFFFF;
+        line-height: 1.1;
+      }
+
+      .hero-role {
+        font-size: 32px;
+        font-weight: 700;
+        letter-spacing: -0.5px;
+        color: #CBD5E1;
+        margin-top: 12px;
+      }
+
+      .quote-box {
+        margin-top: 28px;
+        padding: 24px 28px;
+        background: rgba(255, 255, 255, 0.03);
+        border-left: 4px solid #00F5FF;
+        border-radius: 0 16px 16px 0;
+        border-top: 1px solid rgba(255, 255, 255, 0.06);
+        border-right: 1px solid rgba(255, 255, 255, 0.06);
+        border-bottom: 1px solid rgba(255, 255, 255, 0.06);
+      }
+
+      .quote-text {
+        font-size: 24px;
+        font-weight: 700;
+        color: #FFFFFF;
+        letter-spacing: -0.5px;
+        line-height: 1.4;
+      }
+
+      .value-grid {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 16px;
+        margin-top: 28px;
+      }
+
+      .value-item {
+        background: rgba(255, 255, 255, 0.03);
+        border: 1px solid rgba(255, 255, 255, 0.06);
+        border-radius: 14px;
+        padding: 16px 20px;
+      }
+
+      .val-badge {
+        font-size: 12px;
+        font-weight: 700;
+        color: #00F5FF;
+        letter-spacing: 1px;
+      }
+
+      .val-desc {
+        font-size: 13px;
+        color: #CBD5E1;
+        margin-top: 4px;
+        line-height: 1.4;
+      }
+
+      /* ======================================================== */
+      /* SCENE 2: SKILLS & TECH ARSENAL (17.5s - 39.5s)           */
+      /* ======================================================== */
+      #scene-2 {
+        position: absolute;
+        inset: 120px 80px 110px 80px;
+        display: flex;
+        gap: 32px;
+        align-items: stretch;
+        z-index: 10;
+        opacity: 0;
+      }
+
+      .pillar-card {
+        flex: 1;
+        display: flex;
+        flex-direction: column;
+        justify-content: space-between;
+        padding: 36px 32px;
+      }
+
+      .module-badge {
+        font-size: 11px;
+        font-weight: 700;
+        letter-spacing: 2px;
+        text-transform: uppercase;
+        display: flex;
+        align-items: center;
+        gap: 8px;
+      }
+
+      .pillar-title {
+        font-size: 28px;
+        font-weight: 700;
+        color: #FFFFFF;
+        letter-spacing: -0.5px;
+        margin-top: 12px;
+      }
+
+      .pillar-sub {
+        font-size: 14px;
+        color: #CBD5E1;
+        margin-top: 4px;
+      }
+
+      .skill-chips {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 10px;
+        margin-top: 24px;
+      }
+
+      .chip {
+        font-size: 12px;
+        font-weight: 700;
+        padding: 6px 14px;
+        border-radius: 20px;
+        letter-spacing: 0.5px;
+      }
+
+      .chip-cyan {
+        color: #00F5FF;
+        background: rgba(0, 245, 255, 0.1);
+        border: 1px solid rgba(0, 245, 255, 0.3);
+      }
+
+      .chip-violet {
+        color: #E9D5FF;
+        background: rgba(192, 132, 252, 0.12);
+        border: 1px solid rgba(192, 132, 252, 0.35);
+      }
+
+      .chip-green {
+        color: #34D399;
+        background: rgba(52, 211, 153, 0.1);
+        border: 1px solid rgba(52, 211, 153, 0.3);
+      }
+
+      .bars-container {
+        display: flex;
+        align-items: flex-end;
+        gap: 8px;
+        height: 80px;
+        margin-top: 28px;
+        padding: 12px;
+        background: rgba(0, 0, 0, 0.3);
+        border-radius: 14px;
+        border: 1px solid rgba(255, 255, 255, 0.05);
+      }
+
+      .bar-col {
+        flex: 1;
+        height: 100%;
+        display: flex;
+        align-items: flex-end;
+      }
+
+      .bar-fill {
+        width: 100%;
+        border-radius: 4px;
+        transform-origin: bottom center;
+      }
+
+      .client-value-box {
+        margin-top: 24px;
+        padding: 16px 20px;
+        background: rgba(255, 255, 255, 0.03);
+        border-radius: 14px;
+        border: 1px solid rgba(255, 255, 255, 0.06);
+        font-size: 13px;
+        color: #CBD5E1;
+        line-height: 1.5;
+      }
+
+      /* ======================================================== */
+      /* SCENE 3: FLAGSHIP PROJECTS SHOWCASE (39.5s - 61.0s)      */
+      /* ======================================================== */
+      #scene-3 {
+        position: absolute;
+        inset: 120px 80px 110px 80px;
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        grid-template-rows: 1fr 1fr;
+        gap: 28px;
+        z-index: 10;
+        opacity: 0;
+      }
+
+      .project-card {
+        padding: 28px 32px;
+        display: flex;
+        flex-direction: column;
+        justify-content: space-between;
+      }
+
+      .proj-header {
+        display: flex;
+        align-items: flex-start;
+        justify-content: space-between;
+      }
+
+      .proj-title {
+        font-size: 24px;
+        font-weight: 700;
+        color: #FFFFFF;
+        letter-spacing: -0.5px;
+      }
+
+      .proj-url {
+        font-size: 12px;
+        font-weight: 600;
+        color: #00F5FF;
+        letter-spacing: 1px;
+        margin-top: 4px;
+      }
+
+      .proj-desc {
+        font-size: 13px;
+        color: #CBD5E1;
+        margin-top: 14px;
+        line-height: 1.5;
+      }
+
+      .proj-features {
+        display: flex;
+        gap: 12px;
+        margin-top: 16px;
+      }
+
+      .feat-badge {
+        font-size: 11px;
+        font-weight: 700;
+        letter-spacing: 1px;
+        padding: 4px 10px;
+        border-radius: 8px;
+        background: rgba(255, 255, 255, 0.04);
+        border: 1px solid rgba(255, 255, 255, 0.08);
+        color: #CBD5E1;
+      }
+
+      /* ======================================================== */
+      /* SCENE 4: CREDIBILITY & CALL TO ACTION (61.0s - 78.0s)    */
+      /* ======================================================== */
+      #scene-4 {
+        position: absolute;
+        inset: 120px 80px 110px 80px;
+        display: flex;
+        flex-direction: column;
+        justify-content: space-between;
+        z-index: 10;
+        opacity: 0;
+      }
+
+      .credibility-strip {
+        display: flex;
+        gap: 24px;
+      }
+
+      .gold-badge-card {
+        flex: 1.2;
+        padding: 24px 32px;
+        background: linear-gradient(135deg, rgba(251, 191, 36, 0.12), rgba(245, 158, 11, 0.04));
+        border: 1px solid rgba(251, 191, 36, 0.4);
+        border-radius: 20px;
+        box-shadow: 0 0 35px rgba(251, 191, 36, 0.15);
+      }
+
+      .gold-title {
+        font-size: 18px;
+        font-weight: 700;
+        color: #FBBF24;
+        letter-spacing: 1px;
+        display: flex;
+        align-items: center;
+        gap: 10px;
+      }
+
+      .gold-desc {
+        font-size: 13px;
+        color: #CBD5E1;
+        margin-top: 6px;
+        line-height: 1.4;
+      }
+
+      .nitj-card {
+        flex: 1;
+        padding: 24px 32px;
+        background: rgba(255, 255, 255, 0.03);
+        border: 1px solid rgba(255, 255, 255, 0.08);
+        border-radius: 20px;
+      }
+
+      .cta-main-card {
+        flex: 1;
+        margin-top: 24px;
+        padding: 44px 50px;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        background: linear-gradient(135deg, rgba(10, 14, 28, 0.95), rgba(6, 8, 15, 0.9));
+        border: 1px solid rgba(0, 245, 255, 0.3);
+        border-radius: 24px;
+        box-shadow: 0 0 50px rgba(0, 245, 255, 0.15);
+      }
+
+      .cta-left {
+        max-width: 800px;
+      }
+
+      .cta-headline {
+        font-size: 42px;
+        font-weight: 700;
+        letter-spacing: -1px;
+        color: #FFFFFF;
+        line-height: 1.2;
+      }
+
+      .cta-subhead {
+        font-size: 16px;
+        color: #CBD5E1;
+        margin-top: 10px;
+        line-height: 1.5;
+      }
+
+      .contact-links {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 16px;
+        margin-top: 24px;
+      }
+
+      .contact-pill {
+        display: flex;
+        align-items: center;
+        gap: 8px;
+        font-size: 13px;
+        font-weight: 700;
+        padding: 10px 20px;
+        border-radius: 30px;
+        color: #CBD5E1;
+        background: rgba(255, 255, 255, 0.04);
+        border: 1px solid rgba(255, 255, 255, 0.1);
+      }
+
+      .cta-btn {
+        padding: 20px 42px;
+        background: linear-gradient(135deg, #00F5FF, #38BDF8);
+        border-radius: 40px;
+        font-size: 16px;
+        font-weight: 800;
+        letter-spacing: 1.5px;
+        color: #06080F;
+        border: none;
+        box-shadow: 0 0 35px rgba(0, 245, 255, 0.5);
+      }
+    </style>
+  </head>
+  <body>
+    <div data-hf-id="hf-z928" id="root" data-composition-id="main" data-start="0" data-duration="78" data-width="1920" data-height="1080" data-fps="60">
+      <div
+        id="camera-dolly-zoom"
+        data-hf-id="hf-7add130b-b0f8-4413-94ce-81ffc0b2131a"
+        data-composition-id="camera-dolly-zoom"
+        data-composition-src="compositions/camera-dolly-zoom.html"
+        data-start="39.47"
+        data-duration="4"
+        data-track-index="0"
+        data-width="1920"
+        data-height="1080"
+        style="position: absolute; left: 0px; top: 0px; width: 1920px; height: 1080px; z-index: 51"
+      ></div>
+      
+      
+      
+      
+      
+      <!-- Master Audio Track -->
+      <audio data-hf-id="hf-c0zg" id="master-audio" src="audio/master_audio.wav" data-start="0" data-duration="78" data-track-index="0" data-volume="1"></audio>
+
+      <!-- Background Canvas -->
+      <div data-hf-id="hf-jxjd" id="bg-canvas">
+        <div data-hf-id="hf-r3kh" id="bg-grid"></div>
+      </div>
+
+      <!-- Persistent Header -->
+      <div data-hf-id="hf-9czu" id="header-bar">
+        <div data-hf-id="hf-mfyb" class="brand-box">
+          <div data-hf-id="hf-6rhs" class="brand-icon">K</div>
+          <div data-hf-id="hf-yeow">
+            <div data-hf-id="hf-ldds" class="brand-name">KAIRVIN KUKKAR</div>
+            <div data-hf-id="hf-fotg" class="brand-tag">Web Designer &amp; Creative Developer</div>
+          </div>
+        </div>
+
+        <div data-hf-id="hf-9dif" class="phase-steps">
+          <div data-hf-id="hf-yi9y" class="phase-step active" id="step-1">01 / INTRODUCTION</div>
+          <div data-hf-id="hf-7670" class="phase-step" id="step-2">02 / TECH ARSENAL</div>
+          <div data-hf-id="hf-psza" class="phase-step" id="step-3">03 / FLAGSHIP PROJECTS</div>
+          <div data-hf-id="hf-t3oy" class="phase-step" id="step-4">04 / HIRE ME</div>
+        </div>
+
+        <div data-hf-id="hf-rp3q" class="status-pill">
+          <div data-hf-id="hf-l9dc" class="status-dot"></div>
+          <span data-hf-id="hf-uh2y">OPEN FOR CLIENT WORK</span>
+        </div>
+      </div>
+
+      <!-- SCENE 1: IDENTITY & PHILOSOPHY (0.0s - 17.5s) -->
+      <div data-hf-id="hf-jd1l" id="scene-1">
+        <div data-hf-id="hf-hrka" class="scene-left">
+          <div data-hf-id="hf-8q4j" class="glass-card portrait-card">
+            <div data-hf-id="hf-bbcg" class="card-sheen" id="sheen-p1" data-layout-allow-overflow=""></div>
+            <div data-hf-id="hf-i5hd" class="canvas-wrap">
+              <canvas data-hf-id="hf-tlkq" id="matrix-canvas" width="500" height="600"></canvas>
+              <div data-hf-id="hf-czq3" id="kairvin-photo-overlay">
+                <img data-hf-id="hf-443r" src="assets/kairvin_portrait.jpg" alt="Kairvin Kukkar Portrait">
+              </div>
+            </div>
+            <div data-hf-id="hf-3gyz" class="card-caption">
+              <span data-hf-id="hf-ald6">●</span> CANVAS PARTICLE PHYSICS // 2,146 ACTIVE DIGITS
+            </div>
+          </div>
+        </div>
+
+        <div data-hf-id="hf-x861" class="scene-right">
+          <div data-hf-id="hf-pwye" class="hero-greeting">WELCOME TO MY SHOWREEL</div>
+          <div data-hf-id="hf-6kod" class="hero-title">Hi, I'm Kairvin.</div>
+          <div data-hf-id="hf-e5v2" class="hero-role">A Web Designer &amp; Creative Developer.</div>
+
+          <div data-hf-id="hf-cjo4" class="quote-box">
+            <div data-hf-id="hf-g15g" class="quote-text">
+              "I design and build websites that feel different."
+            </div>
+          </div>
+
+          <div data-hf-id="hf-hgdo" class="value-grid">
+            <div data-hf-id="hf-e6rl" class="value-item">
+              <div data-hf-id="hf-14lp" class="val-badge">✦ BESPOKE BRAND IDENTITY</div>
+              <div data-hf-id="hf-oiny" class="val-desc">Zero cookie-cutter templates. Custom interactive design tailored to your product.</div>
+            </div>
+            <div data-hf-id="hf-yndh" class="value-item">
+              <div data-hf-id="hf-bbkw" class="val-badge">✦ 60 FPS INTERACTION</div>
+              <div data-hf-id="hf-wn3u" class="val-desc">Micro-animations, physics simulations, and buttery smooth user journeys.</div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- SCENE 2: TECH ARSENAL (17.5s - 39.5s) -->
+      <div data-hf-id="hf-nb5m" id="scene-2">
+        <!-- Pillar 1: Frontend & Generative UI -->
+        <div data-hf-id="hf-hyag" class="glass-card pillar-card" id="pillar-1">
+          <div data-hf-id="hf-8rk2" class="card-sheen" id="sheen-pil-1" data-layout-allow-overflow=""></div>
+          <div data-hf-id="hf-y7yw">
+            <div data-hf-id="hf-wvj7" class="module-badge" style="color: #00F5FF;">
+              <span data-hf-id="hf-kl7y">●</span> MODULE 01 // FRONTEND
+            </div>
+            <div data-hf-id="hf-tnw6" class="pillar-title">Visual Engineering</div>
+            <div data-hf-id="hf-r52b" class="pillar-sub">Interactive physics, 3D &amp; motion</div>
+
+            <div data-hf-id="hf-5jxt" class="skill-chips">
+              <span data-hf-id="hf-cg89" class="chip chip-cyan">HTML5 Canvas</span>
+              <span data-hf-id="hf-qxhc" class="chip chip-cyan">WebGL / Three.js</span>
+              <span data-hf-id="hf-2peo" class="chip chip-cyan">GSAP Motion</span>
+              <span data-hf-id="hf-5ea0" class="chip chip-cyan">React &amp; Next.js</span>
+              <span data-hf-id="hf-2hiq" class="chip chip-cyan">Tailwind CSS</span>
+            </div>
+          </div>
+
+          <div data-hf-id="hf-x11t">
+            <div data-hf-id="hf-5lds" class="bars-container">
+              <div data-hf-id="hf-coo6" class="bar-col"><div data-hf-id="hf-mtx0" class="bar-fill" id="pbar-1" style="height: 55%; background: linear-gradient(to top, #06B6D4, #00F5FF);"></div></div>
+              <div data-hf-id="hf-pkru" class="bar-col"><div data-hf-id="hf-rst6" class="bar-fill" id="pbar-2" style="height: 85%; background: linear-gradient(to top, #06B6D4, #00F5FF);"></div></div>
+              <div data-hf-id="hf-pz2v" class="bar-col"><div data-hf-id="hf-1vff" class="bar-fill" id="pbar-3" style="height: 70%; background: linear-gradient(to top, #06B6D4, #00F5FF);"></div></div>
+              <div data-hf-id="hf-qddw" class="bar-col"><div data-hf-id="hf-lwel" class="bar-fill" id="pbar-4" style="height: 95%; background: linear-gradient(to top, #06B6D4, #00F5FF);"></div></div>
+              <div data-hf-id="hf-qrox" class="bar-col"><div data-hf-id="hf-ywon" class="bar-fill" id="pbar-5" style="height: 65%; background: linear-gradient(to top, #06B6D4, #00F5FF);"></div></div>
+              <div data-hf-id="hf-r5zy" class="bar-col"><div data-hf-id="hf-fixg" class="bar-fill" id="pbar-6" style="height: 90%; background: linear-gradient(to top, #06B6D4, #00F5FF);"></div></div>
+            </div>
+            <div data-hf-id="hf-7pee" class="client-value-box">
+              Captivating 3D &amp; canvas interactions that hook users instantly and keep them engaged.
+            </div>
+          </div>
+        </div>
+
+        <!-- Pillar 2: Full-Stack Architecture -->
+        <div data-hf-id="hf-qm6b" class="glass-card pillar-card" id="pillar-2">
+          <div data-hf-id="hf-4tg1" class="card-sheen" id="sheen-pil-2" data-layout-allow-overflow=""></div>
+          <div data-hf-id="hf-xfcu">
+            <div data-hf-id="hf-2j8y" class="module-badge" style="color: #C084FC;">
+              <span data-hf-id="hf-kziz">●</span> MODULE 02 // ARCHITECTURE
+            </div>
+            <div data-hf-id="hf-9qvk" class="pillar-title">Scalable Systems</div>
+            <div data-hf-id="hf-44xn" class="pillar-sub">High-throughput APIs &amp; databases</div>
+
+            <div data-hf-id="hf-5hr9" class="skill-chips">
+              <span data-hf-id="hf-fqq3" class="chip chip-violet">Python</span>
+              <span data-hf-id="hf-5nyh" class="chip chip-violet">FastAPI</span>
+              <span data-hf-id="hf-ye5m" class="chip chip-violet">Node.js</span>
+              <span data-hf-id="hf-2xzr" class="chip chip-violet">PostgreSQL</span>
+              <span data-hf-id="hf-f33b" class="chip chip-violet">REST &amp; WebSockets</span>
+            </div>
+          </div>
+
+          <div data-hf-id="hf-w8fr">
+            <div data-hf-id="hf-jkvy" style="background: rgba(0,0,0,0.3); padding: 18px; border-radius: 14px; border: 1px solid rgba(255,255,255,0.05); margin-top: 24px;">
+              <div data-hf-id="hf-37ux" style="display: flex; justify-content: space-between; font-size: 13px; font-weight: 700;">
+                <span data-hf-id="hf-vmmx" style="color: #CBD5E1;">API LATENCY</span>
+                <span data-hf-id="hf-zivj" style="color: #C084FC;">&lt; 0.2ms AVG</span>
+              </div>
+              <div data-hf-id="hf-l48h" style="display: flex; justify-content: space-between; font-size: 13px; font-weight: 700; margin-top: 10px;">
+                <span data-hf-id="hf-ylku" style="color: #CBD5E1;">DATA INTEGRITY</span>
+                <span data-hf-id="hf-3a3s" style="color: #34D399;">100% ACID</span>
+              </div>
+            </div>
+            <div data-hf-id="hf-gtwj" class="client-value-box">
+              Rock-solid backend engineering built for reliability, security, and sub-millisecond responses.
+            </div>
+          </div>
+        </div>
+
+        <!-- Pillar 3: AI Workflows & Intelligence -->
+        <div data-hf-id="hf-mo2a" class="glass-card pillar-card" id="pillar-3">
+          <div data-hf-id="hf-41s8" class="card-sheen" id="sheen-pil-3" data-layout-allow-overflow=""></div>
+          <div data-hf-id="hf-wmqs">
+            <div data-hf-id="hf-3i0d" class="module-badge" style="color: #34D399;">
+              <span data-hf-id="hf-ldu0">●</span> MODULE 03 // INTELLIGENCE
+            </div>
+            <div data-hf-id="hf-losq" class="pillar-title">Modern AI Workflows</div>
+            <div data-hf-id="hf-7wyc" class="pillar-sub">Autonomous agents &amp; LLM products</div>
+
+            <div data-hf-id="hf-6ooc" class="skill-chips">
+              <span data-hf-id="hf-vq93" class="chip chip-green">OpenAI API</span>
+              <span data-hf-id="hf-a0eq" class="chip chip-green">LLM Agents</span>
+              <span data-hf-id="hf-gv3e" class="chip chip-green">Prompt Architecture</span>
+              <span data-hf-id="hf-0zgs" class="chip chip-green">Vector Embeddings</span>
+              <span data-hf-id="hf-bwqn" class="chip chip-green">Streamlit Dashboards</span>
+            </div>
+          </div>
+
+          <div data-hf-id="hf-vftp">
+            <div data-hf-id="hf-3uqq" style="background: rgba(0,0,0,0.3); padding: 18px; border-radius: 14px; border: 1px solid rgba(255,255,255,0.05); margin-top: 24px;">
+              <div data-hf-id="hf-3jp9" style="display: flex; justify-content: space-between; font-size: 13px; font-weight: 700;">
+                <span data-hf-id="hf-6wql" style="color: #CBD5E1;">AGENT CONSENSUS</span>
+                <span data-hf-id="hf-1riz" style="color: #34D399;">ACTIVE</span>
+              </div>
+              <div data-hf-id="hf-oecl" style="display: flex; justify-content: space-between; font-size: 13px; font-weight: 700; margin-top: 10px;">
+                <span data-hf-id="hf-0n5n" style="color: #CBD5E1;">AUTOMATION EFFICIENCY</span>
+                <span data-hf-id="hf-3knp" style="color: #00F5FF;">10x PRODUCTIVITY</span>
+              </div>
+            </div>
+            <div data-hf-id="hf-406h" class="client-value-box">
+              Infusing intelligent reasoning, search, and generative AI directly into client web apps.
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- SCENE 3: FLAGSHIP PROJECTS (39.5s - 61.0s) -->
+      <div data-hf-id="hf-r99n" id="scene-3">
+        <!-- Project 1 -->
+        <div data-hf-id="hf-a5kl" class="glass-card project-card" id="proj-card-1">
+          <div data-hf-id="hf-me1h" class="card-sheen" id="sheen-pr-1" data-layout-allow-overflow=""></div>
+          <div data-hf-id="hf-vu4q">
+            <div data-hf-id="hf-qu9l" class="proj-header">
+              <div data-hf-id="hf-1043">
+                <div data-hf-id="hf-nayi" class="proj-title">Kairvin Objects Gallery</div>
+                <div data-hf-id="hf-7w6a" class="proj-url">kairvin-objects-gallery.kukkarkairvin.chatgpt.site</div>
+              </div>
+              <span data-hf-id="hf-ntve" class="chip chip-cyan">PHYSICS CANVAS</span>
+            </div>
+            <div data-hf-id="hf-br6s" class="proj-desc">
+              Real-time interactive matrix portrait where thousands of falling zeros and ones calculate particle physics, respond to cursor scattering, and dynamically rebuild.
+            </div>
+          </div>
+          <div data-hf-id="hf-q5gf" class="proj-features">
+            <span data-hf-id="hf-xs8v" class="feat-badge">Canvas 2D</span>
+            <span data-hf-id="hf-0731" class="feat-badge">Velocity Fields</span>
+            <span data-hf-id="hf-739o" class="feat-badge">Spring Dynamics</span>
+          </div>
+        </div>
+
+        <!-- Project 2 -->
+        <div data-hf-id="hf-e3om" class="glass-card project-card" id="proj-card-2">
+          <div data-hf-id="hf-qc5i" class="card-sheen" id="sheen-pr-2" data-layout-allow-overflow=""></div>
+          <div data-hf-id="hf-1ef4">
+            <div data-hf-id="hf-71jh" class="proj-header">
+              <div data-hf-id="hf-c4s8">
+                <div data-hf-id="hf-ta33" class="proj-title">MD Document Workspace</div>
+                <div data-hf-id="hf-lqd5" class="proj-url">md-file-viewer-beta.vercel.app</div>
+              </div>
+              <span data-hf-id="hf-7pf8" class="chip chip-violet">STUDIO APP</span>
+            </div>
+            <div data-hf-id="hf-lnqb" class="proj-desc">
+              High-productivity Markdown workspace built with AI assistance, featuring real-time side-by-side editing, syntax highlighting, and LaTeX KaTeX math formula rendering.
+            </div>
+          </div>
+          <div data-hf-id="hf-qrof" class="proj-features">
+            <span data-hf-id="hf-fmi4" class="feat-badge">Live KaTeX</span>
+            <span data-hf-id="hf-q14u" class="feat-badge">Syntax Engine</span>
+            <span data-hf-id="hf-z9zq" class="feat-badge">Document Search</span>
+          </div>
+        </div>
+
+        <!-- Project 3 -->
+        <div data-hf-id="hf-k9ef" class="glass-card project-card" id="proj-card-3">
+          <div data-hf-id="hf-yc8n" class="card-sheen" id="sheen-pr-3" data-layout-allow-overflow=""></div>
+          <div data-hf-id="hf-bqh7">
+            <div data-hf-id="hf-88gk" class="proj-header">
+              <div data-hf-id="hf-bc66">
+                <div data-hf-id="hf-00i9" class="proj-title">Data Analytics &amp; Telemetry</div>
+                <div data-hf-id="hf-ri64" class="proj-url">Interactive Python &amp; Streamlit Suite</div>
+              </div>
+              <span data-hf-id="hf-9gd3" class="chip chip-green">ANALYTICS</span>
+            </div>
+            <div data-hf-id="hf-mvhn" class="proj-desc">
+              Interactive dashboard analyzing over 30,000+ data points with automated reporting anomaly smoothing, regional heatmaps, rolling averages, and Plotly charts.
+            </div>
+          </div>
+          <div data-hf-id="hf-qdde" class="proj-features">
+            <span data-hf-id="hf-xbls" class="feat-badge">30k+ Records</span>
+            <span data-hf-id="hf-l50g" class="feat-badge">Pandas &amp; Plotly</span>
+            <span data-hf-id="hf-blv2" class="feat-badge">Anomaly Filtering</span>
+          </div>
+        </div>
+
+        <!-- Project 4 -->
+        <div data-hf-id="hf-o7ig" class="glass-card project-card" id="proj-card-4">
+          <div data-hf-id="hf-4hyg" class="card-sheen" id="sheen-pr-4" data-layout-allow-overflow=""></div>
+          <div data-hf-id="hf-axv5">
+            <div data-hf-id="hf-7u5j" class="proj-header">
+              <div data-hf-id="hf-ajk4">
+                <div data-hf-id="hf-0mtd" class="proj-title">LabVerse 3D Spatial Simulator</div>
+                <div data-hf-id="hf-l4ns" class="proj-url">WebGL &amp; PostgreSQL Enterprise Core</div>
+              </div>
+              <span data-hf-id="hf-djs4" class="chip" style="color: #FBBF24; background: rgba(251, 191, 36, 0.1); border: 1px solid rgba(251, 191, 36, 0.3);">3D WEBGL</span>
+            </div>
+            <div data-hf-id="hf-t9ji" class="proj-desc">
+              Spatial 3D laboratory environment backed by a normalized PostgreSQL enterprise schema simulating workforce telemetry, operations, and financial transactions.
+            </div>
+          </div>
+          <div data-hf-id="hf-pz2d" class="proj-features">
+            <span data-hf-id="hf-bnzp" class="feat-badge">Three.js 3D</span>
+            <span data-hf-id="hf-ykeh" class="feat-badge">Spatial Controls</span>
+            <span data-hf-id="hf-oiaw" class="feat-badge">PostgreSQL CTEs</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- SCENE 4: CREDIBILITY & CALL TO ACTION (61.0s - 78.0s) -->
+      <div data-hf-id="hf-3rs4" id="scene-4">
+        <div data-hf-id="hf-afpj" class="credibility-strip">
+          <div data-hf-id="hf-50x3" class="gold-badge-card">
+            <div data-hf-id="hf-70if" class="gold-title">
+              <span data-hf-id="hf-p4to">★</span> FINALIST // GOLDMAN SACHS INDIA HACKATHON 2026
+            </div>
+            <div data-hf-id="hf-7e82" class="gold-desc">
+              Selected among the Top 50 nationwide engineering teams for software innovation and architecture.
+            </div>
+          </div>
+
+          <div data-hf-id="hf-plfo" class="nitj-card">
+            <div data-hf-id="hf-p6d4" style="font-size: 16px; font-weight: 700; color: #FFFFFF; letter-spacing: 0.5px;">
+              Dr. B. R. Ambedkar NIT Jalandhar
+            </div>
+            <div data-hf-id="hf-eyxv" style="font-size: 13px; color: #CBD5E1; margin-top: 6px; line-height: 1.4;">
+              Rigorous engineering foundation with hands-on bioinformatics &amp; computational research.
+            </div>
+          </div>
+        </div>
+
+        <div data-hf-id="hf-kmkr" class="cta-main-card">
+          <div data-hf-id="hf-5xu0" class="cta-left">
+            <div data-hf-id="hf-wudj" class="cta-headline">
+              Ready to build a website that feels different?
+            </div>
+            <div data-hf-id="hf-l6bh" class="cta-subhead">
+              Available for freelance, contract, and high-impact web design &amp; full-stack engineering projects.
+            </div>
+
+            <div data-hf-id="hf-gurw" class="contact-links">
+              <div data-hf-id="hf-mebr" class="contact-pill">
+                <span data-hf-id="hf-4fmd">🌐</span> kairvin-objects-gallery.kukkarkairvin.chatgpt.site
+              </div>
+              <div data-hf-id="hf-9ner" class="contact-pill">
+                <span data-hf-id="hf-pr7c">✉</span> kairvink.bt.24@nitj.ac.in
+              </div>
+              <div data-hf-id="hf-gmnj" class="contact-pill">
+                <span data-hf-id="hf-nb7b">🐙</span> github.com/Kairvin
+              </div>
+              <div data-hf-id="hf-rvwm" class="contact-pill">
+                <span data-hf-id="hf-xpq0">💼</span> linkedin.com/in/kairvin
+              </div>
+            </div>
+          </div>
+
+          <div data-hf-id="hf-a593">
+            <button data-hf-id="hf-wabm" class="cta-btn">LET'S WORK TOGETHER →</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Persistent Bottom Bar -->
+      <div data-hf-id="hf-rdr4" id="bottom-bar">
+        <div data-hf-id="hf-bdd0" class="subtitle-box">
+          <span data-hf-id="hf-7t6p" class="sub-icon">▶</span>
+          <span data-hf-id="hf-tnbd" class="sub-text" id="subtitle-text">Hi, I'm Kairvin — a web designer and creative developer.</span>
+        </div>
+
+        
+      </div>
+    </div>
+
+    <!-- GSAP Animation Engine -->
+    <script src="assets/gsap.min.js"></script>
+    <script>
+      // Load precomputed particles for deterministic 60fps canvas render
+      let particles = [];
+      let subtitles = [];
+
+      const canvas = document.getElementById("matrix-canvas");
+      const ctx = canvas ? canvas.getContext("2d") : null;
+
+      // Color lookup table for 0-255 tones
+      const colorLut = Array.from({ length: 256 }, (_, i) => `rgb(${i}, ${i}, ${i})`);
+
+      function drawMatrix(t) {
+        if (!ctx || particles.length === 0) return;
+        ctx.clearRect(0, 0, 500, 600);
+        ctx.font = '500 11px monospace';
+        ctx.textAlign = 'center';
+        ctx.textBaseline = 'middle';
+
+        // Scale factors from 600x720 down to 500x600
+        const sx = 500 / 600;
+        const sy = 600 / 720;
+
+        for (let i = 0; i < particles.length; i++) {
+          const p = particles[i];
+          let progress = (t - p.delay) / p.dur;
+          if (progress < 0) continue;
+          if (progress > 1) progress = 1;
+
+          // Ease out curve
+          const ease = 1 - Math.pow(1 - progress, 3);
+          const curX = (p.ox + (p.tx - p.ox) * ease) * sx;
+          const curY = (-20 + (p.ty + 20) * ease) * sy;
+
+          const tone = progress >= 1 ? p.tone : 255;
+          ctx.fillStyle = colorLut[tone] || '#FFFFFF';
+          ctx.fillText(p.d, curX, curY);
+        }
+      }
+
+      // Root GSAP Timeline
+      const DURATION = 78.0;
+      const tl = gsap.timeline({ paused: true });
+
+      // Fetch particles & subtitles then build timeline
+      Promise.all([
+        fetch('assets/particles.json').then(r => r.json()).catch(() => []),
+        fetch('assets/subtitles.json').then(r => r.json()).catch(() => [])
+      ]).then(([pts, subs]) => {
+        particles = pts;
+        subtitles = subs;
+
+        // ==========================================
+        // ACT 1: IDENTITY & INTRO (0.0s - 17.5s)
+        // ==========================================
+        tl.fromTo("#scene-1",
+          { opacity: 0, y: 30 },
+          { opacity: 1, y: 0, duration: 1.2, ease: "power2.out" },
+          0.2
+        );
+
+        tl.fromTo("#sheen-p1",
+          { xPercent: -100 },
+          { xPercent: 100, duration: 1.5, ease: "power2.inOut" },
+          1.0
+        );
+
+        // Kairvin photo overlay pop-in
+        tl.fromTo("#kairvin-photo-overlay",
+          { scale: 0, opacity: 0 },
+          { scale: 1, opacity: 1, duration: 1.0, ease: "back.out(1.7)" },
+          3.5
+        );
+
+        // Matrix canvas continuous progressive draw tween
+        tl.to({}, {
+          duration: 17.5,
+          ease: "none",
+          onUpdate: () => {
+            const curTime = tl.time();
+            if (curTime <= 18.0) {
+              drawMatrix(curTime);
+            }
+          }
+        }, 0);
+
+        // ==========================================
+        // ACT 2: SKILLS & TECH ARSENAL (17.5s - 39.5s)
+        // ==========================================
+        tl.to("#scene-1", { opacity: 0, y: -30, duration: 0.8, ease: "power2.in" }, 17.0);
+
+        // Update header phase step
+        tl.to("#step-1", { opacity: 0.6, color: "#CBD5E1", textShadow: "none", duration: 0.3 }, 17.5);
+        tl.to("#step-2", { opacity: 1.0, color: "#00F5FF", textShadow: "0 0 12px rgba(0, 245, 255, 0.6)", duration: 0.3 }, 17.5);
+
+        tl.fromTo("#scene-2",
+          { opacity: 0, y: 40, scale: 0.95 },
+          { opacity: 1, y: 0, scale: 1.0, duration: 1.2, ease: "power3.out" },
+          17.8
+        );
+
+        // Stagger pillar sheens
+        tl.fromTo("#sheen-pil-1", { xPercent: -100 }, { xPercent: 100, duration: 1.2, ease: "power2.inOut" }, 18.2);
+        tl.fromTo("#sheen-pil-2", { xPercent: -100 }, { xPercent: 100, duration: 1.2, ease: "power2.inOut" }, 18.5);
+        tl.fromTo("#sheen-pil-3", { xPercent: -100 }, { xPercent: 100, duration: 1.2, ease: "power2.inOut" }, 18.8);
+
+        // Animate frequency harmonic bars in Pillar 1
+        const pbars = ["#pbar-1", "#pbar-2", "#pbar-3", "#pbar-4", "#pbar-5", "#pbar-6"];
+        tl.fromTo(pbars,
+          { scaleY: 0 },
+          { scaleY: 1, duration: 0.8, stagger: 0.1, ease: "back.out(1.5)" },
+          18.8
+        );
+
+        // Subtle organic floating on pillars
+        tl.to("#pillar-1", { y: "-=8", duration: 2.5, ease: "sine.inOut", yoyo: true, repeat: 3 }, 21.0);
+        tl.to("#pillar-2", { y: "+=8", duration: 2.2, ease: "sine.inOut", yoyo: true, repeat: 3 }, 21.3);
+        tl.to("#pillar-3", { y: "-=6", duration: 2.7, ease: "sine.inOut", yoyo: true, repeat: 3 }, 21.1);
+
+        // ==========================================
+        // ACT 3: FLAGSHIP PROJECTS (39.5s - 61.0s)
+        // ==========================================
+        tl.to("#scene-2", { opacity: 0, y: -30, duration: 0.8, ease: "power2.in" }, 39.0);
+
+        tl.to("#step-2", { opacity: 0.6, color: "#CBD5E1", textShadow: "none", duration: 0.3 }, 39.5);
+        tl.to("#step-3", { opacity: 1.0, color: "#00F5FF", textShadow: "0 0 12px rgba(0, 245, 255, 0.6)", duration: 0.3 }, 39.5);
+
+        tl.fromTo("#scene-3",
+          { opacity: 0, y: 40, scale: 0.95 },
+          { opacity: 1, y: 0, scale: 1.0, duration: 1.2, ease: "power3.out" },
+          39.8
+        );
+
+        // Sheens across 4 project cards
+        tl.fromTo("#sheen-pr-1", { xPercent: -100 }, { xPercent: 100, duration: 1.2, ease: "power2.inOut" }, 40.2);
+        tl.fromTo("#sheen-pr-2", { xPercent: -100 }, { xPercent: 100, duration: 1.2, ease: "power2.inOut" }, 40.5);
+        tl.fromTo("#sheen-pr-3", { xPercent: -100 }, { xPercent: 100, duration: 1.2, ease: "power2.inOut" }, 40.8);
+        tl.fromTo("#sheen-pr-4", { xPercent: -100 }, { xPercent: 100, duration: 1.2, ease: "power2.inOut" }, 41.1);
+
+        // Subtle project card focus pulses
+        tl.to("#proj-card-1", { scale: 1.03, duration: 1.5, ease: "power2.out", yoyo: true, repeat: 1 }, 41.5);
+        tl.to("#proj-card-2", { scale: 1.03, duration: 1.5, ease: "power2.out", yoyo: true, repeat: 1 }, 48.0);
+        tl.to("#proj-card-3", { scale: 1.03, duration: 1.5, ease: "power2.out", yoyo: true, repeat: 1 }, 54.0);
+
+        // ==========================================
+        // ACT 4: CREDIBILITY & CTA (61.0s - 78.0s)
+        // ==========================================
+        tl.to("#scene-3", { opacity: 0, y: -30, duration: 0.8, ease: "power2.in" }, 60.5);
+
+        tl.to("#step-3", { opacity: 0.6, color: "#CBD5E1", textShadow: "none", duration: 0.3 }, 61.0);
+        tl.to("#step-4", { opacity: 1.0, color: "#00F5FF", textShadow: "0 0 12px rgba(0, 245, 255, 0.6)", duration: 0.3 }, 61.0);
+
+        tl.fromTo("#scene-4",
+          { opacity: 0, y: 40, scale: 0.95 },
+          { opacity: 1, y: 0, scale: 1.0, duration: 1.2, ease: "power3.out" },
+          61.3
+        );
+
+        // Gold badge shimmer
+        tl.fromTo(".gold-badge-card",
+          { scale: 0.95 },
+          { scale: 1.0, duration: 1.0, ease: "back.out(1.5)" },
+          61.8
+        );
+
+        // Button pulse
+        tl.to(".cta-btn",
+          { scale: 1.05, duration: 1.0, ease: "sine.inOut", yoyo: true, repeat: 5 },
+          64.0
+        );
+
+        // Dynamic Subtitles and Timecode updater
+        tl.to({}, {
+          duration: DURATION,
+          ease: "none",
+          onUpdate: () => {
+            const t = tl.time();
+            // Timecode ticker
+            const sec = Math.floor(t);
+            const millis = Math.floor((t % 1) * 100);
+            const frame = Math.floor(t * 60);
+            const tc = `00:00:${sec.toString().padStart(2, '0')}:${millis.toString().padStart(2, '0')} // FRAME ${frame.toString().padStart(4, '0')}`;
+            const tcEl = document.getElementById("timecode-label");
+            if (tcEl) tcEl.textContent = tc;
+
+            // Subtitle matching
+            if (subtitles.length > 0) {
+              const activeSub = subtitles.find(s => t >= s.start && t <= s.end);
+              const subEl = document.getElementById("subtitle-text");
+              if (subEl) {
+                if (activeSub) {
+                  subEl.textContent = activeSub.text;
+                } else if (t < 0.5) {
+                  subEl.textContent = subtitles[0].text;
+                }
+              }
+            }
+          }
+        }, 0);
+
+        tl.seek(0);
+      });
+
+      // Register root timeline on window
+      window.__timelines = window.__timelines || {};
+      window.__timelines["main"] = tl;
+    </script>
+  </body>
+</html>

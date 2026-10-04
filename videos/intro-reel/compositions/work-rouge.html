@@ -1,0 +1,194 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+  </head>
+  <body>
+    <template>
+      <style>
+        @font-face {
+          font-family: Instrument;
+          src: url("assets/display.woff2") format("woff2");
+          font-display: block;
+        }
+        @font-face {
+          font-family: Manrope;
+          src: url("assets/sans.woff2") format("woff2");
+          font-display: block;
+        }
+        #root {
+          position: absolute;
+          inset: 0;
+          overflow: hidden;
+          color: #f4f0ed;
+          font-family: Manrope, Arial, sans-serif;
+        }
+        /* object left, copy right — alternates the rhythm against Sarkar */
+        #ro-stage {
+          position: absolute;
+          inset: 0;
+          padding: 140px;
+          display: grid;
+          grid-template-columns: 900px 1fr;
+          align-items: center;
+          gap: 84px;
+        }
+        #ro-stage .kicker {
+          position: absolute;
+          left: 140px;
+          top: 132px;
+          font-size: 22px;
+          font-weight: 500;
+          letter-spacing: 0.18em;
+          text-transform: uppercase;
+          color: #b7adb0;
+        }
+        #ro-stage .mark {
+          position: absolute;
+          left: 140px;
+          bottom: 132px;
+          font-size: 22px;
+          font-weight: 500;
+          letter-spacing: 0.16em;
+          text-transform: uppercase;
+          color: #b7adb0;
+        }
+        #ro-stage .idx {
+          position: absolute;
+          right: 140px;
+          bottom: 132px;
+          font-size: 22px;
+          font-weight: 500;
+          letter-spacing: 0.16em;
+          color: #8b7d82;
+        }
+        #ro-stage .object {
+          position: relative;
+          width: 900px;
+          height: 640px;
+          display: block;
+          overflow: hidden;
+        }
+        #ro-stage .cam {
+          position: absolute;
+          inset: 0;
+          display: block;
+          will-change: transform;
+        }
+        #ro-stage .cam img {
+          position: absolute;
+          left: 50%;
+          top: 50%;
+          width: 900px;
+          height: 634px;
+          margin: -317px 0 0 -450px;
+          display: block;
+        }
+        #ro-stage .edge {
+          position: absolute;
+          inset: 0;
+          display: block;
+          box-shadow: inset 0 0 0 1px rgba(244, 240, 237, 0.1);
+        }
+        #ro-stage .copy {
+          position: relative;
+          max-width: 760px;
+        }
+        #ro-stage .name {
+          font-family: Instrument, Georgia, serif;
+          font-size: 40px;
+          letter-spacing: 0.04em;
+          text-transform: uppercase;
+          color: #cf3551;
+          will-change: transform;
+        }
+        #ro-stage .kind {
+          margin-top: 14px;
+          font-size: 24px;
+          font-weight: 500;
+          letter-spacing: 0.16em;
+          text-transform: uppercase;
+          color: #b7adb0;
+        }
+        #ro-stage .hr {
+          margin: 36px 0;
+          width: 100%;
+          height: 1px;
+          display: block;
+          background: #38222a;
+          transform-origin: left center;
+        }
+        #ro-stage .phrase {
+          font-family: Instrument, Georgia, serif;
+          font-weight: 400;
+          font-size: 84px;
+          line-height: 1.06;
+          letter-spacing: -0.035em;
+        }
+        #ro-stage .lead {
+          margin-top: 34px;
+          max-width: 660px;
+          font-size: 32px;
+          font-weight: 300;
+          line-height: 1.5;
+          color: #b7adb0;
+        }
+        #ro-stage .note {
+          margin-top: 40px;
+          font-size: 20px;
+          font-weight: 500;
+          letter-spacing: 0.14em;
+          text-transform: uppercase;
+          color: #8b7d82;
+        }
+      </style>
+
+      <div id="root" data-composition-id="work-rouge" data-width="1920" data-height="1080">
+        <div id="ro-stage">
+          <span class="kicker">Selected work</span>
+
+          <span class="object">
+            <span class="cam" id="ro-cam"><img id="ro-menu" src="assets/menu-spread.webp" alt="" data-start="0" data-duration="8" /></span>
+            <span class="edge"></span>
+          </span>
+
+          <div class="copy">
+            <div class="name" id="ro-name">Maison Rostand</div>
+            <div class="kind" id="ro-kind">Interactive restaurant menu</div>
+            <span class="hr" id="ro-hr"></span>
+            <div class="phrase" id="ro-phrase">A menu with a little theatre.</div>
+            <p class="lead" id="ro-lead">Making the menu part of the experience.</p>
+            <div class="note" id="ro-note">Independent concept</div>
+          </div>
+
+          <span class="mark">Kairvin</span>
+          <span class="idx">06 / 10</span>
+        </div>
+      </div>
+
+      <script>
+        (() => {
+          const tl = gsap.timeline({ paused: true });
+          const S = "#ro-stage ";
+
+          // multi-phase-camera: slow drift across the spread, left to right
+          tl.fromTo(S + "#ro-cam", { scale: 1.12, x: -34 }, { scale: 1.0, x: 0, duration: 8, ease: "power2.out" }, 0);
+          tl.fromTo(S + "#ro-cam img", { opacity: 0 }, { opacity: 1, duration: 1.1, ease: "none" }, 0.1);
+
+          tl.fromTo(S + ".kicker", { y: 16, opacity: 0 }, { y: 0, opacity: 1, duration: 0.6, ease: "power3.out" }, 0.1);
+          tl.fromTo(S + "#ro-name", { yPercent: 110, opacity: 0 }, { yPercent: 0, opacity: 1, duration: 0.8, ease: "power4.out" }, 0.35);
+          tl.fromTo(S + "#ro-kind", { y: 18, opacity: 0 }, { y: 0, opacity: 1, duration: 0.7, ease: "power3.out" }, 0.52);
+          tl.fromTo(S + "#ro-hr", { scaleX: 0 }, { scaleX: 1, duration: 1, ease: "power3.inOut" }, 0.7);
+          tl.fromTo(S + "#ro-phrase", { y: 36, opacity: 0 }, { y: 0, opacity: 1, duration: 0.9, ease: "power4.out" }, 0.95);
+          tl.fromTo(S + "#ro-lead", { y: 24, opacity: 0 }, { y: 0, opacity: 1, duration: 0.8, ease: "power3.out" }, 1.35);
+          tl.fromTo(S + "#ro-note", { opacity: 0 }, { opacity: 1, duration: 0.7, ease: "none" }, 1.9);
+
+          tl.fromTo(S + ".mark", { opacity: 0 }, { opacity: 1, duration: 0.6, ease: "none" }, 0.6);
+          tl.fromTo(S + ".idx", { opacity: 0 }, { opacity: 1, duration: 0.5, ease: "none" }, 0.6);
+
+          window.__timelines["work-rouge"] = tl;
+        })();
+      </script>
+    </template>
+  </body>
+</html>

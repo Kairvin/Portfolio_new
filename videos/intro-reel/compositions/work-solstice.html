@@ -1,0 +1,218 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+  </head>
+  <body>
+    <template>
+      <style>
+        @font-face {
+          font-family: Instrument;
+          src: url("assets/display.woff2") format("woff2");
+          font-display: block;
+        }
+        @font-face {
+          font-family: Manrope;
+          src: url("assets/sans.woff2") format("woff2");
+          font-display: block;
+        }
+        #root {
+          position: absolute;
+          inset: 0;
+          overflow: hidden;
+          color: #f4f0ed;
+          font-family: Manrope, Arial, sans-serif;
+        }
+        #so-stage {
+          position: absolute;
+          inset: 0;
+          overflow: hidden;
+        }
+        /* the camera wrapper carries the slow scale; frames sit inside it */
+        #so-cam {
+          position: absolute;
+          inset: 0;
+          display: block;
+          will-change: transform;
+        }
+        #so-cam .f {
+          position: absolute;
+          left: 0;
+          top: 0;
+          width: 1920px;
+          height: 1080px;
+          display: block;
+          object-fit: cover;
+          filter: contrast(1.04) saturate(0.94) brightness(0.82);
+        }
+        #so-stage .scrim {
+          position: absolute;
+          inset: 0;
+          display: block;
+          background:
+            linear-gradient(
+              100deg,
+              rgba(5, 5, 5, 0.95) 0%,
+              rgba(5, 5, 5, 0.88) 42%,
+              rgba(5, 5, 5, 0.3) 58%,
+              rgba(5, 5, 5, 0.12) 78%,
+              rgba(5, 5, 5, 0.45) 100%
+            );
+        }
+        #so-stage .kicker {
+          position: absolute;
+          left: 140px;
+          top: 132px;
+          font-size: 22px;
+          font-weight: 500;
+          letter-spacing: 0.18em;
+          text-transform: uppercase;
+          color: #b7adb0;
+        }
+        #so-stage .mark {
+          position: absolute;
+          left: 140px;
+          bottom: 132px;
+          font-size: 22px;
+          font-weight: 500;
+          letter-spacing: 0.16em;
+          text-transform: uppercase;
+          color: #b7adb0;
+        }
+        #so-stage .idx {
+          position: absolute;
+          right: 140px;
+          bottom: 132px;
+          font-size: 22px;
+          font-weight: 500;
+          letter-spacing: 0.16em;
+          color: #b7adb0;
+        }
+        #so-stage .copy {
+          position: absolute;
+          left: 140px;
+          top: 50%;
+          transform: translateY(-50%);
+          width: 820px;
+        }
+        #so-stage .name {
+          font-family: Instrument, Georgia, serif;
+          font-size: 40px;
+          letter-spacing: 0.04em;
+          text-transform: uppercase;
+          color: #cf3551;
+          will-change: transform;
+        }
+        #so-stage .kind {
+          margin-top: 14px;
+          font-size: 24px;
+          font-weight: 500;
+          letter-spacing: 0.16em;
+          text-transform: uppercase;
+          color: #b7adb0;
+        }
+        #so-stage .hr {
+          margin: 36px 0;
+          width: 100%;
+          height: 1px;
+          display: block;
+          background: rgba(244, 240, 237, 0.22);
+          transform-origin: left center;
+        }
+        #so-stage .phrase {
+          font-family: Instrument, Georgia, serif;
+          font-weight: 400;
+          font-size: 92px;
+          line-height: 1.04;
+          letter-spacing: -0.035em;
+        }
+        #so-stage .lead {
+          margin-top: 34px;
+          max-width: 700px;
+          font-size: 32px;
+          font-weight: 300;
+          line-height: 1.5;
+          color: #d4cccd;
+        }
+        #so-stage .caption {
+          margin-top: 40px;
+          font-size: 20px;
+          font-weight: 500;
+          letter-spacing: 0.14em;
+          text-transform: uppercase;
+          color: rgba(244, 240, 237, 0.62);
+        }
+      </style>
+
+      <div id="root" data-composition-id="work-solstice" data-width="1920" data-height="1080">
+        <div id="so-stage">
+          <span id="so-cam">
+            <img class="f" id="so-f0" src="assets/villa/00.jpg" alt="" data-start="0" data-duration="12" />
+            <img class="f" id="so-f1" src="assets/villa/05.jpg" alt="" data-start="0" data-duration="12" />
+            <img class="f" id="so-f2" src="assets/villa/11.jpg" alt="" data-start="0" data-duration="12" />
+            <img class="f" id="so-f3" src="assets/villa/17.jpg" alt="" data-start="0" data-duration="12" />
+            <img class="f" id="so-f4" src="assets/villa/23.jpg" alt="" data-start="0" data-duration="12" />
+            <img class="f" id="so-f5" src="assets/villa/28.jpg" alt="" data-start="0" data-duration="12" />
+            <img class="f" id="so-f6" src="assets/villa/34.jpg" alt="" data-start="0" data-duration="12" />
+            <img class="f" id="so-f7" src="assets/villa/39.jpg" alt="" data-start="0" data-duration="12" />
+            <img class="f" id="so-f8" src="assets/villa/44.jpg" alt="" data-start="0" data-duration="12" />
+            <img class="f" id="so-f9" src="assets/villa/49.jpg" alt="" data-start="0" data-duration="12" />
+          </span>
+          <span class="scrim"></span>
+
+          <span class="kicker">Selected work</span>
+
+          <div class="copy">
+            <div class="name" id="so-name">Solstice</div>
+            <div class="kind" id="so-kind">Architectural storytelling</div>
+            <span class="hr" id="so-hr"></span>
+            <div class="phrase" id="so-phrase">A space you can step into.</div>
+            <p class="lead" id="so-lead">Helping a place feel real before you arrive.</p>
+            <div class="caption" id="so-caption">Poolside, living room, private balcony</div>
+          </div>
+
+          <span class="mark">Kairvin</span>
+          <span class="idx">05 / 10</span>
+        </div>
+      </div>
+
+      <script>
+        (() => {
+          const tl = gsap.timeline({ paused: true });
+          const S = "#so-stage ";
+          const frames = document.querySelectorAll("#so-cam .f");
+
+          // theme-crossfade-morph: stacked complete layers, opacity-only crossfade.
+          // Frame 0 holds from t=0; each later frame dissolves over the one beneath.
+          const FIRST = 0.95; // first dissolve begins
+          const STEP = 1.18; // cadence between dissolves
+          const FADE = 0.78; // dissolve length
+          for (let i = 1; i < frames.length; i++) {
+            tl.fromTo(
+              frames[i],
+              { opacity: 0 },
+              { opacity: 1, duration: FADE, ease: "sine.inOut" },
+              FIRST + (i - 1) * STEP,
+            );
+          }
+
+          // multi-phase-camera: one continuous slow push so the dissolves read as travel
+          tl.fromTo(S + "#so-cam", { scale: 1.015 }, { scale: 1.085, duration: 12, ease: "none" }, 0);
+
+          tl.fromTo(S + ".kicker", { y: 16, opacity: 0 }, { y: 0, opacity: 1, duration: 0.6, ease: "power3.out" }, 0.15);
+          tl.fromTo(S + "#so-name", { yPercent: 110, opacity: 0 }, { yPercent: 0, opacity: 1, duration: 0.8, ease: "power4.out" }, 0.4);
+          tl.fromTo(S + "#so-kind", { y: 18, opacity: 0 }, { y: 0, opacity: 1, duration: 0.7, ease: "power3.out" }, 0.58);
+          tl.fromTo(S + "#so-hr", { scaleX: 0 }, { scaleX: 1, duration: 1, ease: "power3.inOut" }, 0.76);
+          tl.fromTo(S + "#so-phrase", { y: 38, opacity: 0 }, { y: 0, opacity: 1, duration: 0.95, ease: "power4.out" }, 1);
+          tl.fromTo(S + "#so-lead", { y: 24, opacity: 0 }, { y: 0, opacity: 1, duration: 0.8, ease: "power3.out" }, 1.45);
+          tl.fromTo(S + "#so-caption", { opacity: 0 }, { opacity: 1, duration: 0.8, ease: "none" }, 2);
+
+          tl.fromTo(S + ".mark", { opacity: 0 }, { opacity: 1, duration: 0.6, ease: "none" }, 0.6);
+          tl.fromTo(S + ".idx", { opacity: 0 }, { opacity: 1, duration: 0.5, ease: "none" }, 0.6);
+
+          window.__timelines["work-solstice"] = tl;
+        })();
+      </script>
+    </template>
+  </body>
+</html>

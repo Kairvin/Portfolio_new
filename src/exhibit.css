@@ -1,0 +1,956 @@
+/* ---------------------------------------------------------------------------
+   The Exhibit — project showcase
+   A project is an object under a lamp. Scroll walks you around it while the
+   written notes travel up the left. Everything here serves that one idea.
+   --------------------------------------------------------------------------- */
+
+.exhibit {
+  --stage: #0b0608;
+  --glow: #ff5c78;
+  --ash: #6a5c60;
+  /* Scroll progress through the exhibit, 0 at arrival, 1 at the last note.
+     exhibit.ts writes it; the lamp, heading and dock all read it. */
+  --p: 0;
+  position: relative;
+  isolation: isolate;
+}
+
+/* --- Top rail ------------------------------------------------------------ */
+
+.exhibit-rail {
+  position: fixed;
+  inset: 0 0 auto;
+  z-index: 40;
+  height: 56px;
+  display: flex;
+  align-items: center;
+  gap: clamp(16px, 3vw, 40px);
+  padding: 0 clamp(18px, 4vw, 54px);
+  font-size: 13px;
+  background: #050505d9;
+  backdrop-filter: blur(14px);
+  border-bottom: 1px solid var(--line);
+}
+
+.rail-back {
+  display: inline-flex;
+  align-items: center;
+  gap: 11px;
+  color: var(--muted);
+  min-height: 44px;
+  transition: color 200ms ease;
+}
+
+.rail-back i {
+  font-style: normal;
+  display: inline-block;
+  transition: transform 300ms var(--ease);
+}
+
+.rail-brand {
+  font-size: 19px;
+  font-weight: 650;
+  letter-spacing: -1.05px;
+}
+
+.rail-brand span {
+  color: var(--bright);
+  margin-left: 3px;
+}
+
+.rail-now {
+  margin-left: auto;
+  color: var(--ash);
+  letter-spacing: -0.01em;
+}
+
+.rail-live {
+  color: var(--muted);
+  min-height: 44px;
+  display: inline-flex;
+  align-items: center;
+  gap: 9px;
+  border-bottom: 1px solid #6b3b4b;
+  padding-bottom: 2px;
+  transition: color 200ms ease, border-color 200ms ease;
+}
+
+/* --- Track: the sticky stage with the notes travelling over it ----------- */
+
+.exhibit-track {
+  position: relative;
+}
+
+.stage {
+  position: sticky;
+  top: 0;
+  height: 100svh;
+  overflow: hidden;
+  display: grid;
+  grid-template-columns: 1fr minmax(0, 46%);
+  align-items: center;
+  padding: 56px clamp(18px, 4vw, 54px) 0;
+}
+
+/* The lamp. A pool of light on the floor under the object, not a backdrop
+   wash: it opens during arrival and widens a little as you walk around.
+   The scroll-driven values below use the standalone `scale` and `translate`
+   properties so the arrival timeline can own `transform` without erasing them. */
+.stage-lamp {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+  background:
+    radial-gradient(60% 46% at 74% 92%, #a3152f66, #4a0812 34%, transparent 72%),
+    radial-gradient(76% 62% at 74% 46%, #2a0a1340, transparent 70%);
+  scale: calc(0.94 + var(--p) * 0.1);
+  transform-origin: 74% 92%;
+}
+
+.stage::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  pointer-events: none;
+  background: radial-gradient(74% 60% at 72% 48%, transparent 42%, #050505 88%);
+}
+
+/* Title and lead own the first viewport, then hand over to the notes. */
+.stage-heading {
+  grid-column: 1;
+  position: relative;
+  z-index: 3;
+  max-width: 17ch;
+  opacity: clamp(0, calc(1 - var(--p) * 4.2), 1);
+  translate: 0 calc(var(--p) * -56px);
+  pointer-events: none;
+}
+
+.stage-title {
+  font-size: clamp(62px, 8.5vw, 148px);
+  line-height: 0.92;
+  letter-spacing: -0.048em;
+  margin-left: -0.04em;
+}
+
+.stage-lead {
+  font-size: clamp(17px, 1.35vw, 21px);
+  line-height: 1.55;
+  letter-spacing: -0.015em;
+  max-width: 24ch;
+  margin-top: 22px;
+  color: #cbbfc2;
+}
+
+/* --- The object ---------------------------------------------------------- */
+
+.vitrine {
+  grid-column: 2;
+  position: relative;
+  z-index: 2;
+  height: min(72svh, 720px);
+  align-self: center;
+}
+
+.vitrine canvas,
+.vitrine .poster,
+.vitrine .frame {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  display: block;
+  object-fit: contain;
+  touch-action: pan-y;
+}
+
+.vitrine .poster {
+  transition: opacity 420ms var(--ease);
+}
+
+.vitrine.scene-ready .poster {
+  opacity: 0;
+}
+
+/* Two frames take turns; the one waiting for its next decode sits out. */
+.vitrine .frame[data-idle] {
+  opacity: 0;
+}
+
+/* The plinth: one hairline and a contact shadow, so the object reads as
+   resting on something rather than floating in a void. */
+.vitrine::after {
+  content: '';
+  position: absolute;
+  left: 50%;
+  bottom: -6px;
+  width: 46%;
+  height: 1px;
+  transform: translateX(-50%);
+  background: linear-gradient(90deg, transparent, #6b4250, transparent);
+  box-shadow: 0 -14px 34px 8px #12060acc;
+}
+
+.vitrine[data-scene] {
+  cursor: grab;
+}
+
+.vitrine[data-scene]:active {
+  cursor: grabbing;
+}
+
+.scene-note {
+  position: absolute;
+  inset: auto 0 -34px;
+  text-align: center;
+  font-size: 12.5px;
+  color: var(--ash);
+  margin: 0;
+}
+
+.scene-fallback {
+  position: absolute;
+  inset: auto 0 -34px;
+  text-align: center;
+  font-size: 12.5px;
+  color: var(--muted);
+}
+
+/* --- Instrument dock ----------------------------------------------------- */
+
+.dock {
+  position: absolute;
+  z-index: 5;
+  left: 50%;
+  bottom: clamp(18px, 3.4vh, 34px);
+  translate: -50% 0;
+  display: flex;
+  align-items: stretch;
+  background: #0d0709e0;
+  backdrop-filter: blur(16px);
+  border: 1px solid #ffffff14;
+  border-radius: 3px;
+  box-shadow: 0 18px 50px #000000a6;
+  overflow: hidden;
+  max-width: calc(100% - clamp(36px, 8vw, 108px));
+}
+
+/* Walk-through indicator along the dock's top edge. */
+.dock::before {
+  content: '';
+  position: absolute;
+  inset: 0 0 auto;
+  height: 1px;
+  background: linear-gradient(90deg, var(--red), var(--bright));
+  transform: scaleX(var(--p));
+  transform-origin: left center;
+}
+
+.dock > * + * {
+  border-left: 1px solid #ffffff12;
+}
+
+.instrument {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  padding: 14px clamp(14px, 1.6vw, 22px);
+  min-height: 72px;
+}
+
+.instrument-label {
+  font-size: 12.5px;
+  color: var(--muted);
+  letter-spacing: -0.005em;
+}
+
+.instrument-value {
+  display: block;
+  font-size: 12.5px;
+  color: var(--ash);
+  font-variant-numeric: tabular-nums;
+  margin-top: 3px;
+}
+
+/* Turn dial -------------------------------------------------------------- */
+
+.dial {
+  position: relative;
+  width: 46px;
+  height: 46px;
+  flex: 0 0 46px;
+  border-radius: 50%;
+  border: 1px solid #70414f;
+  background:
+    repeating-conic-gradient(from 0deg, #2a1218 0deg 4deg, #1a0b10 4deg 8deg),
+    radial-gradient(circle, #30161d, #140a0e);
+  cursor: grab;
+  touch-action: none;
+  transition: border-color 200ms ease, box-shadow 240ms ease;
+}
+
+.dial::after {
+  content: '';
+  position: absolute;
+  inset: 6px;
+  border-radius: 50%;
+  background: radial-gradient(circle at 38% 30%, #44202a, #150a0e 72%);
+}
+
+.dial-mark {
+  position: absolute;
+  left: 50%;
+  top: 7px;
+  width: 2px;
+  height: 11px;
+  margin-left: -1px;
+  border-radius: 1px;
+  background: var(--bright);
+  transform-origin: 50% 16px;
+  z-index: 2;
+}
+
+.dial:active {
+  cursor: grabbing;
+}
+
+/* The dial and the lever are divs, so the a/button/input focus rule in
+   style.css does not reach them. They are still tab stops, so they need their
+   own mark. */
+.dial:focus-visible,
+.lever:focus-visible {
+  outline: 2px solid var(--ink);
+  outline-offset: 6px;
+}
+
+.dial[data-live='true'] {
+  border-color: var(--bright);
+  box-shadow: 0 0 0 1px #cf355133, 0 0 22px #cf355140;
+}
+
+.dial[data-live='true'] .dial-mark {
+  background: var(--glow);
+}
+
+/* Cap lever -------------------------------------------------------------- */
+
+.lever {
+  position: relative;
+  width: 24px;
+  height: 46px;
+  flex: 0 0 24px;
+  border: 1px solid #70414f;
+  border-radius: 12px;
+  background: #140a0e;
+  cursor: ns-resize;
+  touch-action: none;
+}
+
+.lever-fill {
+  position: absolute;
+  inset: auto 3px 3px;
+  border-radius: 9px;
+  background: linear-gradient(#cf3551, #6d0d1e);
+  height: calc(3px + var(--lift, 0) * 100%);
+  max-height: calc(100% - 6px);
+}
+
+.lever-handle {
+  position: absolute;
+  left: 3px;
+  right: 3px;
+  height: 12px;
+  border-radius: 6px;
+  background: #e8dadd;
+  box-shadow: 0 1px 4px #00000099;
+  bottom: calc(3px + var(--lift, 0) * (100% - 18px));
+}
+
+/* Film strip ------------------------------------------------------------- */
+
+.strip {
+  position: relative;
+  width: clamp(150px, 24vw, 330px);
+  height: 34px;
+  flex: 1 1 auto;
+}
+
+.strip-ticks {
+  position: absolute;
+  inset: 11px 0 auto;
+  height: 12px;
+  background:
+    repeating-linear-gradient(90deg, #5c3541 0 1px, transparent 1px calc(100% / 49));
+  opacity: 0.85;
+}
+
+.strip-ticks::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background:
+    repeating-linear-gradient(90deg, #8c5363 0 1px, transparent 1px calc(100% / 4.9));
+}
+
+.strip-thumb {
+  position: absolute;
+  top: 5px;
+  width: 3px;
+  height: 24px;
+  margin-left: -1.5px;
+  border-radius: 2px;
+  background: var(--glow);
+  box-shadow: 0 0 12px #ff5c7899;
+  left: calc(var(--frame, 0) * 100%);
+}
+
+.strip input {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  margin: 0;
+  opacity: 0;
+  cursor: ew-resize;
+}
+
+.strip:has(input:focus-visible) {
+  outline: 2px solid var(--ink);
+  outline-offset: 6px;
+}
+
+/* Screen reel ------------------------------------------------------------ */
+
+/* The reel lives in the notes column, not the dock: these are the project's
+   own presentation screens, so they are shown at a size worth looking at. */
+.reel {
+  display: grid;
+  grid-template-columns: repeat(5, 1fr);
+  gap: 10px;
+  margin-top: 30px;
+  max-width: 26rem;
+}
+
+.reel button {
+  aspect-ratio: 9 / 16;
+  padding: 0;
+  border: 1px solid #3d2229;
+  border-radius: 3px;
+  overflow: hidden;
+  opacity: 0.4;
+  transition: opacity 260ms ease, border-color 260ms ease, translate 300ms var(--ease);
+}
+
+.reel img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+.reel button[aria-pressed='true'] {
+  opacity: 1;
+  border-color: var(--bright);
+  translate: 0 -4px;
+}
+
+/* --- Notes -------------------------------------------------------------- */
+
+/* In the default, no-script, reduced-motion case the notes simply follow the
+   stage down the page. The pinned overlay below is the enhancement. */
+.exhibit-notes {
+  position: relative;
+  z-index: 3;
+  padding: 0 clamp(18px, 4vw, 54px);
+}
+
+.notes-category {
+  font-size: 13px;
+  color: var(--ash);
+  padding-top: 40px;
+}
+
+.exhibit-notes ol {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.note {
+  max-width: 34rem;
+  padding: 72px 0;
+}
+
+.note h2 {
+  font-size: clamp(31px, 3.3vw, 46px);
+  line-height: 1.08;
+  letter-spacing: -0.035em;
+  margin-bottom: 18px;
+}
+
+.note p {
+  font-size: 16.5px;
+  line-height: 1.85;
+  color: #b9adb0;
+}
+
+.note-mark {
+  display: block;
+  width: 26px;
+  height: 1px;
+  background: var(--red);
+  margin-bottom: 26px;
+  transition: width 420ms var(--ease), background-color 420ms ease;
+}
+
+.note[data-current] .note-mark {
+  width: 64px;
+  background: var(--bright);
+}
+
+/* Pinned mode: the notes ride up over the sticky stage, one viewport apart,
+   so the object stays in view the whole way through the writing. */
+.exhibit[data-pinned='true'] .exhibit-notes {
+  margin-top: -100svh;
+  padding-top: 100svh;
+}
+
+.exhibit[data-pinned='true'] .note {
+  min-height: 86svh;
+  display: grid;
+  align-content: center;
+  padding: 0;
+  margin-right: 54%;
+  max-width: 30rem;
+  opacity: 0.26;
+  transition: opacity 500ms var(--ease);
+}
+
+.exhibit[data-pinned='true'] .note[data-current] {
+  opacity: 1;
+}
+
+/* --- Panel mode: the real Maison Rostand menu --------------------------- */
+
+.exhibit[data-mode='panel'] .stage {
+  /* Relative, not static: the lamp and the vignette are absolute against the
+     stage, and would otherwise stretch across the whole track. */
+  position: relative;
+  height: auto;
+  display: block;
+  padding-top: 92px;
+  padding-bottom: 8px;
+}
+
+.exhibit[data-mode='panel'] .stage-heading {
+  max-width: none;
+  opacity: 1;
+  translate: none;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 24px 48px;
+  margin-bottom: 40px;
+}
+
+.exhibit[data-mode='panel'] .stage-lead {
+  margin: 0 0 10px;
+  max-width: 34ch;
+}
+
+.exhibit[data-mode='panel'] .stage-lamp {
+  background: radial-gradient(70% 40% at 50% 8%, #8a102455, transparent 72%);
+  scale: none;
+}
+
+.exhibit[data-mode='panel'] .stage::after {
+  display: none;
+}
+
+.menu-panel {
+  position: relative;
+  border: 1px solid #3a2228;
+  border-radius: 4px;
+  overflow: hidden;
+  background: #f5efe6;
+  box-shadow: 0 30px 80px #000000a8;
+}
+
+.menu-panel iframe {
+  display: block;
+  width: 100%;
+  height: 84svh;
+  min-height: 600px;
+  border: 0;
+}
+
+.menu-caption {
+  display: flex;
+  justify-content: space-between;
+  gap: 24px;
+  margin-top: 14px;
+  font-size: 12.5px;
+  color: var(--ash);
+}
+
+.menu-caption a {
+  color: var(--muted);
+  border-bottom: 1px solid #6b3b4b;
+  padding-bottom: 2px;
+}
+
+/* --- The door ----------------------------------------------------------- */
+
+.door {
+  position: relative;
+  border-top: 1px solid var(--line);
+  margin-top: 40px;
+  padding: clamp(60px, 9vh, 110px) clamp(18px, 4vw, 54px);
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 32px 40px;
+  overflow: hidden;
+}
+
+.door-art {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+  opacity: 0.1;
+  filter: saturate(0.35);
+  mask-image: linear-gradient(90deg, transparent, #000 72%);
+  transition: opacity 600ms var(--ease), filter 600ms var(--ease), transform 900ms var(--ease);
+}
+
+.door-art img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: 50% 42%;
+}
+
+.door-next {
+  position: relative;
+  z-index: 2;
+  display: block;
+  max-width: 22ch;
+}
+
+.door-invite {
+  display: block;
+  font-size: 13px;
+  color: var(--ash);
+  margin-bottom: 14px;
+  transition: color 260ms ease;
+}
+
+.door-next h2 {
+  font-size: clamp(42px, 5.6vw, 84px);
+  line-height: 0.96;
+  letter-spacing: -0.04em;
+}
+
+.door-kind {
+  display: block;
+  font-size: 14px;
+  color: var(--muted);
+  margin-top: 16px;
+}
+
+.door-back {
+  position: relative;
+  z-index: 2;
+  color: var(--muted);
+  font-size: 14px;
+  min-height: 44px;
+  display: inline-flex;
+  align-items: center;
+  gap: 12px;
+  border-bottom: 1px solid #553341;
+  transition: color 220ms ease, border-color 220ms ease;
+}
+
+.exhibit-foot {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 12px 30px;
+  padding: 26px clamp(18px, 4vw, 54px) 34px;
+  border-top: 1px solid var(--line);
+  font-size: 12px;
+  color: #8e7f84;
+}
+
+/* --- Arrival ------------------------------------------------------------ */
+
+/* The inline head script sets [data-arrive] on <html> and clears it after
+   2500 ms unconditionally, so a failed module never leaves the page hidden.
+   exhibit.ts removes it earlier once the animation is scheduled. */
+[data-arrive] .stage-lamp,
+[data-arrive] .stage-heading,
+[data-arrive] .dock,
+[data-arrive] .vitrine,
+[data-arrive] .menu-panel {
+  opacity: 0;
+}
+
+/* --- Hover -------------------------------------------------------------- */
+
+@media (hover: hover) and (pointer: fine) {
+  .rail-back:hover,
+  .rail-live:hover,
+  .door-back:hover,
+  .menu-caption a:hover {
+    color: var(--ink);
+  }
+
+  .rail-back:hover i {
+    transform: translateX(-5px);
+  }
+
+  .rail-live:hover,
+  .door-back:hover {
+    border-color: var(--bright);
+  }
+
+  .dial:hover {
+    border-color: #a85b6c;
+  }
+
+  .reel button:hover {
+    opacity: 0.8;
+  }
+
+  /* Opening the door warms the light behind it. */
+  .door:hover .door-art {
+    opacity: 0.26;
+    filter: saturate(0.85);
+    transform: scale(1.04);
+  }
+
+  .door:hover .door-invite {
+    color: var(--bright);
+  }
+}
+
+/* --- Narrow screens ----------------------------------------------------- */
+
+@media (max-width: 1024px) {
+  .stage {
+    grid-template-columns: 1fr;
+    grid-template-rows: auto 1fr;
+    height: 62svh;
+    align-content: center;
+    padding-top: 70px;
+    padding-bottom: 92px;
+    gap: 10px;
+  }
+
+  .stage-heading {
+    grid-column: 1;
+    grid-row: 1;
+    max-width: none;
+    opacity: 1;
+    translate: none;
+    scale: none;
+  }
+
+  .stage-title {
+    font-size: clamp(40px, 8vw, 64px);
+  }
+
+  .stage-lead {
+    font-size: 15px;
+    margin-top: 12px;
+    max-width: 42ch;
+  }
+
+  .vitrine {
+    grid-column: 1;
+    grid-row: 2;
+    /* Fill what the heading leaves. The base rule centres the object in a column
+       of its own height; in one column there is no such height to centre in, so
+       without stretch the row collapses and the canvas is never given a size. */
+    align-self: stretch;
+    height: auto;
+    min-height: 0;
+  }
+
+  .stage-lamp {
+    background:
+      radial-gradient(74% 40% at 50% 94%, #a3152f5c, #4a0812 36%, transparent 74%);
+    transform-origin: 50% 94%;
+  }
+
+  .stage::after {
+    background: radial-gradient(86% 58% at 50% 56%, transparent 46%, #050505 92%);
+  }
+
+  /* No pin overlay: the object stays stuck to the top and the notes pass
+     beneath it, which is the same relationship without the tall track. */
+  .exhibit[data-pinned='true'] .exhibit-notes {
+    margin-top: 0;
+    padding-top: 48px;
+  }
+
+  .exhibit[data-pinned='true'] .note {
+    min-height: 0;
+    margin-right: 0;
+    max-width: 34rem;
+    padding: 46px 0;
+    display: block;
+    opacity: 1;
+  }
+
+  .dock {
+    bottom: max(16px, env(safe-area-inset-bottom));
+    max-width: calc(100% - 32px);
+  }
+
+  .instrument {
+    min-height: 64px;
+    gap: 11px;
+    padding: 10px 14px;
+  }
+
+  .door {
+    padding-block: 64px;
+  }
+}
+
+@media (max-width: 620px) {
+  .exhibit-rail {
+    gap: 14px;
+    font-size: 12px;
+  }
+
+  .rail-brand {
+    display: none;
+  }
+
+  .stage {
+    height: 58svh;
+    padding-bottom: 86px;
+  }
+
+  .vitrine::after {
+    width: 62%;
+  }
+
+  .dial {
+    width: 40px;
+    height: 40px;
+    flex-basis: 40px;
+  }
+
+  .dial-mark {
+    height: 9px;
+    transform-origin: 50% 13px;
+  }
+
+  .lever {
+    height: 40px;
+  }
+
+  .strip {
+    width: min(42vw, 190px);
+  }
+
+  .note h2 {
+    font-size: 27px;
+  }
+
+  .note p {
+    font-size: 15.5px;
+    line-height: 1.8;
+  }
+
+  .menu-panel iframe {
+    height: 72svh;
+    min-height: 500px;
+  }
+
+  .exhibit-foot {
+    font-size: 11px;
+  }
+}
+
+/* --- Reduced motion ----------------------------------------------------- */
+
+@media (prefers-reduced-motion: reduce) {
+  .exhibit {
+    --p: 0;
+  }
+
+  .stage,
+  .exhibit[data-mode='panel'] .stage {
+    /* Relative, not static, so the lamp stays inside the stage it lights. */
+    position: relative;
+    height: auto;
+    display: block;
+    padding-top: 92px;
+    padding-bottom: 40px;
+  }
+
+  .stage-heading {
+    max-width: none;
+    opacity: 1;
+    translate: none;
+    scale: none;
+  }
+
+  .vitrine {
+    height: min(70svh, 620px);
+    margin-top: 40px;
+  }
+
+  .dock {
+    position: static;
+    translate: none;
+    margin: 54px auto 0;
+    width: fit-content;
+    max-width: 100%;
+  }
+
+  /* Without the two-column stage the object sits in the middle, so the pool of
+     light and the vignette move under it. */
+  .stage-lamp {
+    background:
+      radial-gradient(62% 42% at 50% 94%, #a3152f5c, #4a0812 36%, transparent 74%);
+    scale: none;
+  }
+
+  .stage::after {
+    background: radial-gradient(86% 58% at 50% 56%, transparent 46%, #050505 92%);
+  }
+
+  .exhibit[data-pinned='true'] .exhibit-notes {
+    margin-top: 0;
+    padding-top: 40px;
+  }
+
+  .exhibit[data-pinned='true'] .note {
+    min-height: 0;
+    margin-right: 0;
+    max-width: 34rem;
+    padding: 46px 0;
+    display: block;
+    opacity: 1;
+  }
+
+  .note-mark,
+  .door-art,
+  .door-invite,
+  .reel button,
+  .dial,
+  .rail-back i,
+  .vitrine .poster {
+    transition: none;
+  }
+}

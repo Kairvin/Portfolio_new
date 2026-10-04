@@ -14,28 +14,42 @@ The hero’s **Explore projects** link opens the dedicated `/projects/` street. 
 
 ## Develop
 
-Run `npm install`, then `npm run dev`. Build with `npm run build`; preview with `npm run preview`. Vite outputs static pages to `dist`. The build generates the legacy collection redirect and project detail pages from `scripts/collection.html`, `scripts/pages.mjs`, `src/collection.js` and `src/project-seed.js`; edit those sources instead of generated HTML.
+Run `npm install`, then `npm run dev`. Build with `npm run build`; preview with `npm run preview`. Vite outputs static pages to `dist`. The build generates the project pages at `main/<slug>/index.html` from `scripts/pages.mjs`, `src/collection.js` and `src/project-seed.js`; edit those sources instead of the generated HTML. `scripts/pages.mjs` owns the staging — which instruments a project gets, how its object is presented, and the scroll copy that describes it.
 
 ## Projects after hours
 
 `/projects/` displays the reviewed Blender night street as an interactive, full-screen scene. Lit billboards showcase Sarkar, Solstice, Maison Rostand, and LabVerse. Pedestrians move continuously while the page is visible, including for visitors with reduced motion enabled, as explicitly requested. Walking paths reverse with a turn at their ends so they do not teleport back to the start. Hidden tabs stop rendering and resume on return.
 
-Select a project with the four buttons, previous/next controls, left/right arrow keys, or a horizontal swipe. Pointer selections move the camera smoothly to the corresponding billboard; keyboard selections change the view immediately. Clicking a billboard selects it; clicking the selected billboard or **View project** opens its existing detail page. **Street view** or Escape returns to the overview. Project selections can be linked directly with URL fragments such as `/projects/#sarkar`.
+Select a project with the four buttons, previous/next controls, left/right arrow keys, or a horizontal swipe. Pointer selections move the camera smoothly to the corresponding billboard; keyboard selections change the view immediately. **Street view** or Escape returns to the overview. Project selections can be linked directly with URL fragments such as `/projects/#sarkar`.
+
+Clicking a billboard raises a **quick look** — a card anchored to that sign with a leader line back to it (`src/quick-look.ts`). The card is night glass to belong to the street; its one button is crimson, the only warm thing out there, because that is the room you are walking into. **Step inside** opens a crimson iris from wherever you pressed and carries you to the project. Selecting a sign with the keyboard or the picker raises the same card. The card is desk-topped: on a phone it becomes a sheet at the foot of the screen.
 
 The 2.6 MB Draco-compressed scene loads separately from the hero. WebGL failures retain the rendered night-street poster and working project links. Responsive camera framing and a two-column mobile picker keep the controls accessible on narrow screens.
 
 Edit `projects/index.html`, `src/projects.ts`, `src/projects.css`, and `src/street-scene.ts`. The Blender source, render previews, and export script live in `../output/night-street/`. The browser adds real-time lighting, soft road reflections, bloom, camera transitions, and looping pedestrian playback.
 
-Project detail routes remain `/main/sarkar/`, `/main/solstice/`, `/main/menu/`, `/main/namarupa/`, and `/main/lab/`. Namarupa remains available as a standalone detail page. Previous `/work/` links redirect to the corresponding pages.
+Project detail routes remain `/main/sarkar/`, `/main/solstice/`, `/main/menu/`, `/main/namarupa/`, and `/main/lab/`. Previous `/work/` links redirect to the corresponding pages.
+
+## The Exhibit
+
+A project page is an object under a lamp (`src/exhibit.css`, `src/exhibit.ts`). The stage pins for the height of the writing; scroll walks you around the object while the notes travel up beside it. One scroll position drives everything: `--p` for the lamp and the dock's indicator, a `portfolio-pose` event for the object, and `data-current` for the note you are reading. Progress is measured against the track, so it is 0 while the title still owns the screen; which note is current is measured from the notes themselves, which stays correct in both the pinned desktop layout and the stacked mobile one.
+
+Each project has one signature move, read as an absolute pose so it composes with the dial rather than fighting it: Sarkar turns and lifts its cap past halfway; Solstice scrubs all fifty frames of the rendered walkthrough; LabVerse turns and dollies closer; Namarupa's phone rises. Maison Rostand is the exception and gets `data-mode="panel"`: its real menu is an `<iframe>`, which cannot be scroll-driven, so it gets no fake pin and the notes run below in normal flow.
+
+The instruments replace the old pill buttons and are real controls, each one reading the object as well as writing to it — a turn driven by scroll moves the dial's mark, a cap lifted by scroll raises the lever's handle. The scene reports back on `portfolio-state`; the controls send changes out on `portfolio-turn`, `portfolio-cap` and `portfolio-frame`. **Scrolling reclaims authority**: a lever or strip override persists until the next scroll, which clears it. See `src/instruments.ts`.
+
+The villa sequence uses two `<img>` elements taking turns, so a frame is only shown after it has decoded (`src/frames.ts`). The loader warms the HTTP cache rather than holding decoded bitmaps — every fifth frame first so a coarse scrub works within a second, then the frames between. Whatever you are looking at jumps the queue.
+
+Under `prefers-reduced-motion` there is no pin and no iris: the object sits at its rest pose and the notes are plain flow. On narrow screens the pin is replaced by a shorter sticky band above the notes.
 
 ## Assets and configuration
 
 Original project folders remain untouched. Copied assets are in `public/assets`; the adapted supplied menu is in `public/menu-preview`. The villa preserves the source geometry and PBR maps, with 1024px textures and Draco compression. Real-time browser lighting differs from the original offline render; the detail page also shows original renders.
 
-`src/profile.ts` contains the optional business email, live project URLs and future iPhone image paths. Empty contact and live URL fields hide their links. See `ASSETS_NEEDED.md` for outstanding inputs. Public models and images are already processed, so normal builds do not require Blender or Python.
+`src/profile.ts` contains the optional business email, live project URLs and future iPhone image paths. Empty contact and live URL fields hide their links. See `ASSETS_NEEDED.md` for outstanding inputs. Public models and images are already processed, so normal builds do not require Blender or Python. `profile.phoneImages` is deliberately empty, so Namarupa's five `app-*.webp` presentation screens appear as a reel in the notes column rather than being mapped onto the phone model.
 
 This portfolio presents independent projects without invented client commissions, launches or performance metrics. Browser checks cover desktop and mobile layouts; physical-device performance remains unmeasured.
 
 ## Validation
 
-TypeScript and the production build pass. Browser checks cover all four camera views, desktop and mobile framing, keyboard navigation, swipe wrapping, billboard links, detail-page return navigation, the hero Projects link, and per-letter hover symbols with restoration. The street continues moving after the camera settles. The current changes are available in the local preview and have not been deployed.
+TypeScript and the production build pass. Browser checks cover all four camera views, desktop and mobile framing, keyboard navigation, swipe wrapping, billboard quick looks, the iris handoff, detail-page return navigation, the hero Projects link, and per-letter hover symbols with restoration. The street continues moving after the camera settles.

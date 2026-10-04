@@ -1,0 +1,234 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+  </head>
+  <body>
+    <template>
+      <style>
+        @font-face {
+          font-family: Instrument;
+          src: url("assets/display.woff2") format("woff2");
+          font-display: block;
+        }
+        @font-face {
+          font-family: Manrope;
+          src: url("assets/sans.woff2") format("woff2");
+          font-display: block;
+        }
+        #root {
+          position: absolute;
+          inset: 0;
+          overflow: hidden;
+          color: #f4f0ed;
+          font-family: Manrope, Arial, sans-serif;
+        }
+        #nm-stage {
+          position: absolute;
+          inset: 0;
+          padding: 140px;
+          display: grid;
+          grid-template-columns: 920px 1fr;
+          align-items: center;
+          gap: 70px;
+        }
+        #nm-stage .kicker {
+          position: absolute;
+          left: 140px;
+          top: 132px;
+          font-size: 22px;
+          font-weight: 500;
+          letter-spacing: 0.18em;
+          text-transform: uppercase;
+          color: #b7adb0;
+        }
+        #nm-stage .mark {
+          position: absolute;
+          left: 140px;
+          bottom: 132px;
+          font-size: 22px;
+          font-weight: 500;
+          letter-spacing: 0.16em;
+          text-transform: uppercase;
+          color: #b7adb0;
+        }
+        #nm-stage .idx {
+          position: absolute;
+          right: 140px;
+          bottom: 132px;
+          font-size: 22px;
+          font-weight: 500;
+          letter-spacing: 0.16em;
+          color: #8b7d82;
+        }
+        #nm-stage .reel {
+          position: relative;
+          width: 920px;
+          height: 760px;
+          display: block;
+        }
+        #nm-stage .bloom {
+          position: absolute;
+          left: 50%;
+          top: 50%;
+          width: 980px;
+          height: 980px;
+          margin: -490px 0 0 -490px;
+          display: block;
+          border-radius: 50%;
+          background: radial-gradient(circle, rgba(207, 53, 81, 0.13) 0%, rgba(207, 53, 81, 0) 66%);
+        }
+        /* three screens, centred; GSAP owns every transform so CSS sets none */
+        #nm-stage .screen {
+          position: absolute;
+          left: 50%;
+          top: 50%;
+          width: 340px;
+          height: 604px;
+          margin: -302px 0 0 -170px;
+          display: block;
+          overflow: hidden;
+          border-radius: 26px;
+          box-shadow:
+            0 40px 90px rgba(0, 0, 0, 0.6),
+            inset 0 0 0 1px rgba(244, 240, 237, 0.12);
+          will-change: transform;
+        }
+        #nm-stage .screen img {
+          width: 340px;
+          height: 604px;
+          display: block;
+        }
+        #nm-stage #nm-s2 {
+          z-index: 3;
+        }
+        #nm-stage #nm-s1,
+        #nm-stage #nm-s3 {
+          z-index: 2;
+        }
+        #nm-stage .copy {
+          position: relative;
+          max-width: 700px;
+        }
+        #nm-stage .name {
+          font-family: Instrument, Georgia, serif;
+          font-size: 40px;
+          letter-spacing: 0.04em;
+          text-transform: uppercase;
+          color: #cf3551;
+          will-change: transform;
+        }
+        #nm-stage .kind {
+          margin-top: 14px;
+          font-size: 24px;
+          font-weight: 500;
+          letter-spacing: 0.16em;
+          text-transform: uppercase;
+          color: #b7adb0;
+        }
+        #nm-stage .hr {
+          margin: 36px 0;
+          width: 100%;
+          height: 1px;
+          display: block;
+          background: #38222a;
+          transform-origin: left center;
+        }
+        #nm-stage .phrase {
+          font-family: Instrument, Georgia, serif;
+          font-weight: 400;
+          font-size: 84px;
+          line-height: 1.06;
+          letter-spacing: -0.035em;
+        }
+        #nm-stage .lead {
+          margin-top: 34px;
+          max-width: 620px;
+          font-size: 32px;
+          font-weight: 300;
+          line-height: 1.5;
+          color: #b7adb0;
+        }
+        #nm-stage .note {
+          margin-top: 40px;
+          font-size: 20px;
+          font-weight: 500;
+          letter-spacing: 0.14em;
+          text-transform: uppercase;
+          color: #8b7d82;
+        }
+      </style>
+
+      <div id="root" data-composition-id="work-namarupa" data-width="1920" data-height="1080">
+        <div id="nm-stage">
+          <span class="kicker">Selected work</span>
+
+          <span class="reel">
+            <span class="bloom" id="nm-bloom"></span>
+            <span class="screen" id="nm-s1"><img id="nm-img2" src="assets/app-2.webp" alt="" data-start="0" data-duration="8" /></span>
+            <span class="screen" id="nm-s3"><img id="nm-img3" src="assets/app-3.webp" alt="" data-start="0" data-duration="8" /></span>
+            <span class="screen" id="nm-s2"><img id="nm-img1" src="assets/app-1.webp" alt="" data-start="0" data-duration="8" /></span>
+          </span>
+
+          <div class="copy">
+            <div class="name" id="nm-name">Namarupa</div>
+            <div class="kind" id="nm-kind">Mobile application</div>
+            <span class="hr" id="nm-hr"></span>
+            <div class="phrase" id="nm-phrase">Make room for ritual.</div>
+            <p class="lead" id="nm-lead">Designing for something people return to.</p>
+            <div class="note" id="nm-note">Supplied presentation screens</div>
+          </div>
+
+          <span class="mark">Kairvin</span>
+          <span class="idx">08 / 10</span>
+        </div>
+      </div>
+
+      <script>
+        (() => {
+          const tl = gsap.timeline({ paused: true });
+          const S = "#nm-stage ";
+
+          tl.fromTo(S + "#nm-bloom", { scale: 0.72, opacity: 0 }, { scale: 1.02, opacity: 1, duration: 2.2, ease: "power2.out" }, 0.1);
+
+          // waterfall-entry: centre screen lands first, the flanks fan out behind it
+          tl.fromTo(
+            S + "#nm-s2",
+            { yPercent: 26, opacity: 0, scale: 0.94, rotate: 0 },
+            { yPercent: 0, opacity: 1, scale: 1, rotate: 0, duration: 0.9, ease: "power4.out" },
+            0.3,
+          );
+          tl.fromTo(
+            S + "#nm-s1",
+            { x: 0, yPercent: 20, opacity: 0, scale: 0.8, rotate: 0 },
+            { x: -268, yPercent: 4, opacity: 1, scale: 0.9, rotate: -7, duration: 1, ease: "power4.out" },
+            0.46,
+          );
+          tl.fromTo(
+            S + "#nm-s3",
+            { x: 0, yPercent: 20, opacity: 0, scale: 0.8, rotate: 0 },
+            { x: 268, yPercent: 4, opacity: 1, scale: 0.9, rotate: 7, duration: 1, ease: "power4.out" },
+            0.58,
+          );
+
+          // sine-wave-loop: the trio keeps a slow float so the held frame breathes.
+          // 2.2 + 2.8×2 = 7.8s, so the cycle completes inside the 8s slot.
+          tl.fromTo(S + ".reel", { y: 0 }, { y: -16, duration: 2.8, ease: "sine.inOut", yoyo: true, repeat: 1 }, 2.2);
+
+          tl.fromTo(S + ".kicker", { y: 16, opacity: 0 }, { y: 0, opacity: 1, duration: 0.6, ease: "power3.out" }, 0.1);
+          tl.fromTo(S + "#nm-name", { yPercent: 110, opacity: 0 }, { yPercent: 0, opacity: 1, duration: 0.8, ease: "power4.out" }, 0.35);
+          tl.fromTo(S + "#nm-kind", { y: 18, opacity: 0 }, { y: 0, opacity: 1, duration: 0.7, ease: "power3.out" }, 0.52);
+          tl.fromTo(S + "#nm-hr", { scaleX: 0 }, { scaleX: 1, duration: 1, ease: "power3.inOut" }, 0.7);
+          tl.fromTo(S + "#nm-phrase", { y: 36, opacity: 0 }, { y: 0, opacity: 1, duration: 0.9, ease: "power4.out" }, 0.95);
+          tl.fromTo(S + "#nm-lead", { y: 24, opacity: 0 }, { y: 0, opacity: 1, duration: 0.8, ease: "power3.out" }, 1.35);
+          tl.fromTo(S + "#nm-note", { opacity: 0 }, { opacity: 1, duration: 0.7, ease: "none" }, 1.9);
+
+          tl.fromTo(S + ".mark", { opacity: 0 }, { opacity: 1, duration: 0.6, ease: "none" }, 0.6);
+          tl.fromTo(S + ".idx", { opacity: 0 }, { opacity: 1, duration: 0.5, ease: "none" }, 0.6);
+
+          window.__timelines["work-namarupa"] = tl;
+        })();
+      </script>
+    </template>
+  </body>
+</html>

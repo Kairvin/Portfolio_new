@@ -1,0 +1,74 @@
+[
+  {
+    "start": 0.05,
+    "end": 4.31,
+    "text": "Hi, I'm Kairvin \u2014 a web designer and creative developer.",
+    "act": "act1_intro"
+  },
+  {
+    "start": 4.31,
+    "end": 7.52,
+    "text": "I design and build websites that feel different.",
+    "act": "act1_intro"
+  },
+  {
+    "start": 7.52,
+    "end": 17.14,
+    "text": "In a digital world crowded with generic templates, I craft interactive, high-performance web experiences that captivate your users and elevate your brand.",
+    "act": "act1_intro"
+  },
+  {
+    "start": 18.03,
+    "end": 23.06,
+    "text": "My craft blends creative visual engineering with robust software architecture.",
+    "act": "act2_skills"
+  },
+  {
+    "start": 23.06,
+    "end": 29.71,
+    "text": "On the front end: physics-driven canvas simulations, WebGL, and sleek GSAP animations.",
+    "act": "act2_skills"
+  },
+  {
+    "start": 29.71,
+    "end": 39.05,
+    "text": "On the back end: high-speed Python, FastAPI, and PostgreSQL systems \u2014 all supercharged with modern AI agent workflows.",
+    "act": "act2_skills"
+  },
+  {
+    "start": 39.95,
+    "end": 47.3,
+    "text": "Here's what that looks like in action: My interactive Binary Matrix Gallery transforms code into dynamic particle physics.",
+    "act": "act3_projects"
+  },
+  {
+    "start": 47.3,
+    "end": 53.82,
+    "text": "The MD Document Workspace brings live Markdown, syntax highlighting, and LaTeX math to life.",
+    "act": "act3_projects"
+  },
+  {
+    "start": 53.82,
+    "end": 60.39,
+    "text": "And my data analytics dashboards stream over thirty thousand data points with predictive anomaly smoothing.",
+    "act": "act3_projects"
+  },
+  {
+    "start": 61.3,
+    "end": 69.16,
+    "text": "As a Goldman Sachs India Hackathon Finalist and engineer from NIT Jalandhar, I build production-grade software that scales.",
+    "act": "act4_cta"
+  },
+  {
+    "start": 69.16,
+    "end": 75.83,
+    "text": "Whether you need a high-converting landing page or a full-stack web application, let's build something exceptional together.",
+    "act": "act4_cta"
+  },
+  {
+    "start": 75.83,
+    "end": 76.73,
+    "text": "Let's work.",
+    "act": "act4_cta"
+  }
+]
