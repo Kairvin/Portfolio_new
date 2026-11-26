@@ -18,17 +18,11 @@ Run `npm install`, then `npm run dev`. Build with `npm run build`; preview with 
 
 ## Projects after hours
 
-`/projects/` displays the reviewed Blender night street as an interactive, full-screen scene. Lit billboards showcase Sarkar, Solstice, Maison Rostand, and LabVerse. Pedestrians move continuously while the page is visible, including for visitors with reduced motion enabled, as explicitly requested. Walking paths reverse with a turn at their ends so they do not teleport back to the start. Hidden tabs stop rendering and resume on return.
+The street at `/projects/` features billboards for Sarkar, Solstice, Maison Rostand, and LabVerse. Choose a billboard with the project picker, previous and next buttons, arrow keys, or a horizontal swipe. **Step inside** opens the selected destination in the same tab. A second tap on the selected billboard also opens it. Sarkar uses its local exhibit. The other three destinations come from `liveProjectUrls` in `src/collection.js`.
 
-Select a project with the four buttons, previous/next controls, left/right arrow keys, or a horizontal swipe. Pointer selections move the camera smoothly to the corresponding billboard; keyboard selections change the view immediately. **Street view** or Escape returns to the overview. Project selections can be linked directly with URL fragments such as `/projects/#sarkar`.
+**Street view** or Escape returns to the overview. A URL fragment such as `/projects/#sarkar` selects a project on arrival. Project selection uses the original 1.15-second ease-in/ease-out camera flight. The motion control pauses the walkers, traffic, rainfall, and camera travel together. Reduced motion starts the street paused and frames each selection immediately.
 
-Clicking a billboard raises a **quick look** — a card anchored to that sign with a leader line back to it (`src/quick-look.ts`). The card is night glass to belong to the street; its one button is crimson, the only warm thing out there, because that is the room you are walking into. **Step inside** opens a crimson iris from wherever you pressed and carries you to the project. Selecting a sign with the keyboard or the picker raises the same card. The card is desk-topped: on a phone it becomes a sheet at the foot of the screen.
-
-The 2.6 MB Draco-compressed scene loads separately from the hero. WebGL failures retain the rendered night-street poster and working project links. Responsive camera framing and a two-column mobile picker keep the controls accessible on narrow screens.
-
-Edit `projects/index.html`, `src/projects.ts`, `src/projects.css`, and `src/street-scene.ts`. The Blender source, render previews, and export script live in `../output/night-street/`. The browser adds real-time lighting, soft road reflections, bloom, camera transitions, and looping pedestrian playback.
-
-Project detail routes remain `/main/sarkar/`, `/main/solstice/`, `/main/menu/`, `/main/namarupa/`, and `/main/lab/`. Previous `/work/` links redirect to the corresponding pages.
+The scene loads separately from the homepage. The poster and project picker remain usable if WebGL fails. The Blender source lives in `../output/night-street/`. Runtime lighting and framing are in `src/street-scene.ts`. Surface finishes, shop glazing, and wet pavement are in `src/street-materials.ts`.
 
 ## The Exhibit
 
@@ -52,4 +46,4 @@ This portfolio presents independent projects without invented client commissions
 
 ## Validation
 
-TypeScript and the production build pass. Browser checks cover all four camera views, desktop and mobile framing, keyboard navigation, swipe wrapping, billboard quick looks, the iris handoff, detail-page return navigation, the hero Projects link, and per-letter hover symbols with restoration. The street continues moving after the camera settles.
+TypeScript and the production build pass. Browser checks cover all four camera views, desktop and mobile framing, keyboard navigation, swipe wrapping, billboard selection, the Step inside links, detail-page return navigation, the hero Projects link, and per-letter hover symbols with restoration. Pedestrians, traffic, and rain share one pausable animation clock.

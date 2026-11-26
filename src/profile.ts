@@ -1,3 +1,5 @@
+import { liveProjectUrls } from './collection.js';
+
 // Public-facing details. Leave an unavailable URL empty: no broken button is shown.
 export const profile = {
   name: 'Kairvin',
@@ -5,7 +7,7 @@ export const profile = {
   phoneImages: [] as string[],
   email: '',
   projectUrls: {
-    sarkar: '', solstice: '', rouge: '', namarupa: '', labverse: '',
+    ...liveProjectUrls, sarkar: '', namarupa: '',
     virat: '', meadow: '', landings: '', winter: '',
   } as Record<string, string>,
 };

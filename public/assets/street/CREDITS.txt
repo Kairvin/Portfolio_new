@@ -1,0 +1,15 @@
+Street asset credits
+
+Ferrari 458 Italia by vicent091036. Creative Commons Attribution 4.0.
+Original model: https://sketchfab.com/models/57bf6cc56931426e87494f554df1dab6
+Distribution: https://github.com/mrdoob/three.js/blob/r180/examples/models/gltf/ferrari.glb
+License: https://creativecommons.org/licenses/by/4.0/
+Street adaptation: reduced geometry, grouped materials, revised paint and lights, animated wheels.
+
+Shanghai Bund by Greg Zaal. Poly Haven, CC0.
+https://polyhaven.com/a/shanghai_bund
+
+Asphalt 04 and Brick Wall 001. Poly Haven, CC0.
+https://polyhaven.com/a/asphalt_04
+https://polyhaven.com/a/brick_wall_001
+Street adaptation: packed surface maps and WebP compression.

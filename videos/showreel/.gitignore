@@ -1,0 +1,37 @@
+# NOTE: commit 44034ff already tracked bin/, renders/ and the large WAVs, and a
+# .gitignore does not untrack what git is already tracking. To make the rules
+# below actually take effect (files stay on disk, ~160MB leaves future commits):
+#
+#   git rm -r --cached videos/showreel/bin videos/showreel/renders \
+#     videos/showreel/audio/master_audio.wav videos/showreel/audio/voice_master.wav \
+#     videos/showreel/audio/music_bed.wav videos/showreel/audio/act1_intro.wav \
+#     videos/showreel/audio/act2_skills.wav videos/showreel/audio/act3_projects.wav \
+#     videos/showreel/audio/act4_cta.wav
+#
+# That drops them from future commits but not from history; .git stays ~143MB
+# unless the history is rewritten (git-filter-repo / BFG).
+
+# Vendored FFmpeg binaries (~55MB). Needed to render/remux; reinstall with:
+#   brew install ffmpeg      (or keep these and call ./bin/ffmpeg)
+bin/
+
+# Render output + Studio caches — regenerate with `npm run render`.
+# NOTE: renders/Kairvin_Showreel_audio-fixed.mp4 is the current sendable
+# deliverable and is NOT tracked. Copy it somewhere safe before cleaning.
+renders/
+.thumbnails/
+.waveform-cache/
+
+# Python venv for the edge-tts narration pipeline — recreate per AUDIO.md
+.venv/
+
+# Large intermediate audio, rebuildable from narration.mp3 via
+# build_audio.py + mix_audio.py. master_audio_normalized.wav is deliberately
+# NOT ignored: index.html references it directly, so it must stay tracked.
+audio/master_audio.wav
+audio/voice_master.wav
+audio/music_bed.wav
+audio/act1_intro.wav
+audio/act2_skills.wav
+audio/act3_projects.wav
+audio/act4_cta.wav

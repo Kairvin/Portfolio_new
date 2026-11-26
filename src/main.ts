@@ -12,7 +12,10 @@ initPageTransitions();
 
 export function navigateToProject(id: string) {
   const p = collection.find(p => p.id === id);
-  if (p) transitionTo(projectPath(id), p.title, p.kind);
+  if (!p) return;
+  const href = projectPath(id);
+  if (new URL(href, location.href).origin === location.origin) transitionTo(href, p.title, p.kind);
+  else location.assign(href);
 }
 
 addEventListener('portfolio-open', e => navigateToProject((e as CustomEvent).detail));

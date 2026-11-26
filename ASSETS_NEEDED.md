@@ -6,7 +6,7 @@ Provide the iPhone-only images you want displayed, preferably transparent PNG or
 
 ## Contact and project destinations
 
-Provide the business email you want visible and any working live demo URLs for Sarkar, Solstice, Maison Rostand, Namarupa and LabVerse. Configure them in `src/profile.ts`; empty fields hide their links.
+The street has live destinations for Solstice, Maison Rostand, and LabVerse in `src/collection.js`. Sarkar opens its portfolio exhibit. The business email and Namarupa destination are still open.
 
 ## Optional additions
 

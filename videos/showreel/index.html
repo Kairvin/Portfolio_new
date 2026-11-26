@@ -691,8 +691,11 @@
       
       
       
-      <!-- Master Audio Track -->
-      <audio data-hf-id="hf-c0zg" id="master-audio" src="audio/master_audio.wav" data-start="0" data-duration="78" data-track-index="0" data-volume="1"></audio>
+      <!-- Master Audio Track — normalized to -16 LUFS / -1.5 dBTP for web playback.
+           The original mix (audio/master_audio.wav) measured -26.0 LUFS, ~10dB under
+           target, which made the narration too quiet to hear without cranking volume.
+           Regenerate with: see AUDIO.md -->
+      <audio data-hf-id="hf-c0zg" id="master-audio" src="audio/master_audio_normalized.wav" data-start="0" data-duration="78" data-track-index="0" data-volume="1"></audio>
 
       <!-- Background Canvas -->
       <div data-hf-id="hf-jxjd" id="bg-canvas">

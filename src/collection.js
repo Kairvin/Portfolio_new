@@ -5,4 +5,10 @@ export const collection = [
   {id:'namarupa',slug:'namarupa',title:'Namarupa',kind:'Mobile application',description:'A personal space for portraits, chanting, writing, and daily devotional practice.',image:'namarupa-icon.png'},
   {id:'labverse',slug:'lab',title:'LabVerse',kind:'Interactive laboratory',description:'An explorable laboratory with equipment inspection and spatial navigation.',model:'stereo-microscope.glb',image:'stereo-microscope.webp'},
 ];
-export const projectPath = id => '/main/'+collection.find(p=>p.id===id).slug+'/';
+export const liveProjectUrls = {
+  solstice: 'https://solstice-villa-walkthrough.vercel.app/',
+  rouge: 'https://luxury-restaurant-template-peach.vercel.app/',
+  labverse: 'https://labverse-olive.vercel.app/',
+};
+
+export const projectPath = id => liveProjectUrls[id] ?? '/main/'+collection.find(p=>p.id===id).slug+'/';
